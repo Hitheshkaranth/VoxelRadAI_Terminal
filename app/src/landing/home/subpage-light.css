@@ -1,0 +1,95 @@
+/* Light theme for the public subpages (/skanda-0, /benchmarks, /docs), so they match the home page. The subpage
+   components keep their sk- markup and layout; this file remaps the dark tokens and the colours hard-coded in
+   skanda-landing.css and docs.css. Code blocks stay black, as the home page's media panels do. */
+.sk-page.sk-subpage{
+  --sk-bg:#fff;--sk-elev:#f7f7f6;--sk-surface:#f3f2f0;--sk-field:#fff;
+  --sk-line:#0000001a;--sk-line-2:#00000029;--sk-card-line:#0000001a;
+  --sk-text:#141414;--sk-muted:#666;--sk-dim:#8a8a8a;
+  /* Skanda's series is black, MAIRA-2 stays amber, MedGemma grey; accents are amber as on the home page. */
+  --sk-blue:#111;--sk-blue-2:#c9841f;--sk-blue-3:#111;--sk-amber:#e9a23b;--sk-fused:#3f7cac;
+  --sk-display:'Figtree',ui-sans-serif,system-ui,sans-serif;--sk-body:'Figtree',ui-sans-serif,system-ui,sans-serif;
+  background:#fff;color:var(--sk-text);color-scheme:light;font-family:var(--sk-body);
+}
+.sk-subpage main{padding-top:88px}
+.sk-subpage :focus-visible{outline-color:var(--sk-amber)}
+
+/* type: light display weight, tight tracking, no serif accents */
+.sk-page.sk-subpage :where(h1,h2,h3,.sk-h2,.sk-giant){font-weight:400;letter-spacing:-.02em;color:#000}
+.sk-subpage em{font-family:inherit;font-style:normal;color:#8a8a8a;letter-spacing:inherit}
+.sk-subpage .sk-page-head>p,.sk-subpage .sk-docs-section p,.sk-subpage .sk-docs-list,.sk-subpage .sk-page-split ul,.sk-subpage .sk-steps li,
+.sk-subpage .sk-found-card ul,.sk-subpage .sk-data-total>p,.sk-subpage .sk-data-mods li,.sk-subpage .sk-access-points,.sk-subpage .sk-docs-end p,
+.sk-subpage .sk-docs-access p{color:var(--sk-muted)}
+.sk-page.sk-subpage :where(.sk-docs-section strong,.sk-docs-list b,.sk-steps b,.sk-steps li::before,.sk-about-facts dd,.sk-found-role,.sk-found-also b,
+.sk-data-total>b,.sk-data-mods b,.sk-data-name b,.sk-confirm-all,.sk-docs-note b,.sk-docs-table tbody th,.sk-bar[data-model=skanda] b,
+.sk-plan[data-model=skanda] .sk-plan-price,.sk-access-tick){color:#000}
+.sk-page.sk-subpage :where(.sk-spec-grid dd,.sk-bar-label,.sk-legend,.sk-plan li,.sk-confirm-table th[scope=row],.sk-confirm-table thead th:first-child,
+.sk-history-link,.sk-found-trained b,.sk-data-n,.sk-docs-more summary,.sk-docs-table td,.sk-bar b){color:#333}
+.sk-subpage .sk-docs-quote{color:#333!important}
+.sk-page.sk-subpage :where(.sk-crumbs a,.sk-docs-toc a,.sk-details,.sk-weights-more,.sk-found-link):hover,.sk-subpage .sk-docs-toc a[aria-current]{color:#000}
+.sk-page.sk-subpage :where(.sk-inline-link,.sk-weights-lead a,.sk-docs-aside-cta){color:#000;text-decoration-color:#0000004d}
+
+/* buttons: small rectangles, dark gradient for the primary action */
+.sk-subpage .sk-pill{height:36px;padding:0 16px;border-radius:6px;font-size:13px}
+.sk-subpage .sk-pill-light{color:#fff;background:linear-gradient(180deg,#4a4a4a 0%,#1c1c1c 55%,#0d0d0d 100%);box-shadow:inset 0 1px 0 #ffffff2e,0 0 0 1px #000}
+.sk-subpage .sk-pill-light:hover{background:linear-gradient(180deg,#5a5a5a 0%,#262626 55%,#121212 100%)}
+.sk-subpage .sk-pill-grey{color:#000;background:#f1f1f1}
+.sk-subpage .sk-pill-grey:hover{background:#e8e8e8}
+.sk-subpage .sk-pill-ghost{color:#000;border-color:#00000029}
+.sk-subpage .sk-pill-ghost:hover{border-color:#00000059}
+.sk-subpage .sk-eyebrow{background:#f3f2f0;border-color:transparent;color:#333}
+.sk-subpage .sk-seg{background:#f1f1f1;border-color:transparent}
+.sk-subpage .sk-seg button[aria-selected=true]{background:#fff;color:#000;box-shadow:0 1px 2px #0000001f}
+
+/* cards and panels become warm grey tiles */
+.sk-page.sk-subpage :where(.sk-plan,.sk-chart-card,.sk-cite,.sk-bench-facts li,.sk-spec-grid>section,.sk-found-card,.sk-confirm-tiles li,.sk-docs-table,
+.sk-docs-endpoints>div,.sk-docs-stats>div,.sk-docs-patterns>div,.sk-docs-more){background:#f3f2f0;border-color:transparent;box-shadow:none}
+.sk-page.sk-subpage :where(.sk-about-card,.sk-access-card,.sk-confirm,.sk-data,.sk-docs-access,.sk-docs-end){background:#f3f2f0;border-color:transparent;box-shadow:none}
+.sk-subpage .sk-limits,.sk-subpage .sk-docs-warn{background:#fbf3e6;border-color:#e9a23b40}
+.sk-subpage .sk-docs-note{background:#f7f7f6;border-color:#0000001a;color:#333}
+.sk-page.sk-subpage :where(.sk-plan,.sk-found-card)::before{display:none}
+.sk-subpage .sk-plan[data-model=skanda]{background:#000;color:#f2f2f2;border-color:#000}
+.sk-subpage .sk-plan[data-model=skanda] :is(h3,.sk-plan-price,b){color:#fff}
+.sk-subpage .sk-plan[data-model=skanda] li{color:#e0e0e0;border-color:#ffffff1f}
+.sk-subpage .sk-plan[data-model=skanda] ul{border-color:#ffffff29}
+.sk-subpage .sk-bar[data-model=skanda] b{color:#000}
+.sk-subpage .sk-plan[data-model=skanda] :is(.sk-plan-label,.sk-plan-blurb,p){color:#a3a3a3}
+.sk-subpage .sk-plan[data-model=skanda] .sk-pill-grey{background:#fff;color:#000}
+.sk-subpage .sk-plan[data-model=skanda] .sk-details{color:#bdbdbd}
+.sk-subpage .sk-plan[data-model=skanda] .sk-details:hover{color:#fff}
+.sk-subpage .sk-weights .sk-plan:hover{border-color:#00000029}
+.sk-subpage .sk-weights .sk-plan[data-model=skanda]:hover{border-color:#000}
+.sk-subpage .sk-weights .sk-plan[data-model=skanda]::after{background:linear-gradient(105deg,#0000 35%,#ffffff14 50%,#0000 65%)}
+.sk-subpage .sk-found-card:hover{border-color:#00000029}
+.sk-subpage .sk-found-logo{background:#fff}
+.sk-subpage .sk-docs-table thead th{background:#ebe9e6;color:#333}
+.sk-subpage .sk-docs-toc{background:#fffffff2}
+.sk-subpage .sk-history-link:hover{border-color:#00000029;background:#f3f2f0}
+.sk-subpage .sk-confirm-table :is(th,td){border-color:#0000001a}
+
+/* charts */
+.sk-subpage .sk-bar,.sk-subpage .sk-data-bar{background:#e9e7e3}
+.sk-subpage .sk-bar-ci,.sk-subpage .sk-bar-ci::before,.sk-subpage .sk-bar-ci::after,.sk-subpage .sk-legend-ci i{background:#000000a6}
+.sk-subpage .sk-tip{background:#000;color:#fff}
+
+/* HTTP method chips */
+.sk-subpage .sk-method{background:#e7f4ec;color:#1d6b43}
+.sk-subpage .sk-method-post{background:#e9eef7;color:#244a86}
+.sk-subpage .sk-method-delete{background:#fbeee4;color:#8a3d12}
+
+/* code stays on black */
+.sk-page.sk-subpage :where(.sk-code,.sk-cmd){border-color:#000}
+.sk-subpage .sk-cmd-done,.sk-subpage .sk-code-copy[data-done=true]{border-color:#e9a23b;background:#1c140a}
+.sk-subpage .sk-cite pre{background:#000;color:#e6e6e6}
+
+/* forms */
+.sk-subpage .sk-form-field :is(input,select,textarea){background:#fff;color:#000;border-color:#dcdcdc}
+.sk-subpage .sk-form-field :is(input,select,textarea):focus{border-color:#000;box-shadow:0 0 0 3px #0000000f}
+.sk-subpage .sk-form-field :is(input,textarea)::placeholder{color:#9a9a9a}
+.sk-subpage .sk-form-field select option{background:#fff;color:#000}
+.sk-subpage .sk-access-error{background:#fdecec;border-color:#f5b5b5;color:#9b1c1c}
+.sk-subpage .sk-access-tick{background:#000;color:#fff}
+.sk-subpage .sk-plan[data-model=skanda] :is(.sk-pill-light,.sk-pill-grey){background:#fff;color:#000;box-shadow:none}
+.sk-subpage .sk-confirm-table th[scope=row],.sk-subpage .sk-confirm-table thead th:first-child{color:#333}
+.sk-subpage .sk-ic{background:#f1f0ee;border-color:#0000000f;color:#1a1a1a}
+.sk-subpage .sk-code .sk-ic,.sk-subpage .sk-cmd .sk-ic{background:#0f0f0f;color:#e8e8e8}
+.sk-subpage :is(.sk-plan,.sk-about-card,.sk-access-card,.sk-docs-access,.sk-docs-end) .sk-pill-grey{background:#fff;box-shadow:0 0 0 1px #0000000f}

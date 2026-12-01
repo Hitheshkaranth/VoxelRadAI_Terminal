@@ -4,7 +4,7 @@ import { V1_BENCH, V1_CONFIRMATORY, V1_SOURCE } from '../lib/skandaV1'
 import { Reveal, pct } from './ui'
 
 /** Categorical colours by model, fixed so a model keeps its colour across tabs (grey baseline, amber MAIRA-2 as in the history chart). */
-const colorOf: Record<string, string> = { 'MedGemma 27B': '#8f8f8f', 'MAIRA-2': 'var(--sk-amber)', 'MedGemma + MAIRA-2': '#d9569a', 'Skanda V1': 'var(--sk-blue)' }
+const colorOf: Record<string, string> = { 'MedGemma 27B': '#8f8f8f', 'MAIRA-2': 'var(--sk-amber)', 'MedGemma + MAIRA-2': 'var(--sk-fused, #d9569a)', 'Skanda V1': 'var(--sk-blue)' }
 const fmt = (v: number) => pct(v, v % 1 ? 1 : 0)
 
 export function V1Results() {

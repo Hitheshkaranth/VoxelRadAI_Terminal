@@ -7,6 +7,7 @@ import { SKANDA_ANALYSIS_PROMPT, SKANDA_SYSTEM_PROMPT } from '../lib/prompts'
 import { V1_CONFIRMATORY } from '../lib/skandaV1'
 import './skanda-landing.css'
 import './docs.css'
+import './home/subpage-light.css'
 
 // Every fact on this page is read from the code that serves Skanda V1 today:
 // server/src/publicApi.mjs, apiKeys.mjs and webhook.mjs (the /api/v1 contract, keys, limits, errors, async reads, webhooks),

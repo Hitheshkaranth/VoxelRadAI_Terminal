@@ -1,7 +1,6 @@
 import { useEffect, type ReactNode } from 'react'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
-import { Nav } from './Hero'
-import { Footer } from './Sections'
+import { HomeFooter, HomeNav } from './home/Home'
 import { Benchmarks } from './Benchmarks'
 import { OpenWeights } from './OpenWeights'
 import { CiteCard } from './About'
@@ -11,6 +10,8 @@ import { BUILDS, MODEL_DISCLAIMER, QUANT_NOTE, SKANDA_0, hfFilesUrl, hfUrl } fro
 import { Pill, Reveal } from './ui'
 import { BrandIcon } from '../components/BrandIcon'
 import './skanda-landing.css'
+import './home/home.css'
+import './home/subpage-light.css'
 
 const repo = 'https://github.com/Hitheshkaranth/VoxelRadAI_Terminal/blob/main/'
 const failureReport = `${repo}docs/validation/2026-11-02-labeled-case-failure-report.md`
@@ -24,11 +25,11 @@ export function usePageMeta(title: string, description: string) {
 }
 
 export function Shell({ children }: { children: ReactNode }) {
-  return <div className="sk-page sk-subpage">
-    <a className="sk-skip" href="#main">Skip to content</a>
-    <Nav />
+  return <div className="sk-page sk-subpage rg-page">
+    <a className="rg-skip" href="#main">Skip to content</a>
+    <HomeNav />
     <main id="main">{children}</main>
-    <Footer />
+    <HomeFooter />
   </div>
 }
 

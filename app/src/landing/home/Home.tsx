@@ -3,7 +3,7 @@ import { Accordion } from 'radix-ui'
 import { ArrowRight, ArrowUpRight, Brain, Check, FileImage, Menu, Minus, Play, Plus, ScanLine, Server, Stethoscope, Microscope, X, BookOpen, Package, Globe } from 'lucide-react'
 import { track } from '@vercel/analytics'
 import { faqs, img } from '../data'
-import { useReveal } from '../ui'
+import { anchor, useReveal } from '../ui'
 import { BrandIcon, type Brand } from '../../components/BrandIcon'
 import { BUILDS, downloadCommand } from '../../lib/openModels'
 import { ParticleField } from './ParticleField'
@@ -46,18 +46,18 @@ export function HomeNav() {
   useEffect(() => { if (open) sheet.current?.showModal(); else sheet.current?.close() }, [open])
   return <header className="rg-nav" data-scrolled={scrolled}>
     <div className="rg-nav-bar">
-      <a href="#top" aria-label="RadGenis home"><Wordmark /></a>
-      <nav aria-label="Main">{links.map(([label, href]) => <a key={href} href={href}>{label}</a>)}</nav>
+      <a href={anchor('#top')} aria-label="RadGenis home"><Wordmark /></a>
+      <nav aria-label="Main">{links.map(([label, href]) => <a key={href} href={anchor(href)} aria-current={typeof location !== 'undefined' && href === location.pathname ? 'page' : undefined}>{label}</a>)}</nav>
       <div className="rg-nav-end">
         <Btn href="/workspace" tone="light" arrow>Sign in</Btn>
-        <Btn href="#access">Request access</Btn>
+        <Btn href={anchor('#access')}>Request access</Btn>
         <button type="button" className="rg-nav-menu" aria-label="Open menu" onClick={() => setOpen(true)}><Menu size={20} /></button>
       </div>
     </div>
     <dialog ref={sheet} className="rg-sheet" aria-label="Menu" onClose={() => setOpen(false)}>
       <div className="rg-sheet-top"><Wordmark /><button type="button" aria-label="Close menu" onClick={() => setOpen(false)}><X size={22} /></button></div>
-      <ol>{links.map(([label, href], i) => <li key={href}><a href={href} onClick={() => setOpen(false)}><span>{String(i + 1).padStart(2, '0')}</span>{label}<ArrowUpRight size={18} /></a></li>)}</ol>
-      <div className="rg-row"><Btn href="#access" arrow onClick={() => setOpen(false)}>Request access</Btn><Btn href="/workspace" tone="light">Sign in</Btn></div>
+      <ol>{links.map(([label, href], i) => <li key={href}><a href={anchor(href)} onClick={() => setOpen(false)}><span>{String(i + 1).padStart(2, '0')}</span>{label}<ArrowUpRight size={18} /></a></li>)}</ol>
+      <div className="rg-row"><Btn href={anchor('#access')} arrow onClick={() => setOpen(false)}>Request access</Btn><Btn href="/workspace" tone="light">Sign in</Btn></div>
     </dialog>
   </header>
 }
@@ -370,7 +370,7 @@ export function HomeFooter() {
       <ul className="rg-footer-social">{social.map(([icon, name, href]) => <li key={name}><a href={href} target="_blank" rel="noreferrer" aria-label={name} title={name}>{icon}</a></li>)}</ul>
     </div>
     <div className="rg-footer-cols">
-      {columns.map(([title, items]) => <div key={title}><h3>{title}</h3><ul>{items.map(([label, href]) => <li key={label}><a href={href}>{label}</a></li>)}</ul></div>)}
+      {columns.map(([title, items]) => <div key={title}><h3>{title}</h3><ul>{items.map(([label, href]) => <li key={label}><a href={anchor(href)}>{label}</a></li>)}</ul></div>)}
       <p className="rg-footer-copy"><span>© 2026 RadGenis</span><span>Research and evaluation use only. Not a diagnostic device.</span></p>
     </div>
   </footer>
