@@ -19,7 +19,7 @@ A browser workspace for X-ray, CT and MRI reading, where every model finding poi
 
 <br>
 
-<a href="https://radgenis.com"><img src="docs/screenshots/landing/hero.png" alt="RadGenis landing page: 'Grounded Radiology' beside an isometric slice-reading rig: thirteen MRI film plates on guide rods, a scanner ring on a tower, slice 16 on a light box with Skanda V1's amber box, and a report printer" width="100%"></a>
+<a href="https://radgenis.com"><img src="docs/screenshots/landing/hero.png" alt="RadGenis landing page: 'Grounded Radiology' beside a three-plane brain MRI with a tumour (3D Slicer MRBrainTumor1) and the live Skanda V1 read of slice 76" width="100%"></a>
 
 <sub>The <a href="https://radgenis.com">radgenis.com</a> landing page, captured December 1, 2026. The hero figure runs a read as you scroll: the plates spread, the scanner ring sweeps through them, slice 16 moves to the light box and Skanda V1's recorded box draws on. It is an illustration; the plates carry real SOOP sub-47 diffusion MRI slices (OpenNeuro ds004889, CC0) and the box is measured from the recorded read.</sub>
 
