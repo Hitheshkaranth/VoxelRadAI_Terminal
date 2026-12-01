@@ -35,6 +35,14 @@ const comma = impressionFromFindings('Lungs: left lower zone consolidation, no p
 assert.ok(comma.ok)
 if (comma.ok) assert.equal(comma.text, 'Left lower zone consolidation.')
 
+// Unreviewed AI candidates (the draft's marked lines) stay out; a draft of only those is refused with the reason
+const draft = impressionFromFindings('1. Left lower zone pleural effusion. [unreviewed AI candidate]\n2. Right upper zone consolidation.')
+assert.ok(draft.ok)
+if (draft.ok) { assert.equal(draft.text, 'Right upper zone consolidation.'); assert.equal(draft.unreviewed, 1) }
+const onlyAi = impressionFromFindings('1. Cardiomegaly. [unreviewed AI candidate]')
+assert.equal(onlyAi.ok, false)
+if (!onlyAi.ok) assert.match(onlyAi.reason, /unreviewed AI candidate/)
+
 // Refusals: normal-only findings, empty findings, and unfilled template fields
 assert.equal(impressionFromFindings('Lungs are clear. Heart size is normal. No effusion.').ok, false)
 assert.equal(impressionFromFindings('  ').ok, false)

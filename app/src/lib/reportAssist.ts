@@ -7,6 +7,7 @@
 // Imported by scripts/test-report-assist.ts: runtime imports need .ts extensions.
 import { CRITICAL_RESULTS, negatedAt, sentences } from './reportQa.ts'
 import { listFields } from './examTemplates.ts'
+import { UNREVIEWED } from './findingsReport.ts'
 
 // Terms that describe an abnormality. A clause enters the impression only when one of these is affirmed in it
 // (not negated: "No consolidation" stays out). Clauses that only describe normal anatomy are left to Findings.
@@ -27,12 +28,16 @@ const isCritical = (clause: string) => CRITICAL_RESULTS.some(({ match }) => {
 })
 
 export type ImpressionResult =
-  | { ok: true; text: string; statements: number; critical: number }
+  | { ok: true; text: string; statements: number; critical: number; unreviewed: number }
   | { ok: false; reason: string }
 
 /** The abnormal statements of Findings, as an impression: one sentence, or a numbered list, critical results first. */
 export function impressionFromFindings(findings: string): ImpressionResult {
   if (!findings.trim()) return { ok: false, reason: 'Findings is empty. Write the findings first.' }
+  // AI candidates nobody has accepted yet are marked in the draft; they stay out of the impression until reviewed.
+  const lines = findings.split('\n')
+  const unreviewed = lines.filter((line) => line.includes(UNREVIEWED)).length
+  findings = lines.filter((line) => !line.includes(UNREVIEWED)).join('\n')
   if (listFields(findings).length) return { ok: false, reason: 'Findings still has template fields to fill. Fill them first, then build the impression.' }
   const picked: { text: string; critical: boolean; sized: boolean; order: number }[] = []
   const seen = new Set<string>()
@@ -50,10 +55,10 @@ export function impressionFromFindings(findings: string): ImpressionResult {
       picked.push({ text: finish(capital(clause)), critical: isCritical(clause), sized: /\d/.test(clause), order: order++ })
     }
   }
-  if (!picked.length) return { ok: false, reason: 'No abnormal statement found in Findings. Write the impression yourself.' }
+  if (!picked.length) return { ok: false, reason: unreviewed ? `Every abnormal statement in Findings is an unreviewed AI candidate (${unreviewed}). Accept or dismiss them first.` : 'No abnormal statement found in Findings. Write the impression yourself.' }
   picked.sort((a, b) => Number(b.critical) - Number(a.critical) || Number(b.sized) - Number(a.sized) || a.order - b.order)
   const text = picked.length === 1 ? picked[0].text : picked.map((p, i) => `${i + 1}. ${p.text}`).join('\n')
-  return { ok: true, text, statements: picked.length, critical: picked.filter((p) => p.critical).length }
+  return { ok: true, text, statements: picked.length, critical: picked.filter((p) => p.critical).length, unreviewed }
 }
 
 // ---- tidy ------------------------------------------------------------------------------------------------

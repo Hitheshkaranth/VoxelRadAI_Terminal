@@ -702,7 +702,7 @@ export function ReportPanel() {
               <ShellButton type="button" className="btn btn-sm" onClick={() => {
                 const result = impressionFromFindings(report.findings)
                 if (!result.ok) { toast(result.reason, 'info'); return }
-                setAssist({ kind: 'impression', text: result.text, note: `${plural(result.statements, 'abnormal statement')} taken from Findings${result.critical ? `, critical ${result.critical === 1 ? 'result' : 'results'} first` : ''}. Nothing is added that Findings does not say.` })
+                setAssist({ kind: 'impression', text: result.text, note: `${plural(result.statements, 'abnormal statement')} taken from Findings${result.critical ? `, critical ${result.critical === 1 ? 'result' : 'results'} first` : ''}. Nothing is added that Findings does not say.${result.unreviewed ? ` ${plural(result.unreviewed, 'unreviewed AI candidate')} left out until reviewed.` : ''}` })
               }}><ListOrdered size={14} />Impression from findings</ShellButton>
               <ShellButton type="button" className="btn btn-sm btn-plain" onClick={() => {
                 const sections = Object.fromEntries(REPORT_FIELDS.map((f) => [f.key, report[f.key]])) as Record<ReportFieldKey, string>
