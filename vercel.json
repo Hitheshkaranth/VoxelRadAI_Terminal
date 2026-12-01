@@ -46,6 +46,18 @@
   ],
   "rewrites": [
     {
+      "source": "/about",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/impact",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/technology",
+      "destination": "/index.html"
+    },
+    {
       "source": "/skanda-0",
       "destination": "/index.html"
     },

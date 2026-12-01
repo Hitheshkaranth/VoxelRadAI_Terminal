@@ -153,7 +153,7 @@ function PlanCard({ data }: { data: AccountData }) {
       <li><HardDrive size={16} aria-hidden="true" /><span><b>{quota ? fmtBytes(quota) : '10 GB'}</b> account storage</span></li>
       <li><FileText size={16} aria-hidden="true" /><span>Reports, templates, export and patient history</span></li>
     </ul>
-    <a className="sk-pill sk-pill-ghost sk-pill-sm" href="/#pricing"><Roll>Compare plans</Roll></a>
+    <a className="sk-pill sk-pill-ghost sk-pill-sm" href="/technology#pricing"><Roll>Compare plans</Roll></a>
   </Card>
 }
 

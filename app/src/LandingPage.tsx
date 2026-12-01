@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import './landing/home/home.css'
-import { HomeAccess, HomeEvidence, HomeFaqs, HomeFilm, HomeFooter, HomeHero, HomeNav, HomePricing, HomeResources, HomeStack, HomeTeam } from './landing/home/Home'
+import { HomeAccess, HomeEvidence, HomeFilm, HomeFooter, HomeHero, HomeNav, HomeResources, HomeStack } from './landing/home/Home'
 
 /** Public landing page. Visual language after edenmed.com (light canvas, black media panels), with RadGenis content. */
 export function LandingPage() {
@@ -20,10 +20,7 @@ export function LandingPage() {
       <HomeFilm />
       <HomeStack />
       <HomeEvidence />
-      <HomePricing />
       <HomeResources />
-      <HomeTeam />
-      <HomeFaqs />
       <HomeAccess />
     </main>
     <HomeFooter />

@@ -245,5 +245,125 @@
   "kind": "Isometric figure of a slice-reading rig",
   "note": "Plates carry the SOOP sub-47 slices above; the box on slice 16 is measured from soop-47-16-skanda.webp, Skanda V1's recorded read (box only)",
   "overlay": "recorded"
+ },
+ {
+  "file": "site/tech-ring.webp",
+  "source": "Generated with an image model (app/scripts/site-images-brief.md)",
+  "dataset": "Illustration",
+  "kind": "Abstract ring of light",
+  "note": "Generated illustration: no patient, no real site, no screen content",
+  "overlay": null
+ },
+ {
+  "file": "site/tech-cloud.webp",
+  "source": "Generated with an image model (app/scripts/site-images-brief.md)",
+  "dataset": "Illustration",
+  "kind": "Abstract point cloud",
+  "note": "Generated illustration: no patient, no real site, no screen content",
+  "overlay": null
+ },
+ {
+  "file": "site/impact-hero.webp",
+  "source": "Generated with an image model (app/scripts/site-images-brief.md)",
+  "dataset": "Illustration",
+  "kind": "Night lights over the Indian subcontinent",
+  "note": "Generated illustration: no patient, no real site, no screen content",
+  "overlay": null
+ },
+ {
+  "file": "site/impact-remote.webp",
+  "source": "Generated with an image model (app/scripts/site-images-brief.md)",
+  "dataset": "Illustration",
+  "kind": "Radiologist reading at night",
+  "note": "Generated illustration: no patient, no real site, no screen content",
+  "overlay": null
+ },
+ {
+  "file": "site/impact-second.webp",
+  "source": "Generated with an image model (app/scripts/site-images-brief.md)",
+  "dataset": "Illustration",
+  "kind": "Two clinicians at a reading display",
+  "note": "Generated illustration: no patient, no real site, no screen content",
+  "overlay": null
+ },
+ {
+  "file": "site/impact-teaching.webp",
+  "source": "Generated with an image model (app/scripts/site-images-brief.md)",
+  "dataset": "Illustration",
+  "kind": "Students at a light box",
+  "note": "Generated illustration: no patient, no real site, no screen content",
+  "overlay": null
+ },
+ {
+  "file": "site/about-hero.webp",
+  "source": "Generated with an image model (app/scripts/site-images-brief.md)",
+  "dataset": "Illustration",
+  "kind": "Monitor in a warm rock room",
+  "note": "Generated illustration: no patient, no real site, no screen content",
+  "overlay": null
+ },
+ {
+  "file": "site/about-mission.webp",
+  "source": "Generated with an image model (app/scripts/site-images-brief.md)",
+  "dataset": "Illustration",
+  "kind": "Empty reading room at dusk",
+  "note": "Generated illustration: no patient, no real site, no screen content",
+  "overlay": null
+ },
+ {
+  "file": "site/stage-import.webp",
+  "source": "radgenis.com/demo, empty study",
+  "dataset": "Recorded workspace",
+  "kind": "App screenshot",
+  "note": "Captured December 1, 2026",
+  "overlay": null
+ },
+ {
+  "file": "site/stage-analyse.webp",
+  "source": "radgenis.com/demo, Demo 1 recorded read",
+  "dataset": "Recorded workspace",
+  "kind": "App screenshot",
+  "note": "Captured December 1, 2026",
+  "overlay": "recorded"
+ },
+ {
+  "file": "site/stage-review.webp",
+  "source": "radgenis.com/demo, Demo 2 candidates",
+  "dataset": "Recorded workspace",
+  "kind": "App screenshot",
+  "note": "Captured December 1, 2026",
+  "overlay": "recorded"
+ },
+ {
+  "file": "site/stage-report.webp",
+  "source": "radgenis.com/demo, report editor",
+  "dataset": "Recorded workspace",
+  "kind": "App screenshot",
+  "note": "Captured December 1, 2026",
+  "overlay": null
+ },
+ {
+  "file": "site/stage-deliver.webp",
+  "source": "radgenis.com/demo, share sheet",
+  "dataset": "Recorded workspace",
+  "kind": "App screenshot",
+  "note": "Captured December 1, 2026",
+  "overlay": null
+ },
+ {
+  "file": "site/stage-read.webp",
+  "source": "docs/screenshots/latest/ct-lung-nodule.png (live read)",
+  "dataset": "Recorded workspace",
+  "kind": "App screenshot",
+  "note": "Captured December 1, 2026",
+  "overlay": "recorded"
+ },
+ {
+  "file": "site/stage-measure.webp",
+  "source": "docs/screenshots/latest/profile-usage.png (local build, sample data)",
+  "dataset": "Recorded workspace",
+  "kind": "App screenshot",
+  "note": "Captured December 1, 2026",
+  "overlay": null
  }
 ]

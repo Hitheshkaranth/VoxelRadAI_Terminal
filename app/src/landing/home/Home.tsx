@@ -21,7 +21,7 @@ export function Btn({ href, children, tone = 'dark', arrow = false, onClick }: {
 }
 
 /** Fades and un-blurs its children once they scroll into view. */
-function Reveal({ as: Tag = 'div', className, children, ...rest }: { as?: 'div' | 'header' | 'article'; className?: string; children: ReactNode; id?: string }) {
+export function Reveal({ as: Tag = 'div', className, children, ...rest }: { as?: 'div' | 'header' | 'article'; className?: string; children: ReactNode; id?: string }) {
   const ref = useReveal<HTMLDivElement>()
   return <Tag ref={ref} className={`rg-reveal ${className ?? ''}`} {...rest}>{children}</Tag>
 }
@@ -32,7 +32,8 @@ function Wordmark({ light = false }: { light?: boolean }) {
 
 /* ------------------------------------------------------------------ nav */
 
-const links = [['Technology', '#technology'], ['Evidence', '#evidence'], ['Pricing', '#pricing'], ['Research', '#resources'], ['Docs', '/docs']] as const
+// Site pages, as on the reference: the home page stays short and the depth lives on these.
+const links = [['Technology', '/technology'], ['Impact', '/impact'], ['Research', '/benchmarks'], ['About', '/about'], ['Docs', '/docs']] as const
 
 export function HomeNav() {
   const [scrolled, setScrolled] = useState(false)
@@ -259,7 +260,7 @@ export function HomeResources() {
 
 type Profile = readonly [label: string, href: string, handle: string]
 const brandOf: Record<string, Brand> = { GitHub: 'github', 'Hugging Face': 'huggingface', X: 'x' }
-const team: readonly { name: string; role: string; photo: string; bio: string; profiles: readonly Profile[] }[] = [
+export const team: readonly { name: string; role: string; photo: string; bio: string; profiles: readonly Profile[] }[] = [
   { name: 'Hithesh Karanth', role: 'Co-Founder & CTO', photo: '/team/hithesh-karanth.webp', bio: 'Builds the reading workspace, the volume viewer and the Skanda models, from training to benchmarks.', profiles: [['GitHub', 'https://github.com/Hitheshkaranth', '@Hitheshkaranth'], ['Hugging Face', 'https://huggingface.co/hitheshkaranth', 'hitheshkaranth'], ['X', 'https://x.com/HitheshKaranth', '@HitheshKaranth'], ['Website', 'https://hitheshkaranth.dev', 'hitheshkaranth.dev']] },
   { name: 'Dr Skanda Kumar Udupa', role: 'Co-Founder & CMO · Radiologist', photo: '/team/skanda-kumar-udupa.webp', bio: 'Radiologist and clinical lead: sets what the models must find and reviews their outlines and reports.', profiles: [['X', 'https://x.com/skandaudupa14g1', '@skandaudupa14g1']] },
   { name: 'Karishma Karanth', role: 'Co-Founder & COO', photo: '/team/karishma-karanth.webp', bio: 'Runs operations, partnerships and clinical pilots. MBA, University of Leeds, UK (2025).', profiles: [['LinkedIn', 'https://www.linkedin.com/in/karishma-k09/', 'karishma-k09'], ['X', 'https://x.com/Karishmakj67', '@Karishmakj67']] },
@@ -356,9 +357,9 @@ const social: [ReactNode, string, string][] = [
   [<Package key="rel" size={18} />, 'Releases', 'https://github.com/Hitheshkaranth/VoxelRadAI_Terminal/releases'],
 ]
 const columns = [
-  ['Product', [['Demo', '/demo'], ['Sign in', '/workspace'], ['Request access', '#access'], ['Pricing', '#pricing'], ['API docs', '/docs']]],
-  ['Model', [['Skanda V1', '#technology'], ['Benchmarks', '/benchmarks'], ['Skanda-0', '/skanda-0'], ['Known limitations', failureReport], ['Image provenance', '/landing/provenance.json']]],
-  ['Company', [['Team', '#about'], ['Privacy', '/privacy'], ['Terms', '/terms'], ['Report an issue', 'https://github.com/Hitheshkaranth/VoxelRadAI_Terminal/issues']]],
+  ['Product', [['Technology', '/technology'], ['Pricing', '/technology#pricing'], ['Demo', '/demo'], ['API docs', '/docs'], ['Sign in', '/workspace']]],
+  ['Company', [['About', '/about'], ['Impact', '/impact'], ['Team', '/about#team'], ['Request access', '/#access'], ['Report an issue', 'https://github.com/Hitheshkaranth/VoxelRadAI_Terminal/issues']]],
+  ['Research', [['Benchmarks', '/benchmarks'], ['Skanda-0', '/skanda-0'], ['Known limitations', failureReport], ['Image provenance', '/landing/provenance.json'], ['Privacy', '/privacy'], ['Terms', '/terms']]],
 ] as const
 
 export function HomeFooter() {

@@ -54,6 +54,9 @@ const WorkspaceRoot = lazy(() => import('./WorkspaceRoot').then((m) => ({ defaul
 const DemoRoot = lazy(() => import('./DemoRoot').then((m) => ({ default: m.DemoRoot })))
 const Skanda0Page = lazy(() => import('./landing/Pages').then((m) => ({ default: m.Skanda0Page })))
 const BenchmarksPage = lazy(() => import('./landing/Pages').then((m) => ({ default: m.BenchmarksPage })))
+const TechnologyPage = lazy(() => import('./landing/home/SitePages').then((m) => ({ default: m.TechnologyPage })))
+const ImpactPage = lazy(() => import('./landing/home/SitePages').then((m) => ({ default: m.ImpactPage })))
+const AboutPage = lazy(() => import('./landing/home/SitePages').then((m) => ({ default: m.AboutPage })))
 const DocsPage = lazy(() => import('./landing/DocsPage').then((m) => ({ default: m.DocsPage })))
 const AccountRoot = lazy(() => import('./account/AccountRoot').then((m) => ({ default: m.AccountRoot })))
 const path = window.location.pathname.replace(/\/+$/, '') || '/'
@@ -62,6 +65,9 @@ function Route() {
   if (path === '/skanda-0') return <Skanda0Page />
   if (path === '/benchmarks') return <BenchmarksPage />
   if (path === '/docs') return <DocsPage />
+  if (path === '/technology') return <TechnologyPage />
+  if (path === '/impact') return <ImpactPage />
+  if (path === '/about') return <AboutPage />
   if (path === '/account') return <AccountRoot />
   if (path === '/' && !new URLSearchParams(window.location.search).has('oidc')) return <LandingPage />
   return <WorkspaceRoot />

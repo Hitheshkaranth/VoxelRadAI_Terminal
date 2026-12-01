@@ -692,7 +692,7 @@ export function DocsPage() {
             <li><b>Read time</b> above is model time per image on the pre-registered confirmatory set. Queue wait and GPU start-up come on top; a cold start can take a minute.</li>
             <li><b>Shared GPU queue.</b> Hosted reads share one GPU queue: one read at a time per GPU worker, with up to eight waiting. Send reads in sequence; parallel requests only queue. There is no per-key concurrency limit, so pace your own batches.</li>
             <li><b>Volumes add up.</b> A 100-slice CT sent slice by slice is roughly 100 × {s(secCt)} of model time, before queueing.</li>
-            <li><b>Dedicated capacity</b> is available on the Enterprise and on-premise plan; see <a className="sk-inline-link" href="/#pricing">pricing</a>.</li>
+            <li><b>Dedicated capacity</b> is available on the Enterprise and on-premise plan; see <a className="sk-inline-link" href="/technology#pricing">pricing</a>.</li>
             <li><b>No uptime commitment.</b> The hosted API is a research service on shared GPU capacity, with no service-level agreement.</li>
           </ul>
         </Section>
