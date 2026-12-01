@@ -20,3 +20,4 @@ output/
 
 # Generated design inspection captures
 .taste-skill/
+app/report.json
