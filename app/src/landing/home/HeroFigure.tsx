@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 import meta from './heroFigure.json'
-import '../../../scripts/hero-figure/kit/iso.css'
+import './iso.css' // the anatomy kit's ISO_CSS (scripts/ is not deployed)
 
 // The hero's slice-reading rig (art built by scripts/hero-figure/build.mjs). Scroll drives one number, p from 0 to 1;
 // everything on screen is a pure function of it. Moving parts are pre-built groups moved by screen translations
