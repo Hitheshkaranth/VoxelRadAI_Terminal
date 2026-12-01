@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useRef, type ReactNode } from 'react'
 
 /** Letter-by-letter roll on hover, as on the reference's buttons. The second copy is hidden from assistive tech. */
 export function Roll({ children }: { children: string }) {
@@ -28,17 +28,6 @@ export function useReveal<T extends HTMLElement>() {
 export function Reveal({ as: Tag = 'div', className, children, ...rest }: { as?: 'div' | 'section' | 'article' | 'header'; className?: string; children: ReactNode; id?: string; 'aria-labelledby'?: string }) {
   const ref = useReveal<HTMLDivElement>()
   return <Tag ref={ref} className={`sk-reveal ${className ?? ''}`} {...rest}>{children}</Tag>
-}
-
-export function useReducedMotion() {
-  const [reduced, setReduced] = useState(() => typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches)
-  useEffect(() => {
-    const mq = matchMedia('(prefers-reduced-motion: reduce)')
-    const on = () => setReduced(mq.matches)
-    mq.addEventListener('change', on)
-    return () => mq.removeEventListener('change', on)
-  }, [])
-  return reduced
 }
 
 export const pct = (v: number, digits = 0) => `${v.toFixed(digits)}%`
