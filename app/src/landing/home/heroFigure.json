@@ -1,0 +1,54 @@
+{
+ "width": 680,
+ "height": 760,
+ "basis": [
+  [
+   1.05356,
+   0.67425
+  ],
+  [
+   -1.3485,
+   0.52678
+  ],
+  [
+   0,
+   -1.48201
+  ]
+ ],
+ "plates": 13,
+ "slices": [
+  2,
+  4,
+  6,
+  8,
+  10,
+  12,
+  14,
+  16,
+  18,
+  20,
+  22,
+  24,
+  26
+ ],
+ "boxPlate": 7,
+ "plateThickness": 1.6,
+ "z0": 12,
+ "gapRest": 2.4,
+ "gapOpen": 11,
+ "ring": {
+  "home": 1.5,
+  "park": 152,
+  "h": 8
+ },
+ "light": {
+  "x": 121,
+  "y": 11,
+  "top": 27
+ },
+ "yokeKey": 166,
+ "lightKey": 27,
+ "printerKey": 24,
+ "cardKey": 24.5,
+ "cardOut": 38
+}

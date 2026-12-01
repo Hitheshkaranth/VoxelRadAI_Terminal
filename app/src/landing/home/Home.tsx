@@ -7,6 +7,7 @@ import { anchor, useReveal } from '../helpers'
 import { BrandIcon, type Brand } from '../../components/BrandIcon'
 import { BUILDS, downloadCommand } from '../../lib/openModels'
 import { ParticleField } from './ParticleField'
+import { HeroFigure } from './HeroFigure'
 
 const repo = 'https://github.com/Hitheshkaranth/VoxelRadAI_Terminal/blob/main/'
 const failureReport = `${repo}docs/validation/2026-11-02-labeled-case-failure-report.md`
@@ -65,23 +66,21 @@ export function HomeNav() {
 /* ------------------------------------------------------------------ 1 · hero */
 
 export function HomeHero() {
-  const video = useRef<HTMLVideoElement>(null)
-  // The sweep plays muted on a loop; with reduced motion only its first frame (the poster) is shown.
-  useEffect(() => { if (!matchMedia('(prefers-reduced-motion: reduce)').matches) void video.current?.play().catch(() => {}) }, [])
-  return <section className="rg-hero" id="top" aria-labelledby="hero-title">
-    <div className="rg-hero-copy">
-      <h1 id="hero-title">Grounded<br />Radiology</h1>
-      <hr />
-      <div className="rg-hero-foot">
-        <p className="rg-lead">Skanda V1 reads X-ray, CT and MRI, drafts the report and points to the pixels behind every finding.</p>
-        <div className="rg-row"><Btn href="#technology" arrow>How Skanda reads</Btn><Btn href="/demo" tone="light">Try the demo</Btn></div>
-        <a className="rg-hero-note" href="/skanda-0"><BrandIcon name="huggingface" size={15} />Skanda-0 is open source · bf16, int8 and int4<ArrowUpRight size={13} /></a>
+  const section = useRef<HTMLElement>(null)
+  return <section ref={section} className="rg-hero" id="top" aria-labelledby="hero-title">
+    <div className="rg-hero-pin">
+      <div className="rg-hero-copy">
+        <h1 id="hero-title">Grounded<br />Radiology</h1>
+        <hr />
+        <div className="rg-hero-foot">
+          <p className="rg-lead">Skanda V1 reads X-ray, CT and MRI, drafts the report and points to the pixels behind every finding.</p>
+          <div className="rg-row"><Btn href="#technology" arrow>How Skanda reads</Btn><Btn href="/demo" tone="light">Try the demo</Btn></div>
+          <a className="rg-hero-note" href="/skanda-0"><BrandIcon name="huggingface" size={15} />Skanda-0 is open source · bf16, int8 and int4<ArrowUpRight size={13} /></a>
+          <p className="rg-hero-scroll" aria-hidden="true"><span />Scroll to run a read</p>
+        </div>
       </div>
+      <HeroFigure section={section} />
     </div>
-    <figure className="rg-hero-panel">
-      <video ref={video} src="/landing/home/mr-sweep.mp4" poster="/landing/home/mr-sweep-poster.webp" muted loop playsInline preload="auto" aria-label="Axial MRI of the head, sweeping from the skull base to the top of the head" />
-      <figcaption><span className="rg-dot" />MR head · axial T1 · public teaching volume</figcaption>
-    </figure>
   </section>
 }
 

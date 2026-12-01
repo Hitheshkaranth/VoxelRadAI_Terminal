@@ -229,5 +229,21 @@
   "kind": "Device mockup",
   "note": "Generated two-monitor photo (green screens) with two real frames of the recorded demo keyed in",
   "overlay": "recorded"
+ },
+ {
+  "file": "home/slices/dwi-02.webp \u2026 dwi-26.webp",
+  "source": "OpenNeuro ds004889 sub-47_rec-TRACE_dwi.nii.gz",
+  "dataset": "SOOP acute stroke MRI (OpenNeuro ds004889), CC0",
+  "kind": "Brain MRI DWI axial slices 2,4,\u2026,26 of 26",
+  "note": "Every other slice, oriented as the app shows them, displayed 0-750 with gamma 0.85 for the small hero plates (scripts/hero-figure/slices.py)",
+  "overlay": null
+ },
+ {
+  "file": "home/hero-figure.svg",
+  "source": "scripts/hero-figure/build.mjs",
+  "dataset": "Illustration",
+  "kind": "Isometric figure of a slice-reading rig",
+  "note": "Plates carry the SOOP sub-47 slices above; the box on slice 16 is measured from soop-47-16-skanda.webp, Skanda V1's recorded read (box only)",
+  "overlay": "recorded"
  }
 ]
