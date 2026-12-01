@@ -701,3 +701,5 @@
 .tpl-lh-side { display: grid; gap: var(--sp-2); justify-items: start; min-width: 0; }
 .tpl-lh-side label:not(.btn) { width: 100%; }
 @media (max-width: 520px) { .tpl-lh { grid-template-columns: 1fr; } }
+.rp-check-blockers { margin-bottom: var(--sp-3); }
+.rp-check-blockers .rp-check-item svg { color: var(--red, #d93025); }

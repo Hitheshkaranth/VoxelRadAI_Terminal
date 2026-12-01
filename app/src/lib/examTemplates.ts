@@ -27,9 +27,11 @@ export interface FieldRange {
   end: number
   /** 'choice' = picklist, 'blank' = [___], 'label' = a named value to replace. */
   kind: 'label' | 'choice' | 'blank'
-  /** Text inside the brackets. */
+  /** Text inside the brackets, without a trailing required mark. */
   label: string
   options: string[]
+  /** Written with a trailing * ([size mm*], [left/right*], [___*]): the report cannot be signed until it is filled. */
+  required: boolean
 }
 
 // One line, no nested brackets, short enough to be a field rather than prose that happens to use brackets.
@@ -38,11 +40,12 @@ const FIELD = /\[([^[\]\n]{1,120})\]/g
 export function listFields(text: string): FieldRange[] {
   const fields: FieldRange[] = []
   for (const match of text.matchAll(FIELD)) {
-    const label = match[1]
+    const required = /\*\s*$/.test(match[1])
+    const label = required ? match[1].replace(/\*\s*$/, '') : match[1]
     const start = match.index ?? 0
     const options = label.split('/').map((o) => o.trim()).filter(Boolean)
     const kind = /^\s*_+\s*$/.test(label) ? 'blank' : options.length > 1 ? 'choice' : 'label'
-    fields.push({ start, end: start + match[0].length, kind, label: label.trim(), options: kind === 'choice' ? options : [] })
+    fields.push({ start, end: start + match[0].length, kind, label: label.trim(), options: kind === 'choice' ? options : [], required })
   }
   return fields
 }
@@ -69,6 +72,9 @@ export function unresolvedFields(sections: Partial<Record<ReportFieldKey, string
   const order: ReportFieldKey[] = ['technique', 'comparison', 'findings', 'impression', 'recommendations']
   return order.flatMap((section) => listFields(sections[section] ?? '').map((field) => ({ section, field })))
 }
+
+/** Required fields still unfilled: signing is blocked until these are gone. */
+export const requiredUnfilled = (sections: Partial<Record<ReportFieldKey, string>>) => unresolvedFields(sections).filter((u) => u.field.required)
 
 /** How a field reads in a list: options joined, blanks as a line. */
 export const fieldLabel = (field: FieldRange) => (field.kind === 'blank' ? '___' : field.kind === 'choice' ? field.options.join(' / ') : field.label)

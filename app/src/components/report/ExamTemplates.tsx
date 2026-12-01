@@ -18,7 +18,7 @@ import { REPORT_FIELD_KEYS, type ReportFieldKey, type Study } from '../../types'
 import { DEFAULT_SECTION_TITLES } from '../../lib/reportTemplates'
 
 const MODALITY_LABEL: Record<ExamModality, string> = { XR: 'X-ray', CT: 'CT', MR: 'MRI', US: 'Ultrasound', OT: 'Other' }
-const FIELD_HINT = 'Fields: [label] to replace, [left/right] to pick one, [___] for a blank. Tab, Shift+Tab or F2 moves between fields; unfilled fields are flagged at sign-off.'
+const FIELD_HINT = 'Fields: [label] to replace, [left/right] to pick one, [___] for a blank. Tab, Shift+Tab or F2 moves between fields; end a field with * ([size mm*]) to make it required: the report cannot be signed until it is filled; other unfilled fields are flagged at sign-off.'
 
 const matches = (t: ExamTemplate, query: string) => {
   const q = query.trim().toLowerCase()

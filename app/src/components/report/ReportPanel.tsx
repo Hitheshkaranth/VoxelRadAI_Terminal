@@ -58,7 +58,7 @@ import { CriticalCommsForm } from './CriticalCommsForm'
 import { FollowUpsCard } from './FollowUpsCard'
 import { signFollowUps, syncFollowUps, undecidedFollowUps } from '../../lib/followUps'
 import { ExamLibrarySheet, ExamTemplatePicker } from './ExamTemplates'
-import { fieldLabel, mergeTemplateSections, unresolvedFields, type ExamTemplate } from '../../lib/examTemplates'
+import { fieldLabel, mergeTemplateSections, requiredUnfilled, unresolvedFields, type ExamTemplate } from '../../lib/examTemplates'
 import { plainToHtml } from '../../lib/richText'
 import './report.css'
 
@@ -197,10 +197,15 @@ function signChecklist(study: Study, report: ReportDraft, stale: boolean): strin
   const undecided = undecidedFollowUps(syncFollowUps(report))
   if (undecided.length)
     items.push(`${plural(undecided.length, 'follow-up recommendation')} not marked Track or Decline: “${undecided[0].text}”${undecided.length > 1 ? ', …' : ''}`)
-  const fields = unresolvedFields(report)
+  const fields = unresolvedFields(report).filter((f) => !f.field.required)
   if (fields.length)
     items.push(`${plural(fields.length, 'template field')} not filled in: ${fields.slice(0, 3).map((f) => `[${fieldLabel(f.field)}]`).join(', ')}${fields.length > 3 ? ', …' : ''}.`)
   return items
+}
+
+/** Items that stop signing outright: required template fields ([value*]) still in the text. */
+function signBlockers(report: ReportDraft): string[] {
+  return requiredUnfilled(report).map(({ section, field }) => `Required field in ${section}: [${fieldLabel(field)}]`)
 }
 
 /** AI findings left out of the draft. Collapsed to a count; expands to each one with a Re-include action. */
@@ -268,6 +273,7 @@ export function ReportPanel() {
 
   const [confirmRegen, setConfirmRegen] = useState(false)
   const [checklist, setChecklist] = useState<string[] | null>(null)
+  const [blockers, setBlockers] = useState<string[]>([])
   const [copied, setCopied] = useState(false)
   const [previewOpen, setPreviewOpen] = useState(false)
   const [shareOpen, setShareOpen] = useState(false)
@@ -339,7 +345,9 @@ export function ReportPanel() {
   const onSign = useCallback(() => {
     if (!study || !report) return
     const items = signChecklist(study, report, stale)
-    if (items.length) setChecklist(items)
+    const blocked = signBlockers(report)
+    setBlockers(blocked)
+    if (items.length || blocked.length) setChecklist(items)
     else sign()
   }, [study, report, stale, sign])
 
@@ -789,18 +797,21 @@ export function ReportPanel() {
         open={checklist != null}
         onClose={() => setChecklist(null)}
         title="Before you sign"
-        subtitle="These items are unresolved. You can go back and fix them, or sign anyway."
+        subtitle={blockers.length ? 'Fill the required fields first. Tab or F2 in a section jumps to its fields.' : 'These items are unresolved. You can go back and fix them, or sign anyway.'}
         footer={
           <>
-            <ShellButton type="button" className="btn" onClick={() => setChecklist(null)}>
+            <ShellButton type="button" className={blockers.length ? 'btn btn-primary' : 'btn'} onClick={() => setChecklist(null)}>
               Go back
             </ShellButton>
-            <ShellButton type="button" className="btn btn-primary" onClick={() => sign(checklist ?? [])}>
+            {!blockers.length && <ShellButton type="button" className="btn btn-primary" onClick={() => sign(checklist ?? [])}>
               Sign anyway
-            </ShellButton>
+            </ShellButton>}
           </>
         }
       >
+        {blockers.length > 0 && <ul className="rp-check-list rp-check-blockers" aria-label="Required before signing">
+          {blockers.map((item) => <li key={item} className="rp-check-item"><AlertTriangle size={14} /><span>{item}</span></li>)}
+        </ul>}
         <ul className="rp-check-list">
           {(checklist ?? []).map((item) => (
             <li key={item} className="rp-check-item">

@@ -8,6 +8,7 @@ import {
   normalizeModality,
   studyExamHints,
   suggestTemplates,
+  requiredUnfilled,
   unresolvedFields,
 } from '../src/lib/examTemplates.ts'
 import { BUILTIN_MACROS, expandMacro, findMacro, macroShortcut, type ReportMacro } from '../src/lib/macros.ts'
@@ -21,6 +22,14 @@ assert.deepEqual(fields[0].options, ['right', 'left'])
 assert.equal(text.slice(fields[1].start, fields[1].end), '[___]')
 assert.equal(fields[2].label, 'Normal')
 assert.deepEqual(listFields('No brackets here. [unclosed and\n] split'), [])
+
+// Required fields: a trailing * marks them, and only they block signing
+const req = listFields('Nodule [size mm*], [left/right*], [___*], [Optional]')
+assert.deepEqual(req.map((f) => [f.kind, f.required]), [['label', true], ['choice', true], ['blank', true], ['label', false]])
+assert.equal(req[0].label, 'size mm')
+assert.deepEqual(req[1].options, ['left', 'right'])
+assert.deepEqual(requiredUnfilled({ findings: 'Size [___*] mm, grade [I/II]' }).map((u) => u.field.kind), ['blank'])
+assert.deepEqual(requiredUnfilled({ findings: 'Size 4 mm, grade [I/II]' }), [])
 
 // Navigation wraps around in both directions
 assert.equal(nextField(text, 0)?.start, fields[0].start)
