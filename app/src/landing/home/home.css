@@ -340,13 +340,27 @@
   .rg-reveal{opacity:1;transform:none;filter:none}
 }
 
-/* hero: a real brain MRI read slice by slice (HeroScan) */
-.rg-scan{position:relative;display:grid;grid-template-rows:auto minmax(0,1fr) auto;min-height:0;overflow:hidden;margin:0;padding:14px 16px;background:#000;border-radius:var(--rg-radius);color:#bdbdbd;font:500 11px/1.3 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.02em;animation:rg-in 1.2s .12s var(--rg-ease) both}
-.rg-scan video{width:100%;height:100%;min-height:0;object-fit:contain;filter:contrast(1.04)}
-.rg-scan-top,.rg-scan-foot{position:relative;z-index:1;display:flex;justify-content:space-between;gap:12px;color:#8a8a8a}
-.rg-scan-foot b{font-weight:500;color:#e8e8e8;font-variant-numeric:tabular-nums}
-.rg-scan-locator{position:absolute;right:16px;bottom:44px;width:min(22%,140px);aspect-ratio:1;overflow:hidden;border-radius:4px;box-shadow:0 0 0 1px #ffffff1f}
-.rg-scan-locator img{display:block;width:100%;height:100%;opacity:.85}
-.rg-scan-locator span{position:absolute;left:0;right:0;top:50%;height:1px;background:#e9a23b;box-shadow:0 0 6px #e9a23b}
-@media (max-width:900px){.rg-scan{aspect-ratio:4/5;padding:10px 12px}.rg-scan-locator{bottom:38px;right:12px}}
+/* hero: a brain MRI with a tumour in a three-plane reading layout (HeroScan) */
+.rg-mri{position:relative;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:12px;min-height:0;overflow:hidden;margin:0;padding:14px 16px;background:radial-gradient(90% 70% at 40% 45%,#16120c 0%,#050505 60%,#000 100%);border-radius:var(--rg-radius);color:#bdbdbd;font:500 11px/1.3 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.02em;animation:rg-in 1.2s .12s var(--rg-ease) both}
+.rg-mri-top,.rg-mri-foot{display:flex;justify-content:space-between;gap:12px;color:#8f8f8f}
+.rg-mri-foot b{font-weight:500;color:#ececec;font-variant-numeric:tabular-nums}
+.rg-mri-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.42fr);gap:12px;min-height:0}
+.rg-mri-axial{position:relative;min-height:0;overflow:hidden;border-radius:8px;background:#000;box-shadow:0 0 0 1px #ffffff14}
+.rg-mri-axial video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.rg-mri-orient{position:absolute;top:50%;color:#8f8f8f;transform:translateY(-50%)}
+.rg-mri-r{left:10px}.rg-mri-l{right:10px}
+.rg-mri-side{display:grid;grid-template-rows:1fr 1fr;gap:12px;min-height:0}
+.rg-mri-side>div{position:relative;min-height:0;overflow:hidden;border-radius:8px;background:#000;box-shadow:0 0 0 1px #ffffff14}
+.rg-mri-side img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.9}
+.rg-mri-side span{position:absolute;left:0;right:0;top:50%;height:1px;background:#e9a23b;box-shadow:0 0 8px #e9a23b}
+.rg-mri-side em{position:absolute;left:8px;bottom:6px;font-style:normal;color:#9a9a9a}
+.rg-mri-read{position:absolute;left:14px;bottom:14px;display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:center;max-width:min(380px,calc(100% - 28px));padding:10px;border-radius:10px;background:#0b0b0bd9;box-shadow:0 0 0 1px #e9a23b55,0 18px 40px -12px #000;backdrop-filter:blur(10px);opacity:0;transform:translateY(12px);transition:opacity .5s var(--rg-ease),transform .5s var(--rg-ease);pointer-events:none}
+.rg-mri-read.is-on{opacity:1;transform:none}
+.rg-mri-read img{width:96px;height:96px;border-radius:6px;object-fit:cover}
+.rg-mri-read div{display:grid;gap:4px;font-family:var(--rg-font);letter-spacing:0}
+.rg-mri-read b{font-size:12px;font-weight:600;color:#e9a23b}
+.rg-mri-read span{font-size:14px;color:#f2f2f2}
+.rg-mri-read small{font-size:11px;color:#8f8f8f}
+@media (max-width:900px){.rg-mri{aspect-ratio:4/5;padding:10px 12px}.rg-mri-grid{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) 34%}.rg-mri-side{grid-template-rows:none;grid-template-columns:1fr 1fr}.rg-mri-read{grid-template-columns:64px minmax(0,1fr)}.rg-mri-read img{width:64px;height:64px}}
+@media (prefers-reduced-motion:reduce){.rg-mri-read{transition:none}}
 @media (max-width:900px){.rg-chapters{grid-template-columns:repeat(2,1fr)}}

@@ -191,22 +191,6 @@
   "overlay": "recorded"
  },
  {
-  "file": "home/mr-sweep.mp4",
-  "source": "app/public/samples/mr-head.nrrd",
-  "dataset": "Slicer MRHead (public teaching volume)",
-  "kind": "MR axial T1 sweep",
-  "note": "Every axial slice from skull base to vertex and back, fixed window, rendered by scripts/render-mr-sweep.py",
-  "overlay": null
- },
- {
-  "file": "home/mr-sweep-poster.webp",
-  "source": "home/mr-sweep.mp4",
-  "dataset": "Slicer MRHead (public teaching volume)",
-  "kind": "MR axial T1",
-  "note": "First frame of the sweep",
-  "overlay": null
- },
- {
   "file": "home/monitor.webp",
   "source": "skanda-demo.mp4 at 2:30",
   "dataset": "Recorded workspace (LUNA16 held-out chest CT)",
@@ -431,11 +415,43 @@
   "overlay": null
  },
  {
-  "file": "home/mr-locator.webp",
-  "source": "3D Slicer MRHead sample, mid-sagittal (scripts/render-mr-locator.py)",
-  "dataset": "Slicer MRHead",
-  "kind": "Scan",
-  "note": "Public teaching volume",
+  "file": "home/mri-tumour-sweep.mp4",
+  "source": "3D Slicer MRBrainTumor1 (sample-xrays/volume-staging/round2/MR-brain-tumor-1.nrrd), axial slices 24-100",
+  "dataset": "3D Slicer MRBrainTumor1",
+  "kind": "Video",
+  "note": "Public research volume, not a patient study",
   "overlay": null
+ },
+ {
+  "file": "home/mri-tumour-poster.webp",
+  "source": "3D Slicer MRBrainTumor1, axial slice 82",
+  "dataset": "3D Slicer MRBrainTumor1",
+  "kind": "Scan",
+  "note": "Public research volume, not a patient study",
+  "overlay": null
+ },
+ {
+  "file": "home/mri-sagittal.webp",
+  "source": "3D Slicer MRBrainTumor1, sagittal through the tumour",
+  "dataset": "3D Slicer MRBrainTumor1",
+  "kind": "Scan",
+  "note": "Public research volume, not a patient study",
+  "overlay": null
+ },
+ {
+  "file": "home/mri-coronal.webp",
+  "source": "3D Slicer MRBrainTumor1, coronal through the tumour",
+  "dataset": "3D Slicer MRBrainTumor1",
+  "kind": "Scan",
+  "note": "Public research volume, not a patient study",
+  "overlay": null
+ },
+ {
+  "file": "home/mri-skanda-76.webp",
+  "source": "Crop of the live Skanda V1 read of slice 76, radgenis.com, December 2, 2026",
+  "dataset": "3D Slicer MRBrainTumor1",
+  "kind": "App screenshot",
+  "note": "Public research volume, not a patient study",
+  "overlay": "recorded"
  }
 ]
