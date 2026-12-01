@@ -275,32 +275,32 @@
   "source": "Generated with an image model (app/scripts/site-images-brief.md)",
   "dataset": "Illustration",
   "kind": "Radiologist reading at night",
-  "note": "Generated illustration: no patient, no real site, no screen content",
-  "overlay": null
+  "note": "Generated illustration; the screens show real RadGenis captures (site/stage-*.webp) or public chest films, composited in. No patient, no real site",
+  "overlay": "recorded"
  },
  {
   "file": "site/impact-second.webp",
   "source": "Generated with an image model (app/scripts/site-images-brief.md)",
   "dataset": "Illustration",
   "kind": "Two clinicians at a reading display",
-  "note": "Generated illustration: no patient, no real site, no screen content",
-  "overlay": null
+  "note": "Generated illustration; the screens show real RadGenis captures (site/stage-*.webp) or public chest films, composited in. No patient, no real site",
+  "overlay": "recorded"
  },
  {
   "file": "site/impact-teaching.webp",
   "source": "Generated with an image model (app/scripts/site-images-brief.md)",
   "dataset": "Illustration",
   "kind": "Students at a light box",
-  "note": "Generated illustration: no patient, no real site, no screen content",
-  "overlay": null
+  "note": "Generated illustration; the screens show real RadGenis captures (site/stage-*.webp) or public chest films, composited in. No patient, no real site",
+  "overlay": "recorded"
  },
  {
   "file": "site/about-hero.webp",
   "source": "Generated with an image model (app/scripts/site-images-brief.md)",
   "dataset": "Illustration",
   "kind": "Monitor in a warm rock room",
-  "note": "Generated illustration: no patient, no real site, no screen content",
-  "overlay": null
+  "note": "Generated illustration; the screens show real RadGenis captures (site/stage-*.webp) or public chest films, composited in. No patient, no real site",
+  "overlay": "recorded"
  },
  {
   "file": "site/about-mission.webp",
@@ -364,6 +364,78 @@
   "dataset": "Recorded workspace",
   "kind": "App screenshot",
   "note": "Captured December 1, 2026",
+  "overlay": null
+ },
+ {
+  "file": "workspace-tour.mp4",
+  "source": "Recorded on radgenis.com/demo, December 1, 2026 (stage clips joined)",
+  "dataset": "Recorded workspace",
+  "kind": "Video",
+  "note": "Real app recording",
+  "overlay": null
+ },
+ {
+  "file": "site/stage-import.mp4",
+  "source": "Recorded on radgenis.com/demo, December 1, 2026",
+  "dataset": "Recorded workspace",
+  "kind": "Video",
+  "note": "Real app recording",
+  "overlay": null
+ },
+ {
+  "file": "site/stage-analyse.mp4",
+  "source": "Recorded on radgenis.com/demo, December 1, 2026",
+  "dataset": "Recorded workspace",
+  "kind": "Video",
+  "note": "Real app recording",
+  "overlay": null
+ },
+ {
+  "file": "site/stage-review.mp4",
+  "source": "Recorded on radgenis.com/demo, December 1, 2026",
+  "dataset": "Recorded workspace",
+  "kind": "Video",
+  "note": "Real app recording",
+  "overlay": null
+ },
+ {
+  "file": "site/stage-report.mp4",
+  "source": "Recorded on radgenis.com/demo, December 1, 2026",
+  "dataset": "Recorded workspace",
+  "kind": "Video",
+  "note": "Real app recording",
+  "overlay": null
+ },
+ {
+  "file": "site/stage-deliver.mp4",
+  "source": "Recorded on radgenis.com/demo, December 1, 2026",
+  "dataset": "Recorded workspace",
+  "kind": "Video",
+  "note": "Real app recording",
+  "overlay": null
+ },
+ {
+  "file": "site/stage-read.mp4",
+  "source": "docs/screenshots/live/skanda-v1-ct-volume.gif (live Skanda V1 CT read)",
+  "dataset": "Recorded workspace",
+  "kind": "Video",
+  "note": "Real app recording",
+  "overlay": null
+ },
+ {
+  "file": "site/stage-measure.mp4",
+  "source": "Pan over docs/screenshots/latest/profile-usage.png (local build, sample data)",
+  "dataset": "Recorded workspace",
+  "kind": "Video",
+  "note": "Real app recording",
+  "overlay": null
+ },
+ {
+  "file": "home/mr-locator.webp",
+  "source": "3D Slicer MRHead sample, mid-sagittal (scripts/render-mr-locator.py)",
+  "dataset": "Slicer MRHead",
+  "kind": "Scan",
+  "note": "Public teaching volume",
   "overlay": null
  }
 ]

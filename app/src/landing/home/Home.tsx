@@ -7,7 +7,7 @@ import { anchor, useReveal } from '../helpers'
 import { BrandIcon, type Brand } from '../../components/BrandIcon'
 import { BUILDS, downloadCommand } from '../../lib/openModels'
 import { ParticleField } from './ParticleField'
-import { HeroFigure } from './HeroFigure'
+import { HeroScan } from './HeroScan'
 
 const repo = 'https://github.com/Hitheshkaranth/VoxelRadAI_Terminal/blob/main/'
 const failureReport = `${repo}docs/validation/2026-11-02-labeled-case-failure-report.md`
@@ -77,17 +77,17 @@ export function HomeHero() {
           <p className="rg-lead">Skanda V1 reads X-ray, CT and MRI, drafts the report and points to the pixels behind every finding.</p>
           <div className="rg-row"><Btn href="#technology" arrow>How Skanda reads</Btn><Btn href="/demo" tone="light">Try the demo</Btn></div>
           <a className="rg-hero-note" href="/skanda-0"><BrandIcon name="huggingface" size={15} />Skanda-0 is open source · bf16, int8 and int4<ArrowUpRight size={13} /></a>
-          <p className="rg-hero-scroll" aria-hidden="true"><span />Scroll to run a read</p>
+          <p className="rg-hero-scroll" aria-hidden="true"><span />Scroll through the scan</p>
         </div>
       </div>
-      <HeroFigure section={section} />
+      <HeroScan section={section} />
     </div>
   </section>
 }
 
 /* ------------------------------------------------------------------ 2 · film */
 
-const chapters = [['0:00', 'Chest X-ray', 0], ['1:46', 'CT volume', 106], ['2:40', 'MRI volume', 160]] as const
+const chapters = [['0:00', 'Import', 0], ['0:06', 'Read a CT', 6.3], ['0:28', 'Analyse', 27.7], ['0:41', 'Review', 40.7], ['0:49', 'Report', 49.2], ['1:03', 'Deliver', 63.2]] as const
 
 export function HomeFilm() {
   const video = useRef<HTMLVideoElement>(null)
@@ -102,12 +102,12 @@ export function HomeFilm() {
   return <section className="rg-section rg-film" id="demo" aria-labelledby="film-title">
     <Reveal as="header" className="rg-head">
       <h2 id="film-title">Turning pixels into<br />findings you can check.</h2>
-      <p className="rg-lead">A report is only as useful as the evidence behind it. Watch Skanda V1 read a chest film, a CT volume and an MRI volume in the workspace, recorded in the app.</p>
+      <p className="rg-lead">A report is only as useful as the evidence behind it. Watch a study go through the workspace: import, a Skanda V1 read of a CT volume, candidate findings, review, the report and a protected share, recorded in the app.</p>
     </Reveal>
     <Reveal className="rg-film-frame">
       {!started && <img className="rg-film-cover" src="/landing/home/reader.webp" alt="A clinician reviewing a chest film in the RadGenis workspace, with Skanda's recorded cardiomegaly outline on screen" loading="lazy" />}
-      <video ref={video} src="/landing/skanda-demo.mp4" poster="/landing/skanda-demo-poster.jpg" preload="none" playsInline controls={started} onPlay={() => setStarted(true)} aria-label="Skanda V1 reading X-ray, CT and MRI in the RadGenis workspace" />
-      {!started && <button type="button" className="rg-film-play" onClick={() => play()}><span><Play size={16} fill="currentColor" /></span>Play the walkthrough · 3:18</button>}
+      <video ref={video} src="/landing/workspace-tour.mp4" poster="/landing/workspace-tour-poster.jpg" preload="none" playsInline controls={started} onPlay={() => setStarted(true)} aria-label="A study going through the RadGenis workspace, from import to a protected share" />
+      {!started && <button type="button" className="rg-film-play" onClick={() => play()}><span><Play size={16} fill="currentColor" /></span>Play the walkthrough · 1:16</button>}
     </Reveal>
     <ol className="rg-chapters" aria-label="Chapters">{chapters.map(([t, label, at]) => <li key={t}><button type="button" onClick={() => play(at)}><b>{t}</b>{label}</button></li>)}</ol>
   </section>

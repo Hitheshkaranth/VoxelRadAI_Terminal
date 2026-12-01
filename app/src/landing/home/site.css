@@ -27,7 +27,7 @@
 .rg-steps-tabs i, .rg-model-tabs i { position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: #000; transform-origin: left; animation: rg-fill linear both; }
 .rg-stage { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 72px); align-items: center; }
 .rg-stage-media { overflow: hidden; aspect-ratio: 16 / 10; background: #0d0d0d; border-radius: var(--rg-radius); box-shadow: 0 0 0 1px #0000000d; }
-.rg-stage-media img { width: 100%; height: 100%; object-fit: cover; object-position: top left; animation: rg-in .7s var(--rg-ease) both; }
+.rg-stage-media :is(img, video) { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top left; animation: rg-in .7s var(--rg-ease) both; }
 .rg-stage-text { display: grid; gap: 16px; justify-items: start; animation: rg-in .6s var(--rg-ease) both; }
 .rg-stage-n { font: 500 12px/1 var(--rg-font); color: var(--rg-faint); letter-spacing: .04em; }
 .rg-stage-text h3 { font-size: clamp(24px, 2.2vw, 32px); line-height: 1.25; letter-spacing: -.02em; }
@@ -135,3 +135,10 @@
 @media (prefers-reduced-motion: reduce) {
   .rg-steps-tabs i, .rg-model-tabs i { animation: none; transform: scaleX(1); }
 }
+
+/* dot fields on the site pages (ParticleField from the home page) */
+.rg-field-site{margin:8px 0 24px;border-bottom:0}
+.rg-field-cap{position:absolute;left:0;bottom:12px;font-size:12px;color:var(--rg-faint)}
+.rg-manifesto-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.rg-manifesto-wrap .rg-field-site{margin:0;height:clamp(360px,38vw,560px)}
+@media (max-width:900px){.rg-manifesto-wrap{grid-template-columns:1fr}}

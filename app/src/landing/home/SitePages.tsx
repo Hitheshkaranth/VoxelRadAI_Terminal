@@ -7,6 +7,7 @@ import { V1_CONFIRMATORY } from '../../lib/skandaV1'
 import { img } from '../data'
 import { Btn, HomeFaqs, HomeFooter, HomeNav, HomePricing, Reveal, team } from './Home'
 import { HeroFigure } from './HeroFigure'
+import { ParticleField } from './ParticleField'
 import './home.css'
 import './site.css'
 
@@ -41,7 +42,7 @@ function Band({ title, action = 'Request access', href = '/#access' }: { title: 
 }
 
 /** Numbered tabs with a progress line that advance on their own while in view (paused on hover, focus or reduced motion). */
-function useAutoTabs(ref: React.RefObject<HTMLElement | null>, count: number, ms = 6500) {
+function useAutoTabs(ref: React.RefObject<HTMLElement | null>, count: number, msOf: number | ((index: number) => number) = 6500) {
   const [index, setIndex] = useState(0)
   const [cycle, setCycle] = useState(0)
   const [paused, setPaused] = useState(false)
@@ -54,6 +55,7 @@ function useAutoTabs(ref: React.RefObject<HTMLElement | null>, count: number, ms
     return () => io.disconnect()
   }, [ref])
   const running = visible && !paused
+  const ms = typeof msOf === 'function' ? msOf(index) : msOf
   useEffect(() => {
     if (!running || matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const t = setTimeout(() => { setIndex((i) => (i + 1) % count); setCycle((c) => c + 1) }, ms)
@@ -62,6 +64,27 @@ function useAutoTabs(ref: React.RefObject<HTMLElement | null>, count: number, ms
   const pick = (i: number) => { setIndex(i); setCycle((c) => c + 1) }
   const hold = { onPointerEnter: () => setPaused(true), onPointerLeave: () => setPaused(false), onFocus: () => setPaused(true), onBlur: () => setPaused(false) }
   return { index, pick, hold, running, ms, cycle }
+}
+
+/** The home page's dot field, cycling through public scans on its own while in view (still under reduced motion). */
+function DotScans({ scans, label, ms = 5200 }: { scans: readonly [string, string][]; label: string; ms?: number }) {
+  const [active, setActive] = useState(0)
+  const ref = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const el = ref.current
+    if (!el || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    let timer = 0
+    const io = new IntersectionObserver(([e]) => {
+      clearInterval(timer)
+      if (e.isIntersecting) timer = window.setInterval(() => setActive((a) => (a + 1) % scans.length), ms)
+    }, { threshold: 0.2 })
+    io.observe(el)
+    return () => { io.disconnect(); clearInterval(timer) }
+  }, [scans.length, ms])
+  return <div ref={ref} className="rg-field rg-field-site">
+    <ParticleField sources={scans.map(([f]) => img(f))} active={active} label={`${label}: dots gathering into ${scans[active][1]}`} />
+    <span className="rg-field-cap">{scans[active][1]}</span>
+  </div>
 }
 
 /* ================================================================== Technology */
@@ -76,9 +99,12 @@ const STAGES = [
   { key: 'Measure', title: 'See the work', text: 'Reads, studies and storage by day, month and year, with the daily allowance marked.', image: 'stage-measure', alt: 'Usage charts with sample data' },
 ] as const
 
+// Clip lengths in seconds (public/landing/site/stage-*.mp4, recorded in the app); each tab runs as long as its clip.
+const CLIP: Record<string, number> = { Import: 6.3, Read: 21.3, Analyse: 13, Review: 8.6, Report: 13.9, Deliver: 12.4, Measure: 9 }
+
 function Stages() {
   const section = useRef<HTMLElement>(null)
-  const t = useAutoTabs(section, STAGES.length)
+  const t = useAutoTabs(section, STAGES.length, (i) => CLIP[STAGES[i].key] * 1000 + 600)
   const s = STAGES[t.index]
   return <section ref={section} className="rg-section" id="workspace" aria-labelledby="ws-title" {...t.hold}>
     <Reveal as="header" className="rg-head">
@@ -90,7 +116,7 @@ function Stages() {
       {st.key}{i === t.index && t.running && <i key={t.cycle} style={{ animationDuration: `${t.ms}ms` }} />}
     </button>)}</div>
     <div className="rg-stage" role="tabpanel">
-      <div className="rg-stage-media"><img key={s.image} src={`${SITE}/${s.image}.webp`} alt={s.alt} loading="lazy" /></div>
+      <div className="rg-stage-media"><video key={s.image} src={`${SITE}/${s.image}.mp4`} poster={`${SITE}/${s.image}-poster.jpg`} autoPlay muted playsInline preload="metadata" aria-label={`Recording: ${s.alt}`} /></div>
       <div className="rg-stage-text" key={s.key}>
         <span className="rg-stage-n">{String(t.index + 1).padStart(2, '0')} / {String(STAGES.length).padStart(2, '0')}</span>
         <h3>{s.title}</h3>
@@ -137,7 +163,7 @@ function Data() {
       <h2 id="data-title">Public, licensed data,<br />split by patient.</h2>
       <p className="rg-lead">Skanda learned from public datasets whose licences allow commercial use. Held-out test cases are never trained on.</p>
     </Reveal>
-    <figure className="rg-data-art"><img src={`${SITE}/tech-cloud.webp`} alt="" loading="lazy" /><figcaption>Illustration</figcaption></figure>
+    <DotScans label="Training modalities" scans={[['cxr-69598', 'a chest X-ray'], ['ct-axial-high', 'an axial CT'], ['mr-coronal', 'a coronal MRI'], ['xr-skull-lateral', 'a lateral skull X-ray'], ['ct-coronal', 'a coronal CT']]} />
     <div className="rg-figures">
       <div><b>{n(TRAINING_TOTAL)}</b><span>labelled training records (Skanda-0)</span><small>{TRAINING_DATA.map((g) => g.modality).join(', ')}</small></div>
       <div><b>{DATASET_COUNT}</b><span>public datasets</span><small>ChestX-Det, NIH ChestX-ray14, DeepLesion, MSD, autoPET, ISLES 2022</small></div>
@@ -215,6 +241,7 @@ export function ImpactPage() {
 
     <section className="rg-section" aria-labelledby="results-title">
       <h2 id="results-title" className="rg-rule-title">Results on cases it never saw</h2>
+      <DotScans label="Held-out cases" scans={[['soop-47-16', 'a diffusion MRI, SOOP sub-47'], ['ct-sagittal', 'a sagittal CT'], ['mr-axial-high', 'an axial MRI'], ['cxr-69598', 'a held-out chest film']]} />
       <dl className="rg-results">{RESULTS.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
       <p className="rg-fine">Skanda V1 model card and its pre-registered confirmatory set ({V1_CONFIRMATORY.columns.join(', ')}). Descriptive numbers; the hypothesis tests are still running. Weaknesses are reported beside the wins: chest X-ray outline recall is {V1_CONFIRMATORY.rows[2].values[0]}%. <a href="/benchmarks">All benchmarks</a>.</p>
     </section>
@@ -267,10 +294,13 @@ export function AboutPage() {
       <figure className="rg-hero-split-media"><img src={`${SITE}/about-hero.webp`} alt="" /><figcaption>Illustration</figcaption></figure>
     </section>
 
-    <section className="rg-section rg-manifesto" aria-label="Why RadGenis">
+    <section className="rg-section rg-manifesto-wrap" aria-label="Why RadGenis">
+    <DotScans label="Scans" scans={[['mr-sagittal', 'a sagittal MRI'], ['ct-axial-brain', 'an axial brain CT'], ['xr-skull-ap', 'a skull X-ray'], ['mr-axial', 'an axial MRI']]} />
+    <div className="rg-manifesto">
       <Reveal><p>A radiology report is a decision someone else acts on. The surgeon, the oncologist and the patient all read it without seeing the scan.</p></Reveal>
       <Reveal><p>AI that writes findings without showing where it saw them asks the radiologist to trust it. We think it should show its work instead: a box, an outline, a region you can check against the film.</p></Reveal>
       <Reveal><p>So we build the workspace, the model and the benchmarks together, publish the failures beside the wins, and keep every finding a draft until a radiologist signs it.</p></Reveal>
+    </div>
     </section>
 
     <Team />
