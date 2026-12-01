@@ -193,3 +193,5 @@
 :root .wl-list-heading select { min-height: 28px; }
 /* the study search shows the same focus ring as every other field */
 :root .wl-sidebar input[type='search']:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+:root .sh-confirm .sh-sheet-body { display: none; }
+:root .sh-confirm { max-width: 440px; }

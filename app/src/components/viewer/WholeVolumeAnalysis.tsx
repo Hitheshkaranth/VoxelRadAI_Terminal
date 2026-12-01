@@ -28,6 +28,7 @@ export function WholeVolumeAnalysis({ volume, modality, title, center, width, on
   const [job, setJob] = useState<VolumeJob | null>(null)
   const [loading, setLoading] = useState(true)
   const [loadError, setLoadError] = useState('')
+  const [confirmRestart, setConfirmRestart] = useState(false)
   const [now, setNow] = useState(() => Date.now())
   useEffect(() => {
     let active = true, unsubscribe: (() => void) | undefined
@@ -71,6 +72,8 @@ export function WholeVolumeAnalysis({ volume, modality, title, center, width, on
   return <section className="volume-analysis" aria-label="Whole volume analysis">
     <div className="volume-analysis-heading"><h3>Volume analysis</h3><ScanButton className="btn btn-primary btn-sm" disabled={loading || !!loadError || running || connection !== 'online' || coverage.complete} onClick={() => run()}>{loading ? 'Restoring…' : coverage.complete ? 'Analysis complete' : running ? 'Analyzing…' : job ? 'Resume analysis' : 'Analyze volume'}</ScanButton></div>
     <p role="status"><strong>{status}</strong>{job ? ` · ${coverage.completed}/${coverage.total} ${coverage.sampled ? `sampled slices (of ${count})` : 'slices'} analyzed` : ''}</p>
+    {/* Why it stopped, where it is seen: directly under the status, not below the method notes. */}
+    {!running && job?.error && <p role="alert" className="volume-analysis-error">{job.error}</p>}
     {!!reads.flatMap(read=>read.analysis?.findings??[]).filter(f=>f.validationIssues?.length).length && <p className="volume-review-note">Some model claims failed source-consistency checks and are withheld from overlays and reports. Review the flagged findings below.</p>}
     {job && <progress aria-label="Volume analysis coverage" max={coverage.total} value={coverage.completed} style={{ width: '100%', accentColor: 'var(--accent)' }} />}
     {job && !coverage.complete && <p className="volume-review-note">Incomplete coverage: {coverage.total - coverage.completed} {coverage.sampled ? 'sampled ' : ''}slices still need a complete response.</p>}
@@ -83,10 +86,14 @@ export function WholeVolumeAnalysis({ volume, modality, title, center, width, on
     {connection !== 'online' && !running && <ScanButton className="btn btn-sm" onClick={() => useApp.getState().openSheet('settings')}>Connect model</ScanButton>}
     {loadError && <p role="alert">{loadError}</p>}
     {job?.notice && <p className="volume-review-note">{job.notice}</p>}
-    {job?.error && <p role="alert">{job.error}</p>}
     {job?.storageError && <p role="alert">{job.storageError}</p>}
     {changed && <p>View or model changed. Resume keeps the original model, endpoint and window. Restart uses current settings.</p>}
-    {!running && job && <ScanButton className="btn btn-sm" onClick={() => { if (window.confirm('Start a new review of every slice with the current settings? The previous saved review will be retained in browser storage.')) run(true) }} disabled={connection !== 'online'}>Restart volume analysis</ScanButton>}
+    {!running && job && (confirmRestart
+      ? <div className="volume-restart-confirm" role="group" aria-label="Confirm restart">
+          <p>Start a new review of every slice with the current settings? The previous saved review stays in this browser.</p>
+          <div><ScanButton className="btn btn-sm" onClick={() => setConfirmRestart(false)}>Cancel</ScanButton><ScanButton className="btn btn-primary btn-sm" disabled={connection !== 'online'} onClick={() => { setConfirmRestart(false); run(true) }}>Restart analysis</ScanButton></div>
+        </div>
+      : <ScanButton className="btn btn-sm" onClick={() => setConfirmRestart(true)} disabled={connection !== 'online'}>Restart volume analysis</ScanButton>)}
     {reads.length > 0 && <div className="volume-analysis-result">
       <details><summary>Raw slice results ({reads.length})</summary>{reads.map((r) => <article key={r.index}>
         <ScanButton className="btn btn-sm" onClick={() => onNavigate(plane, r.index, snapshot!)}>View {plane} slice {r.index + 1}</ScanButton>

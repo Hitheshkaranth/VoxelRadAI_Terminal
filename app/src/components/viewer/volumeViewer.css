@@ -223,3 +223,9 @@
 .volume-label-empty { color:var(--label-2); font-size:11px; white-space:normal; }
 .volume-toolbar { flex-wrap:wrap; }
 @media(max-width:1023px) { .volume-sample-switch button { min-width:44px; min-height:44px; } }
+
+/* why a volume read stopped, right under its status; restart asks inside the panel, not with a browser dialog */
+.volume-analysis-error { margin: 6px 0 0; padding: 8px 10px; border-radius: var(--radius-sm, 6px); background: color-mix(in srgb, var(--red, #e5484d) 12%, transparent); color: var(--label); font-size: 12px; line-height: 1.45; }
+.volume-restart-confirm { display: grid; gap: 8px; margin-top: 8px; padding: 10px; border-radius: var(--radius-sm, 6px); background: var(--bg-hover, rgba(255,255,255,.06)); }
+.volume-restart-confirm p { margin: 0; font-size: 12px; line-height: 1.45; color: var(--label-2); }
+.volume-restart-confirm div { display: flex; gap: 8px; justify-content: flex-end; }

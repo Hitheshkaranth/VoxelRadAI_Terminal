@@ -89,7 +89,9 @@ export function skandaSliceInput(volume: Volume, plane: VolumePlane, index: numb
   source: { modality: string; title: string; bodyPart?: string; sequence?: string; intensityIsHU?: boolean },
   cache?: { mriRange?: [number, number] }): { input: SkandaSliceInput | null; reason?: string } {
   const modality = source.modality.toUpperCase().startsWith('CT') ? 'ct' : /^(MR|MRI)$/.test(source.modality.toUpperCase()) ? 'mri' : null
-  if (!modality) return { input: null, reason: `Skanda reads CT and MRI volumes; this volume is ${source.modality}.` }
+  if (!modality) return { input: null, reason: !source.modality.trim() || /^unknown$/i.test(source.modality.trim())
+    ? 'This volume does not say whether it is CT or MRI. Open Acquisition in the scan toolbar, choose the modality from the source, then analyse again.'
+    : `Skanda reads CT and MRI volumes; this volume is ${source.modality}.` }
   if (plane !== 'axial') return { input: null, reason: 'Skanda was trained on axial slices only. Switch to the axial plane to analyze with Skanda.' }
   if (modality === 'ct' && source.intensityIsHU !== true) return { input: null, reason: 'Confirm that the source CT voxels are calibrated Hounsfield units in Acquisition details before using Skanda. Display window settings cannot establish HU calibration.' }
   const { values, width, height, pixelSpacing } = sliceValues(volume, plane, index)

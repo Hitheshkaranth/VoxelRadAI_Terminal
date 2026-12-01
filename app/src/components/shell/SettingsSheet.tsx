@@ -26,6 +26,7 @@ import { AccountStoragePanel } from './AccountStorage'
 import type { ConnectionState, Settings } from '../../types'
 import './shell.css'
 import './settings.css'
+import { confirmAction } from './confirmStore'
 
 const VERSION = `v${packageInfo.version}`
 
@@ -85,7 +86,7 @@ export function SettingsSheet() {
             try { await logout() } catch (error) { toast(error instanceof Error ? error.message : 'Sign-out failed', 'error'); setSigningOut(false) }
           }}>{signingOut ? 'Signing out…' : 'Sign out'}</ShellButton>}
           {SERVER_MODE && <ShellButton className="btn" disabled={signingOut} title="For shared computers: removes this account's local studies, images and reports from this browser, then signs out." onClick={async () => {
-            if (!window.confirm('Remove all studies, images and reports stored in this browser for this account, then sign out? Studies you have not saved to the server will be lost.')) return
+            if (!await confirmAction({ title: 'Clear this browser and sign out?', message: 'Removes all studies, images and reports stored in this browser for this account. Studies you have not saved to the server will be lost.', confirmLabel: 'Clear and sign out', destructive: true })) return
             setSigningOut(true)
             try {
               cancelReport()

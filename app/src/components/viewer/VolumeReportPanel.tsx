@@ -8,6 +8,7 @@ import { useVolumeReview } from './useVolumeReview'
 import { layoutOf, useTemplates } from '../../lib/reportTemplates'
 import './volumeReview.css'
 import './volumeReport.css'
+import { confirmAction } from '../shell/confirmStore'
 
 export function VolumeReportPanel({volume,modality,onNavigateEvidence}:{volume:Volume;modality:string;onNavigateEvidence?:(plane:VolumePlane,index:number,window:{center:number;width:number})=>void}) {
   const {identity,job,loading,error:loadError}=useVolumeReview(volume,modality)
@@ -28,8 +29,8 @@ export function VolumeReportPanel({volume,modality,onNavigateEvidence}:{volume:V
     setBusy(true);setError('')
     try{await saveVolumeDraft(identity,job.id,nextText,key,markReviewed);setEdit(null);setConfirmed(false)}catch(e){setError(e instanceof Error?e.message:'Could not save draft')}finally{setBusy(false)}
   }
-  const generate=()=>{
-    if(text&&!window.confirm('Replace this draft with the current accepted findings? Unsaved report edits will be replaced.'))return
+  const generate=async()=>{
+    if(text&&!await confirmAction({title:'Replace this draft?',message:'The draft is rebuilt from the current accepted findings. Unsaved report edits will be replaced.',confirmLabel:'Replace draft'}))return
     void save(buildVolumeDraft(job,{systematic}),currentKey)
   }
   const download=()=>{

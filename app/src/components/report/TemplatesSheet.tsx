@@ -18,6 +18,7 @@ import {
 import { REPORT_FIELD_KEYS } from '../../types'
 import { TemplateHeader } from './TemplateHeader'
 import { SystematicLetterhead } from './SystematicReport'
+import { confirmAction } from '../shell/confirmStore'
 
 const toInput = (t: ReportTemplate): TemplateInput => ({ name: t.name, header: { ...t.header, lines: [...t.header.lines] }, footer: { ...t.footer }, sectionTitles: { ...t.sectionTitles },
   ...(t.layout ? { layout: t.layout } : {}), ...(t.signatory ? { signatory: { ...t.signatory, ...(t.signatory.lines ? { lines: [...t.signatory.lines] } : {}) } } : {}), ...(t.signatureLines ? { signatureLines: [...t.signatureLines] } : {}), ...(t.greeting !== undefined ? { greeting: t.greeting } : {}), ...(t.letterhead ? { letterhead: { ...t.letterhead } } : {}) })
@@ -74,7 +75,7 @@ export function TemplatesSheet({ open, onClose, institution }: { open: boolean; 
               </ShellButton>
               <ShellButton type="button" className="btn btn-sm" onClick={() => edit(t)}>Edit</ShellButton>
               <ShellButton type="button" className="icon-btn" aria-label={`Delete ${t.name}`} disabled={busy}
-                onClick={() => { if (window.confirm(`Delete template “${t.name}”? Reports using it switch to your default template.`)) void act(() => remove(t.id), 'Template deleted') }}>
+                onClick={() => { void confirmAction({ title: `Delete template “${t.name}”?`, message: 'Reports using it switch to your default template.', confirmLabel: 'Delete template', destructive: true }).then((ok) => { if (ok) void act(() => remove(t.id), 'Template deleted') }) }}>
                 <Trash2 size={15} />
               </ShellButton>
             </div>

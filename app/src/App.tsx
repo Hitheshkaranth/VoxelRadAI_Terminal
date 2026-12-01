@@ -17,6 +17,7 @@ import { PatientSheet } from './components/shell/PatientSheet'
 import { SettingsSheet } from './components/shell/SettingsSheet'
 import { ModelsSheet } from './components/shell/ModelsSheet'
 import { Toasts } from './components/shell/Toasts'
+import { ConfirmHost } from './components/shell/ConfirmHost'
 import { analyzeImageAction, routeDroppedFiles, useShell } from './components/shell/shellState'
 import { ErrorBoundary } from './components/shell/ErrorBoundary'
 import { VOLUME_SAMPLES } from './lib/volumeSources'
@@ -251,6 +252,7 @@ export default function App() {
       {sheet === 'settings' && <SettingsSheet />}
       {sheet === 'models' && <ModelsSheet />}
       <Toasts />
+      <ConfirmHost />
       {dragging && (
         <div className="sh-dropveil" aria-hidden>
           <div className="sh-dropveil-card">

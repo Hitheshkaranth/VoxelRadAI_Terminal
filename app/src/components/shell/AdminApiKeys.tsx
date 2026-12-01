@@ -2,6 +2,7 @@ import { ShellButton } from './ShellButton'
 import { useEffect, useState, type FormEvent } from 'react'
 import { Copy, Plus, RotateCw } from 'lucide-react'
 import { createApiKey, listApiKeys, revokeApiKey, type ApiKey, type ApiKeyKind, type ApiKeyList, type CreatedApiKey } from '../../lib/apiKeys'
+import { confirmAction } from './confirmStore'
 
 const date = (value: string | null) => value && Number.isFinite(Date.parse(value)) ? new Date(value).toLocaleDateString() : 'Never'
 
@@ -45,7 +46,7 @@ export function AdminApiKeys() {
     finally { setBusy(false) }
   }
   const revoke = async (key: ApiKey) => {
-    if (busy || !window.confirm(`Revoke “${key.label}” for ${key.organisation}? Systems using ${key.prefix}… stop working immediately. This cannot be undone.`)) return
+    if (busy || !await confirmAction({ title: `Revoke “${key.label}”?`, message: `${key.organisation}: systems using ${key.prefix}… stop working immediately. This cannot be undone.`, confirmLabel: 'Revoke key', destructive: true })) return
     setBusy(true); setMessage('')
     try { await revokeApiKey(key.id); setMessage(`Revoked ${key.prefix}…`); reload() }
     catch (reason) { setMessage(reason instanceof Error ? reason.message : 'The key could not be revoked.') }

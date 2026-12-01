@@ -10,6 +10,7 @@ import { uid } from '../../store'
 import { mayContainDicomSeries } from '../../lib/dicomSeries'
 import { splitDicomSeries } from '../../lib/dicomSeriesIntake'
 import { toast } from './toastStore'
+import { confirmAction } from './confirmStore'
 
 export type MobileView = 'studies' | 'viewer' | 'findings' | 'report'
 
@@ -61,7 +62,11 @@ export function analyzeImageAction(studyId: string, imageId: string): boolean {
   const image = study?.images.find((i) => i.id === imageId)
   if (!study || !image || image.status === 'analyzing') return false
   if (image.status === 'done') {
-    if (study.report && !window.confirm('Re-running will make the drafted report out of date. Continue?')) return false
+    if (study.report) {
+      void confirmAction({ title: 'Re-run the analysis?', message: 'The drafted report will be out of date: it was written from the current findings.', confirmLabel: 'Re-run analysis' })
+        .then((ok) => { if (ok) runAnalysis(studyId, imageId, { force: true }) })
+      return true
+    }
     runAnalysis(studyId, imageId, { force: true })
   } else runAnalysis(studyId, imageId)
   return true

@@ -16,6 +16,7 @@ import { allExamTemplates, allMacros, useExamLibrary } from '../../lib/examLibra
 import type { MacroInput, ReportMacro } from '../../lib/macros'
 import { REPORT_FIELD_KEYS, type ReportFieldKey, type Study } from '../../types'
 import { DEFAULT_SECTION_TITLES } from '../../lib/reportTemplates'
+import { confirmAction } from '../shell/confirmStore'
 
 const MODALITY_LABEL: Record<ExamModality, string> = { XR: 'X-ray', CT: 'CT', MR: 'MRI', US: 'Ultrasound', OT: 'Other' }
 const FIELD_HINT = 'Fields: [label] to replace, [left/right] to pick one, [___] for a blank. Tab, Shift+Tab or F2 moves between fields; end a field with * ([size mm*]) to make it required: the report cannot be signed until it is filled; other unfilled fields are flagged at sign-off.'
@@ -206,7 +207,7 @@ export function ExamLibrarySheet({ open, onClose }: { open: boolean; onClose: ()
                     <>
                       <ShellButton type="button" className="btn btn-sm" onClick={() => setEditing({ id: t.id, template: toDraft(t) })}>Edit</ShellButton>
                       <ShellButton type="button" className="icon-btn" aria-label={`Delete ${t.name}`} disabled={busy}
-                        onClick={() => { if (window.confirm(`Delete exam template “${t.name}”?`)) void act(() => removeTemplate(t.id), 'Exam template deleted') }}>
+                        onClick={() => { void confirmAction({ title: `Delete exam template “${t.name}”?`, message: 'Reports already written with it keep their text.', confirmLabel: 'Delete template', destructive: true }).then((ok) => { if (ok) void act(() => removeTemplate(t.id), 'Exam template deleted') }) }}>
                         <Trash2 size={15} />
                       </ShellButton>
                     </>
@@ -229,7 +230,7 @@ export function ExamLibrarySheet({ open, onClose }: { open: boolean; onClose: ()
                     <>
                       <ShellButton type="button" className="btn btn-sm" onClick={() => editMacro(m)}>Edit</ShellButton>
                       <ShellButton type="button" className="icon-btn" aria-label={`Delete macro ${m.name}`} disabled={busy}
-                        onClick={() => { if (window.confirm(`Delete macro “${m.name}”?`)) void act(() => removeMacro(m.id), 'Macro deleted') }}>
+                        onClick={() => { void confirmAction({ title: `Delete macro “${m.name}”?`, message: 'Text already inserted with it stays in your reports.', confirmLabel: 'Delete macro', destructive: true }).then((ok) => { if (ok) void act(() => removeMacro(m.id), 'Macro deleted') }) }}>
                         <Trash2 size={15} />
                       </ShellButton>
                     </>
