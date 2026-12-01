@@ -7,7 +7,7 @@
 .rg-hero-dark { position: relative; overflow: hidden; display: grid; place-items: center; min-height: min(86svh, 760px); margin: 80px var(--rg-gutter) 0; border-radius: var(--rg-radius); background: #000; color: #fff; text-align: center; }
 .rg-hero-dark > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .95; }
 .rg-hero-dark > div { position: relative; display: grid; justify-items: center; gap: 22px; max-width: 760px; padding: 48px 24px; animation: rg-in 1.1s var(--rg-ease) both; }
-.rg-hero-dark h1 { color: #fff; font-size: clamp(36px, 4.2vw, 62px); line-height: 1.12; letter-spacing: -.02em; }
+.rg-page .rg-hero-dark h1 { color: #fff; font-size: clamp(36px, 4.2vw, 62px); line-height: 1.12; letter-spacing: -.02em; }
 .rg-hero-dark p { max-width: 34em; color: #d6d6d6; font-size: clamp(15px, 1.2vw, 18px); line-height: 1.55; }
 
 /* split hero: copy left, tall dark image right (Impact, About) */
