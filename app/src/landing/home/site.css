@@ -158,7 +158,7 @@
 .rg-tech-hud span:first-child { color: #e8e8e8; }
 .rg-tech-src { position: absolute; right: var(--rg-gutter); bottom: 20px; font-size: 11px; color: #666; pointer-events: none; }
 @media (max-width: 900px) {
-  .rg-tech-hero { height: max(760px, 100svh); }
+  .rg-tech-hero { height: max(880px, 100svh); }
   .rg-tech-hero-copy { top: 96px; bottom: auto; right: var(--rg-gutter); }
   .rg-tech-hud { top: auto; bottom: 44px; right: auto; left: var(--rg-gutter); justify-items: start; }
   .rg-tech-src { left: var(--rg-gutter); right: auto; }

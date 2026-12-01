@@ -38,8 +38,8 @@ export function TechHero() {
     // Place the figure on the right on wide screens (the headline sits left), centred and lower on narrow ones.
     const frame = () => {
       const wide = w > 900
-      const s = wide ? Math.min(h * 1.12, w * 0.62) : Math.min(w * 1.05, h * 0.6)
-      return { s, cx: wide ? w * 0.66 : w / 2, cy: wide ? h * 0.53 : h * 0.66 }
+      const s = wide ? Math.min(h * 1.12, w * 0.62) : Math.min(w * 0.98, h * 0.44)
+      return { s, cx: wide ? w * 0.66 : w / 2, cy: wide ? h * 0.53 : h * 0.75 }
     }
     const draw = (now: number) => {
       raf = 0
