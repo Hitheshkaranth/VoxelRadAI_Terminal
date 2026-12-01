@@ -1,3 +1,4 @@
+import { Box, Layers, Search } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { Sheet } from './Sheet'
 import { ShellButton } from './ShellButton'
@@ -116,13 +117,13 @@ function PacsImportContent({ onClose, onImported }: { onClose: () => void; onImp
         {!study && <form className="pacs-search" onSubmit={event => { event.preventDefault(); void browse(null, null) }}>
           <label>Patient ID<input value={patientId} maxLength={64} onChange={event => setPatientId(event.target.value)} disabled={busy} autoComplete="off" /></label>
           <label>Study date<input value={studyDate} maxLength={64} placeholder="YYYYMMDD or date range" onChange={event => setStudyDate(event.target.value)} disabled={busy} autoComplete="off" /></label>
-          <ShellButton type="submit" variant="default" disabled={busy}>Search archive</ShellButton>
+          <ShellButton type="submit" variant="default" disabled={busy}><Search aria-hidden="true" />Search archive</ShellButton>
         </form>}
-        {study && <div className="pacs-breadcrumb"><ShellButton disabled={busy} onClick={() => void browse(null, null)}>All studies</ShellButton>{series && <ShellButton disabled={busy} onClick={() => void browse(study, null)}>Study series</ShellButton>}<span>{series?.description || study.description || 'Selected study'}</span></div>}
+        {study && <div className="pacs-breadcrumb"><ShellButton disabled={busy} onClick={() => void browse(null, null)}>All studies</ShellButton>{series && <ShellButton disabled={busy} onClick={() => void browse(study, null)}><Layers aria-hidden="true" />Study series</ShellButton>}<span>{series?.description || study.description || 'Selected study'}</span></div>}
         <p role="status" aria-live="polite">{busy ? progress || 'Loading archive data…' : page ? `${page.items.length} ${level} on this page` : 'Search by patient ID or date, or leave filters empty to browse.'}</p>
         {page && <ul className="pacs-results">{page.items.map((row, index) => <li key={row.instanceUid || row.seriesUid || row.studyUid}>
           <div><strong>{level === 'studies' ? row.description || 'Untitled study' : level === 'series' ? row.description || `Series ${row.number || index + 1}` : `Instance ${row.number || index + 1}`}</strong><span>{level === 'studies' ? [row.patientName, row.patientId, row.date].filter(Boolean).join(' · ') : level === 'series' ? row.modality : `${row.frames || 1} frame(s)`}</span></div>
-          {level === 'series' && VOLUME_MODALITIES.has((row.modality ?? '').toUpperCase()) && <ShellButton disabled={busy} onClick={() => void openSeriesVolume(row)}>Open series as volume</ShellButton>}
+          {level === 'series' && VOLUME_MODALITIES.has((row.modality ?? '').toUpperCase()) && <ShellButton disabled={busy} onClick={() => void openSeriesVolume(row)}><Box aria-hidden="true" />Open series as volume</ShellButton>}
           <ShellButton disabled={busy} onClick={() => void (level === 'studies' ? browse(row, null) : level === 'series' ? browse(study, row) : importInstance(row))}>{level === 'instances' ? 'Import instance' : 'Browse'}</ShellButton>
         </li>)}</ul>}
         {page && <div className="pacs-pagination"><ShellButton disabled={busy || offset === 0} onClick={() => void browse(study, series, Math.max(0, offset - 25))}>Previous</ShellButton><span>Page {Math.floor(offset / 25) + 1}</span><ShellButton disabled={busy || !page.hasMore || offset >= 10000} onClick={() => void browse(study, series, offset + 25)}>Next</ShellButton></div>}

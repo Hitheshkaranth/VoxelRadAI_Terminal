@@ -1,6 +1,6 @@
 import { ShellButton } from './ShellButton'
 import { useEffect, useState, type FormEvent } from 'react'
-import { Copy } from 'lucide-react'
+import { Copy, Plus, RotateCw } from 'lucide-react'
 import { createApiKey, listApiKeys, revokeApiKey, type ApiKey, type ApiKeyKind, type ApiKeyList, type CreatedApiKey } from '../../lib/apiKeys'
 
 const date = (value: string | null) => value && Number.isFinite(Date.parse(value)) ? new Date(value).toLocaleDateString() : 'Never'
@@ -58,10 +58,10 @@ export function AdminApiKeys() {
   const organisations = list?.organisations ?? []
   const namesake = organisationId === '' && organisation.trim() !== '' && organisations.some((item) => item.name.trim().toLowerCase() === organisation.trim().toLowerCase())
   return <section className="admin-audit admin-api-keys" aria-labelledby="admin-api-keys-heading">
-    <div className="admin-refresh"><h3 className="admin-heading" id="admin-api-keys-heading">API keys</h3><ShellButton className="btn" disabled={loading} onClick={reload}>Refresh</ShellButton></div>
+    <div className="admin-refresh"><h3 className="admin-heading" id="admin-api-keys-heading">API keys</h3><ShellButton className="btn" disabled={loading} onClick={reload}><RotateCw aria-hidden="true" />Refresh</ShellButton></div>
     <p className="admin-note">Keys let another organisation's server call the model API at /api/v1 with Authorization: Bearer. They work only for model reads, never for studies, sharing or administration. Reads made with a key are never kept for model training. Output is for research and review support, not diagnosis.</p>
     {list && !list.apiAvailable && <p className="admin-error" role="status">The hosted model service is not configured on this server, so every key request is refused until MODEL_UPSTREAM_URL and BRIDGE_SECRET are set.</p>}
-    {error && <div><p className="admin-error" role="alert">{error}</p><ShellButton className="btn" onClick={reload}>Retry keys</ShellButton></div>}
+    {error && <div><p className="admin-error" role="alert">{error}</p><ShellButton className="btn" onClick={reload}><RotateCw aria-hidden="true" />Retry keys</ShellButton></div>}
     {loading && !list ? <p role="status" className="admin-note">Loading keys...</p> : list && <div className="admin-table-wrap"><table className="admin-table admin-key-table"><thead><tr><th scope="col">Label</th><th scope="col">Organisation</th><th scope="col">Key</th><th scope="col">Kind</th><th scope="col">Reads / day</th><th scope="col">Last used</th><th scope="col">Status</th></tr></thead>
       <tbody>{list.keys.length === 0 && <tr><td colSpan={7} className="admin-muted">No keys yet.</td></tr>}{list.keys.map((key) => <tr key={key.id} className={key.revokedAt ? 'admin-muted' : undefined}>
         <td>{key.label}{key.dataAgreementId && <small className="admin-subject"> · {key.dataAgreementId}</small>}{list.webhooksConfigured && !key.webhooks && <small className="admin-muted"> · no webhooks</small>}</td><td>{key.organisation}</td><td><code className="admin-subject">{key.prefix}…</code></td><td>{key.kind === 'live' ? 'Live' : 'Test'}</td>
@@ -89,7 +89,7 @@ export function AdminApiKeys() {
       <label>Daily read limit<input type="number" inputMode="numeric" min={0} max={10000} step={1} placeholder={`Default: ${defaults ? defaults[kind] : kind === 'live' ? 200 : 20}`} value={limit} onChange={(event) => setLimit(event.target.value)} disabled={busy} /><small>Leave empty to use the server default. Every read spends the shared GPU quota.</small></label>
       <label>Data agreement reference (optional)<input autoComplete="off" maxLength={200} value={agreement} onChange={(event) => setAgreement(event.target.value)} disabled={busy} /><small>Recorded for a possible future opt-in only. API reads are not captured for training.</small></label>
       <label>Your administrator password<input type="password" autoComplete="current-password" required value={adminPassword} onChange={(event) => setAdminPassword(event.target.value)} disabled={busy} /><small>Confirms it is you before issuing a key.</small></label>
-      <ShellButton type="submit" className="btn btn-primary" disabled={busy}>{busy ? 'Creating key...' : 'Create key'}</ShellButton>
+      <ShellButton type="submit" className="btn btn-primary" disabled={busy}><Plus aria-hidden="true" />{busy ? 'Creating key...' : 'Create key'}</ShellButton>
     </form></details>
   </section>
 }

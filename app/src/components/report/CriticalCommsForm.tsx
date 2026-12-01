@@ -2,7 +2,7 @@
 // (communication often follows the report) but only removed while the report is unsigned, and during a correction
 // only if they were logged after the latest signed version.
 import { useState } from 'react'
-import { PhoneCall, X } from 'lucide-react'
+import { PhoneCall, Save, X } from 'lucide-react'
 import { ShellButton } from '../shell/ShellButton'
 import type { CriticalComm, CriticalCommMethod, ReportDraft } from '../../types'
 import { commRemovable, criticalCommLine, type LoggedComm } from '../../lib/reportQa'
@@ -74,7 +74,7 @@ export function CriticalCommsForm({ comms, pending, defaultBy, report, onChange 
           <label className="cc-wide">Date and time<input className="input" type="datetime-local" value={at} onChange={(e) => setAt(e.target.value)} required /></label>
           <div className="cc-wide rp-confirm-actions">
             <ShellButton type="button" className="btn btn-sm" onClick={() => setOpen(false)}>Cancel</ShellButton>
-            <ShellButton type="submit" className="btn btn-primary btn-sm" disabled={!valid}>Save entry</ShellButton>
+            <ShellButton type="submit" className="btn btn-primary btn-sm" disabled={!valid}><Save aria-hidden="true" />Save entry</ShellButton>
           </div>
         </form>
       ) : (

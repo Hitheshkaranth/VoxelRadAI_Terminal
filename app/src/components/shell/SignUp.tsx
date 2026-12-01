@@ -1,7 +1,7 @@
 // Self-service sign-up on the sign-in page: email + password (confirmed by an emailed link) or Google. New accounts
 // wait for an administrator's approval; the server sends the emails and enforces both gates.
 import { useEffect, useState, type FormEvent } from 'react'
-import { ArrowRight, Eye, EyeOff, MailCheck } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Eye, EyeOff, MailCheck } from 'lucide-react'
 import { ShellButton } from './ShellButton'
 import { BrandIcon } from '../BrandIcon'
 import { Roll } from '../../landing/ui'
@@ -90,7 +90,7 @@ export function SignupForm({ onSignIn }: { onSignIn: () => void }) {
   if (sentTo) return <div className="session-form" role="status">
     <p className="session-sent"><MailCheck aria-hidden="true" /><span>We sent a confirmation link to <b>{sentTo}</b>. Open it within 24 hours to confirm your email. An administrator then reviews the account, and we email you when it is approved.</span></p>
     <p>No email after a few minutes? Check spam, or sign up again with the same address to get a new link.</p>
-    <ShellButton className="btn session-secondary" onClick={onSignIn}>Back to sign in</ShellButton>
+    <ShellButton className="btn session-secondary" onClick={onSignIn}><ArrowLeft aria-hidden="true" />Back to sign in</ShellButton>
   </div>
   return <form className="session-form" aria-busy={busy} onSubmit={(event) => { void submit(event) }}>
     <div className="session-field"><label htmlFor="signup-name">Full name</label><input id="signup-name" autoComplete="name" required maxLength={120} value={form.name} onChange={set('name')} disabled={busy} /></div>

@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { HardDrive } from 'lucide-react'
+import { HardDrive, RotateCw } from 'lucide-react'
 import { formatStorage, refreshAccountStorage, STORAGE_CHANGED, storageLevel, useAccountStorage, type StorageBreakdown } from '../../lib/accountStorage'
 import './accountStorage.css'
 
@@ -67,7 +67,7 @@ export function AccountStoragePanel() {
       <div className="sh-about-sub">
         {storage.counts.studies} saved stud{storage.counts.studies === 1 ? 'y' : 'ies'}, {storage.counts.volumes} volume{storage.counts.volumes === 1 ? '' : 's'}.
         {level.tone === 'full' ? ' Your allowance is nearly full: delete saved studies or volumes, or ask an administrator for more space.' : level.tone === 'warn' ? ' Over 80% used.' : ''}
-        {' '}<button type="button" className="as-refresh" disabled={loading} onClick={() => void refreshAccountStorage()}>Refresh</button>
+        {' '}<button type="button" className="as-refresh" disabled={loading} onClick={() => void refreshAccountStorage()}><RotateCw aria-hidden="true" />Refresh</button>
       </div>
     </div>
   )

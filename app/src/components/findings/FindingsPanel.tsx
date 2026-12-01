@@ -5,25 +5,7 @@ import { gpuQuota } from '../../lib/gpuQuota'
 // OWNER: Agent 3 (Findings Inspector). Orchestrates the five analysis states.
 import { useCallback, useState } from 'react'
 import type { AnalysisResult, ConnectionState, FindingReview, Settings, Study } from '../../types'
-import {
-  AlertCircle,
-  AlertTriangle,
-  Brain,
-  Check,
-  ChevronDown,
-  ChevronRight,
-  FileText,
-  Info,
-  ListChecks,
-  ListTree,
-  Layers,
-  Play,
-  RotateCcw,
-  ScanLine,
-  Scissors,
-  Stethoscope,
-  Users,
-} from 'lucide-react'
+import { AlertCircle, AlertTriangle, Brain, Check, ChevronDown, ChevronRight, FileText, Info, Layers, ListChecks, ListTree, Play, PlugZap, RotateCcw, ScanLine, Scissors, Stethoscope, Users } from 'lucide-react'
 import { useApp, useActiveImage } from '../../store'
 import { cancelAnalysis, runAnalysis, runAnalysisForStudy, runSecondReader } from '../../lib/analysis'
 import { findingCounts } from '../../lib/classifier'
@@ -167,10 +149,10 @@ function ErrorState({ studyId, imageId, error }: { studyId: string; imageId: str
         <button className="btn btn-primary" onClick={() => runAnalysis(studyId, imageId)}>
           <RotateCcw /> {quota ? 'Retry when quota is available' : 'Try Again'}
         </button>
-        {quota ? <a className="btn" href="https://huggingface.co/docs/hub/spaces-zerogpu#usage-tiers" target="_blank" rel="noreferrer">GPU quota options</a> : <button className="btn" onClick={() => void recheck()}>
+        {quota ? <a className="btn" href="https://huggingface.co/docs/hub/spaces-zerogpu#usage-tiers" target="_blank" rel="noreferrer">GPU quota options</a> : <button className="btn" onClick={() => void recheck()}><PlugZap aria-hidden="true" />
           Check connection
         </button>}
-        {quota && hasAnalyzed && <button className="btn" onClick={() => useApp.getState().setInspectorTab('report')}>Open report</button>}
+        {quota && hasAnalyzed && <button className="btn" onClick={() => useApp.getState().setInspectorTab('report')}><FileText aria-hidden="true" />Open report</button>}
       </div>
     </div>
   )

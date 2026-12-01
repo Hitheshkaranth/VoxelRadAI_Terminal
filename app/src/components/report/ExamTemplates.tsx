@@ -1,6 +1,6 @@
 // Exam template picker (suggested for the study first) and the manager for personal exam templates and macros.
 import { useEffect, useMemo, useState } from 'react'
-import { Copy, Plus, Trash2 } from 'lucide-react'
+import { ArrowLeft, Copy, ListPlus, Plus, Replace, Trash2 } from 'lucide-react'
 import { Sheet } from '../shell/Sheet'
 import { ShellButton } from '../shell/ShellButton'
 import { toast } from '../shell/toastStore'
@@ -64,8 +64,8 @@ export function ExamTemplatePicker({ open, onClose, study, current, onApply, onM
   const footer = pending ? (
     <>
       <ShellButton type="button" className="btn" onClick={() => setPending(null)}>Back</ShellButton>
-      <ShellButton type="button" className="btn" onClick={() => apply('insert')}>Insert below existing text</ShellButton>
-      <ShellButton type="button" className="btn btn-destructive" onClick={() => apply('replace')}>Replace sections</ShellButton>
+      <ShellButton type="button" className="btn" onClick={() => apply('insert')}><ListPlus aria-hidden="true" />Insert below existing text</ShellButton>
+      <ShellButton type="button" className="btn btn-destructive" onClick={() => apply('replace')}><Replace aria-hidden="true" />Replace sections</ShellButton>
     </>
   ) : (
     <>
@@ -147,7 +147,7 @@ export function ExamLibrarySheet({ open, onClose }: { open: boolean; onClose: ()
 
   const footer = editing ? (
     <>
-      <ShellButton type="button" className="btn" onClick={() => setEditing(null)}>Back to list</ShellButton>
+      <ShellButton type="button" className="btn" onClick={() => setEditing(null)}><ArrowLeft aria-hidden="true" />Back to list</ShellButton>
       <ShellButton type="button" className="btn btn-primary" disabled={busy || !valid} onClick={() => void save()}>Save</ShellButton>
     </>
   ) : <ShellButton type="button" className="btn" onClick={close}>Done</ShellButton>

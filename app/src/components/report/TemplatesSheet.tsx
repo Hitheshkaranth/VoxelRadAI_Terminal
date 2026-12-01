@@ -1,6 +1,6 @@
 // Create, edit, delete and choose the default report template (letterhead, footer, section titles).
 import { useEffect, useState } from 'react'
-import { Plus, Star, Trash2, Upload } from 'lucide-react'
+import { ArrowLeft, Plus, Star, Trash2, Upload } from 'lucide-react'
 import { Sheet } from '../shell/Sheet'
 import { ShellButton } from '../shell/ShellButton'
 import { toast } from '../shell/toastStore'
@@ -47,7 +47,7 @@ export function TemplatesSheet({ open, onClose, institution }: { open: boolean; 
 
   const footer = draft ? (
     <>
-      <ShellButton type="button" className="btn" onClick={() => setDraft(null)}>Back to list</ShellButton>
+      <ShellButton type="button" className="btn" onClick={() => setDraft(null)}><ArrowLeft aria-hidden="true" />Back to list</ShellButton>
       <ShellButton type="button" className="btn btn-primary" disabled={busy || !draft.name.trim()}
         onClick={() => act(async () => { const id = await save(draft, editingId ?? undefined); setEditingId(id); setDraft(null) }, 'Template saved')}>
         Save template

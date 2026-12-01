@@ -1,6 +1,6 @@
 // Custom dictation word list: "heard -> write" replacements and recognition hints, kept in this browser.
 import { useState } from 'react'
-import { X } from 'lucide-react'
+import { Plus, X } from 'lucide-react'
 import { ShellButton } from '../shell/ShellButton'
 import { upsertVocabulary, type VocabularyEntry } from '../../lib/dictationVocabulary'
 
@@ -31,7 +31,7 @@ export function DictationVocabulary({ entries, onChange }: { entries: Vocabulary
         <input className="input" aria-label="Heard as" placeholder="Heard (optional)" value={from} maxLength={80} onChange={(e) => setFrom(e.target.value)} />
         <span aria-hidden="true">→</span>
         <input className="input" aria-label="Write as" placeholder="Write as" value={to} maxLength={80} onChange={(e) => setTo(e.target.value)} />
-        <ShellButton type="submit" className="btn btn-sm" disabled={!to.trim()}>Add</ShellButton>
+        <ShellButton type="submit" className="btn btn-sm" disabled={!to.trim()}><Plus aria-hidden="true" />Add</ShellButton>
       </form>
       {entries.length ? (
         <ul className="dict-vocab-list">

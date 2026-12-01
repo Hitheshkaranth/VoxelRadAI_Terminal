@@ -1,6 +1,6 @@
 import { ShellButton } from './ShellButton'
 import { useEffect, useState } from 'react'
-import { Download } from 'lucide-react'
+import { Download, RotateCw } from 'lucide-react'
 
 interface AuditEvent { id: string; eventType: string; actorEmail: string | null; subjectId: string | null; createdAt: string }
 const PAGE_SIZE = 25
@@ -40,7 +40,7 @@ export function AdminAudit() {
   }, [query, offset, attempt])
   const reload = (change: () => void) => { setLoading(true); setError(''); change() }
   return <section className="admin-audit" aria-labelledby="admin-audit-title">
-    <div className="admin-refresh"><h3 className="admin-heading" id="admin-audit-title">Audit log</h3><ShellButton className="btn" disabled={loading} onClick={() => reload(() => setAttempt((value) => value + 1))}>Refresh</ShellButton></div>
+    <div className="admin-refresh"><h3 className="admin-heading" id="admin-audit-title">Audit log</h3><ShellButton className="btn" disabled={loading} onClick={() => reload(() => setAttempt((value) => value + 1))}><RotateCw aria-hidden="true" />Refresh</ShellButton></div>
     <p className="admin-note">Sign-ins, account changes, saved and deleted studies, and share links created, opened and revoked. Opens of a share link have no account, because the person opening it is not signed in.</p>
     <div className="admin-filters">
       <label>Event<select className="input" value={type} onChange={(event) => reload(() => { setType(event.target.value); setOffset(0) })}><option value="">All events</option>{[...new Set([...types, ...(type ? [type] : [])])].map((item) => <option key={item} value={item}>{label(item)}</option>)}</select></label>

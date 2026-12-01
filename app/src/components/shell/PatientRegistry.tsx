@@ -2,7 +2,7 @@
 // and link this study to them, or register them once and get a permanent RadGenis ID. Linked studies share the ID, so
 // patient history follows the patient.
 import { useEffect, useId, useRef, useState } from 'react'
-import { BadgeCheck, Search, UserPlus } from 'lucide-react'
+import { BadgeCheck, IdCard, Link2, Save, Search, UserPlus } from 'lucide-react'
 import { ShellButton } from './ShellButton'
 import { toast } from './toastStore'
 import {
@@ -37,7 +37,7 @@ export function PatientRegistry({ patient, onLink }: { patient: PatientInfo; onL
           {linked ? <span className="pr-ids">{[linked.abhaNumber && `ABHA ${linked.abhaNumber}`, linked.abhaAddress, linked.aadhaarMasked && `Aadhaar ${linked.aadhaarMasked}`].filter(Boolean).join(' · ') || 'No ABHA or Aadhaar on record'}</span> : null}
         </div>
         <div className="pr-actions">
-          {linked && mode !== 'edit' ? <ShellButton type="button" className="btn btn-sm" onClick={() => setMode('edit')}>Add ABHA / Aadhaar</ShellButton> : null}
+          {linked && mode !== 'edit' ? <ShellButton type="button" className="btn btn-sm" onClick={() => setMode('edit')}><IdCard aria-hidden="true" />Add ABHA / Aadhaar</ShellButton> : null}
           <ShellButton type="button" className="btn btn-sm btn-plain" onClick={() => { onLink({ registryId: undefined }); setLinked(null); setMode('find') }}>Change patient</ShellButton>
         </div>
       </div>
@@ -129,7 +129,7 @@ function RegisterForm({ patient, onCancel, onRegistered }: { patient: PatientInf
     {error ? <p className="pr-error" role="alert">{error}</p> : null}
     {dup ? <ShellButton type="button" className="btn btn-sm btn-primary" onClick={() => onRegistered(dup)}>Use {dup.name || dup.mrn} ({dup.mrn}) instead</ShellButton> : null}
     <div className="pr-actions">
-      <ShellButton type="submit" className="btn btn-primary btn-sm" disabled={busy || !v.name?.trim()}>{busy ? 'Registering…' : 'Register and link this study'}</ShellButton>
+      <ShellButton type="submit" className="btn btn-primary btn-sm" disabled={busy || !v.name?.trim()}><Link2 aria-hidden="true" />{busy ? 'Registering…' : 'Register and link this study'}</ShellButton>
       <ShellButton type="button" className="btn btn-sm btn-plain" onClick={onCancel}>Cancel</ShellButton>
     </div>
   </form>
@@ -151,7 +151,7 @@ function IdentifierForm({ patient, onDone }: { patient: RegistryPatient; onDone:
     <IdFields value={v} set={setV} aadhaarOnFile={patient.aadhaarMasked} />
     {error ? <p className="pr-error" role="alert">{error}</p> : null}
     <div className="pr-actions">
-      <ShellButton type="submit" className="btn btn-primary btn-sm" disabled={busy}>{busy ? 'Saving…' : 'Save identifiers'}</ShellButton>
+      <ShellButton type="submit" className="btn btn-primary btn-sm" disabled={busy}><Save aria-hidden="true" />{busy ? 'Saving…' : 'Save identifiers'}</ShellButton>
       <ShellButton type="button" className="btn btn-sm btn-plain" onClick={() => onDone()}>Cancel</ShellButton>
     </div>
   </form>

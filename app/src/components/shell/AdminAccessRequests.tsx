@@ -1,3 +1,4 @@
+import { Check, RotateCw, X } from 'lucide-react'
 import { ShellButton } from './ShellButton'
 import { useEffect, useState } from 'react'
 
@@ -37,7 +38,7 @@ export function AdminAccessRequests() {
     } catch (reason) { setError(reason instanceof Error ? reason.message : 'The decision could not be saved.') } finally { setBusy(null) }
   }
   return <section className="admin-audit" aria-labelledby="admin-access-title">
-    <div className="admin-refresh"><h3 className="admin-heading" id="admin-access-title">Access requests{pending ? ` · ${pending} new` : ''}</h3><ShellButton className="btn" disabled={loading} onClick={() => reload(() => setAttempt((value) => value + 1))}>Refresh</ShellButton></div>
+    <div className="admin-refresh"><h3 className="admin-heading" id="admin-access-title">Access requests{pending ? ` · ${pending} new` : ''}</h3><ShellButton className="btn" disabled={loading} onClick={() => reload(() => setAttempt((value) => value + 1))}><RotateCw aria-hidden="true" />Refresh</ShellButton></div>
     <p className="admin-note">Submitted from the request form on radgenis.com. Approving records your decision; create the account under User accounts, then email the person yourself. Reviewed requests are deleted after 180 days.</p>
     <div aria-live="polite">{loading && <p className="admin-note">Loading requests...</p>}{error && <p className="admin-error" role="alert">{error}</p>}</div>
     {!error && <><div className="admin-table-wrap"><table className="admin-table"><thead><tr><th scope="col">Received</th><th scope="col">Person</th><th scope="col">Use case</th><th scope="col">Status</th></tr></thead>
@@ -46,7 +47,7 @@ export function AdminAccessRequests() {
         <td><strong>{item.name}</strong><br /><a href={`mailto:${item.email}`}>{item.email}</a><br /><span className="admin-muted">{[item.role, item.organization].filter(Boolean).join(' · ')}</span></td>
         <td style={{ maxWidth: 320, whiteSpace: 'pre-wrap' }}>{item.useCase}</td>
         <td>{item.status === 'new'
-          ? <span style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}><ShellButton className="btn" disabled={busy === item.id} onClick={() => void decide(item.id, 'approved')}>Approve</ShellButton><ShellButton className="btn" disabled={busy === item.id} onClick={() => void decide(item.id, 'declined')}>Decline</ShellButton></span>
+          ? <span style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}><ShellButton className="btn" disabled={busy === item.id} onClick={() => void decide(item.id, 'approved')}><Check aria-hidden="true" />Approve</ShellButton><ShellButton className="btn" disabled={busy === item.id} onClick={() => void decide(item.id, 'declined')}><X aria-hidden="true" />Decline</ShellButton></span>
           : <span>{STATUS_LABEL[item.status]} <ShellButton className="btn" disabled={busy === item.id} onClick={() => void decide(item.id, 'new')}>Undo</ShellButton></span>}</td>
       </tr>)}</tbody></table></div>
       <div className="admin-pagination"><span>{total ? `${offset + 1}-${Math.min(offset + requests.length, total)} of ${total.toLocaleString()}` : loading ? '' : 'No requests yet'}</span><ShellButton className="btn" disabled={loading || offset === 0} onClick={() => reload(() => setOffset(Math.max(0, offset - PAGE_SIZE)))}>Previous</ShellButton><ShellButton className="btn" disabled={loading || offset + PAGE_SIZE >= total} onClick={() => reload(() => setOffset(offset + PAGE_SIZE))}>Next</ShellButton></div></>}

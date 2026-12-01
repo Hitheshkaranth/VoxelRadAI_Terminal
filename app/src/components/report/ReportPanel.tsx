@@ -3,29 +3,7 @@ import { analysisEligibility } from '../../lib/modality'
 // OWNER: Agent 4 (Report). The inspector report editor, sign-off, and print/copy/export bar.
 import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
-import {
-  AlertTriangle,
-  ListOrdered,
-  SpellCheck,
-  ArrowRightCircle,
-  Check,
-  ClipboardList,
-  Copy,
-  Download,
-  Edit3,
-  EyeOff,
-  FileArchive,
-  FileJson,
-  FileText,
-  GitCompare,
-  ListChecks,
-  Printer,
-  RefreshCw,
-  ScanLine,
-  ShieldCheck,
-  Stethoscope,
-  Undo2,
-} from 'lucide-react'
+import { AlertTriangle, ArrowLeft, ArrowRightCircle, Check, ClipboardList, Copy, Download, Edit3, EyeOff, FileArchive, FileJson, FileSignature, FileText, GitCompare, LayoutTemplate, Library, ListChecks, ListOrdered, Printer, RefreshCw, RotateCw, ScanLine, Share2, ShieldCheck, Sparkles, SpellCheck, Stethoscope, Undo2 } from 'lucide-react'
 import { useActiveStudy, useApp } from '../../store'
 import { SERVER_MODE, useSession } from '../../lib/session'
 import { cancelReport, generateStudyReport, reportSourceKey, useReportJob } from '../../lib/analysis'
@@ -470,7 +448,7 @@ export function ReportPanel() {
             context into a structured, signable report.
           </div>
           <div className="rp-empty-count">{analyzedCount} of {totalCount} images analyzed</div>
-          <ShellButton type="button" className="btn btn-sm" onClick={() => setExamPickerOpen(true)}>Start from exam template</ShellButton>
+          <ShellButton type="button" className="btn btn-sm" onClick={() => setExamPickerOpen(true)}><LayoutTemplate aria-hidden="true" />Start from exam template</ShellButton>
         </div>
         {examSheets}
       </div>
@@ -514,12 +492,12 @@ export function ReportPanel() {
             </ShellButton>
             {!reportJob.running && <ShellButton type="button" className="btn"
               title="Requires available model quota. Falls back to existing findings if quota is exhausted."
-              onClick={() => generateStudyReport(study.id, 'model')}>Draft with model</ShellButton>}
+              onClick={() => generateStudyReport(study.id, 'model')}><Sparkles aria-hidden="true" />Draft with model</ShellButton>}
             {reportJob.running ? (
               <ShellButton type="button" className="btn btn-destructive" onClick={cancelReport}>
                 Cancel
               </ShellButton>
-            ) : <ShellButton type="button" className="btn" onClick={() => setExamPickerOpen(true)}>Exam template</ShellButton>}
+            ) : <ShellButton type="button" className="btn" onClick={() => setExamPickerOpen(true)}><LayoutTemplate aria-hidden="true" />Exam template</ShellButton>}
           </div>
         </div>
         <div className="rp-disclaimer">{DISCLAIMER_LINE}</div>
@@ -659,8 +637,8 @@ export function ReportPanel() {
       </section>
       {!signed ? (
         <section className="rp-card exam-pick" aria-label="Exam template">
-          <ShellButton type="button" className="btn btn-sm" onClick={() => setExamPickerOpen(true)}>Apply exam template</ShellButton>
-          <ShellButton type="button" className="btn btn-sm btn-plain" onClick={() => setExamLibraryOpen(true)}>Templates &amp; macros</ShellButton>
+          <ShellButton type="button" className="btn btn-sm" onClick={() => setExamPickerOpen(true)}><LayoutTemplate aria-hidden="true" />Apply exam template</ShellButton>
+          <ShellButton type="button" className="btn btn-sm btn-plain" onClick={() => setExamLibraryOpen(true)}><Library aria-hidden="true" />Templates &amp; macros</ShellButton>
           <span className="exam-pick-hint">Type .name + Space for a macro · Tab / F2 next field</span>
         </section>
       ) : null}
@@ -756,7 +734,7 @@ export function ReportPanel() {
               className="btn btn-primary"
               disabled={!(accountSigner ?? report.radiologist).trim() || reportJob.running}
               onClick={onSign}
-            >
+            ><FileSignature aria-hidden="true" />
               Sign report
             </ShellButton>
           </div>
@@ -770,7 +748,7 @@ export function ReportPanel() {
                 <ShellButton type="button" className="btn btn-sm" onClick={() => setConfirmRegen(false)}>
                   Cancel
                 </ShellButton>
-                <ShellButton type="button" className="btn btn-destructive btn-sm" onClick={onRegenerate}>
+                <ShellButton type="button" className="btn btn-destructive btn-sm" onClick={onRegenerate}><RotateCw aria-hidden="true" />
                   Regenerate
                 </ShellButton>
               </div>
@@ -792,7 +770,7 @@ export function ReportPanel() {
 
       <section className="rp-card rp-export">
         <h2 className="rp-export-title">Export & share</h2>
-        <ShellButton type="button" className="btn rp-btn-full" onClick={() => setShareOpen(true)}>Share report &amp; scans</ShellButton>
+        <ShellButton type="button" className="btn rp-btn-full" onClick={() => setShareOpen(true)}><Share2 aria-hidden="true" />Share report &amp; scans</ShellButton>
         <ShellButton type="button" className="btn btn-primary btn-lg rp-btn-full" onClick={() => setPreviewOpen(true)}>
           <Printer size={16} /> Preview &amp; Print / PDF
         </ShellButton>
@@ -872,7 +850,7 @@ export function ReportPanel() {
         subtitle={blockers.length ? 'Fill the required fields first. Tab or F2 in a section jumps to its fields.' : 'These items are unresolved. You can go back and fix them, or sign anyway.'}
         footer={
           <>
-            <ShellButton type="button" className={blockers.length ? 'btn btn-primary' : 'btn'} onClick={() => setChecklist(null)}>
+            <ShellButton type="button" className={blockers.length ? 'btn btn-primary' : 'btn'} onClick={() => setChecklist(null)}><ArrowLeft aria-hidden="true" />
               Go back
             </ShellButton>
             {!blockers.length && <ShellButton type="button" className="btn btn-primary" onClick={() => sign(checklist ?? [])}>

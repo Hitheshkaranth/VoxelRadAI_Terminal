@@ -38,7 +38,7 @@ export function SignedReportActions({ studyId, report, by }: { studyId: string; 
         <p className="ri-hint">The signed report is not changed. The addendum is signed by {by || 'you'} and printed under its own heading.</p>
         <div className="rp-confirm-actions">
           <ShellButton type="button" className="btn btn-sm" onClick={() => { setMode('idle'); setText('') }}>Cancel</ShellButton>
-          <ShellButton type="button" className="btn btn-primary btn-sm" disabled={!text.trim() || !by.trim()} onClick={signAddendum}>Sign addendum</ShellButton>
+          <ShellButton type="button" className="btn btn-primary btn-sm" disabled={!text.trim() || !by.trim()} onClick={signAddendum}><FilePlus2 aria-hidden="true" />Sign addendum</ShellButton>
         </div>
       </div>
     )
@@ -52,7 +52,7 @@ export function SignedReportActions({ studyId, report, by }: { studyId: string; 
         </span>
         <div className="rp-confirm-actions">
           <ShellButton type="button" className="btn btn-sm" onClick={() => setMode('idle')}>Cancel</ShellButton>
-          <ShellButton type="button" className="btn btn-destructive btn-sm" onClick={startCorrection}>Correct report</ShellButton>
+          <ShellButton type="button" className="btn btn-destructive btn-sm" onClick={startCorrection}><PenLine aria-hidden="true" />Correct report</ShellButton>
         </div>
       </div>
     )

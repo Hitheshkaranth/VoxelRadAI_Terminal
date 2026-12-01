@@ -10,7 +10,7 @@ import { PacsImportSheet } from './PacsImportSheet'
 import packageInfo from '../../../package.json'
 // OWNER: Agent 5. SettingsSheet — Model / Connection / Report / Appearance / Data / About.
 import { Children, cloneElement, isValidElement, useId, useCallback, useEffect, useState, type ReactNode } from 'react'
-import { AlertCircle, RotateCcw, Trash2 } from 'lucide-react'
+import { AlertCircle, Cloud, HardDrive, RotateCcw, Server, Trash2 } from 'lucide-react'
 import { clearWorkspace } from '../../lib/workspaceStorage'
 import { useApp, DEFAULT_VIEWER, storageInfo } from '../../store'
 import { checkConnection } from '../../lib/medgemma'
@@ -77,9 +77,9 @@ export function SettingsSheet() {
         <div className="sh-settings-row" style={{ flexWrap: 'wrap' }}>
           {SERVER_MODE && <a className="btn btn-primary" href="/account">Your profile &amp; usage</a>}
           <ShellButton className="btn" onClick={() => setAnalyticsOpen(true)}>{user?.role === 'admin' ? 'Admin & analytics' : 'Workspace analytics'}</ShellButton>
-          {SERVER_MODE && <ShellButton className="btn" onClick={() => setCloudOpen(true)}>Saved studies</ShellButton>}
-          {SERVER_MODE && <ShellButton className="btn" onClick={() => setVolumesOpen(true)}>Saved volumes</ShellButton>}
-          {SERVER_MODE && user?.role === 'admin' && <ShellButton className="btn" onClick={() => setPacsOpen(true)}>Import from PACS</ShellButton>}
+          {SERVER_MODE && <ShellButton className="btn" onClick={() => setCloudOpen(true)}><Cloud aria-hidden="true" />Saved studies</ShellButton>}
+          {SERVER_MODE && <ShellButton className="btn" onClick={() => setVolumesOpen(true)}><HardDrive aria-hidden="true" />Saved volumes</ShellButton>}
+          {SERVER_MODE && user?.role === 'admin' && <ShellButton className="btn" onClick={() => setPacsOpen(true)}><Server aria-hidden="true" />Import from PACS</ShellButton>}
           {SERVER_MODE && <ShellButton className="btn" disabled={signingOut} onClick={async () => {
             setSigningOut(true)
             try { await logout() } catch (error) { toast(error instanceof Error ? error.message : 'Sign-out failed', 'error'); setSigningOut(false) }

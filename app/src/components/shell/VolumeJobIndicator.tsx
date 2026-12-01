@@ -1,3 +1,4 @@
+import { ScanLine } from 'lucide-react'
 import { ShellButton } from './ShellButton'
 import { useSyncExternalStore } from 'react'
 import { getAllVolumeJobs, subscribeAllVolumeJobs, pauseVolumeJob, startVolumeJob } from '../../lib/volumeJobs'
@@ -16,7 +17,7 @@ export function VolumeJobIndicator() {
       const coverage = volumeCoverage(job.reads, job.count, job.sample), registered = registeredVolumeSource(job.identity)
       const source = registered?.source ?? VOLUME_SAMPLES.find((source) => source.title === job.title)
       return <article key={job.identity}><strong>{job.title}</strong><p>{job.status} · {coverage.completed}/{job.count} slices reviewed</p><div>
-        {source && <ShellButton className="btn btn-sm" onClick={() => useShell.getState().openVolume(source)}>Return to scan</ShellButton>}
+        {source && <ShellButton className="btn btn-sm" onClick={() => useShell.getState().openVolume(source)}><ScanLine aria-hidden="true" />Return to scan</ShellButton>}
         {job.status === 'running' ? <ShellButton className="btn btn-sm" onClick={() => pauseVolumeJob(job.identity)}>Pause</ShellButton> : !coverage.complete && registered && <ShellButton className="btn btn-sm" onClick={() => void startVolumeJob({ identity: job.identity, volume: registered.volume, title: job.title, modality: job.modality, settings: job.snapshot.settings, center: job.snapshot.center, width: job.snapshot.width })}>Resume</ShellButton>}
       </div></article>
     })}

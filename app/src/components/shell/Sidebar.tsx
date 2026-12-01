@@ -2,7 +2,7 @@ import { ShellButton } from './ShellButton'
 // OWNER: Agent 5. Sidebar — studies grouped by recency, search, inline rename/delete, live status.
 import { useEffect, useRef, useState } from 'react'
 import { ThemeSwitch } from './ThemeSwitch'
-import { AlertTriangle, Boxes, CalendarClock, CheckCheck, ChevronRight, ClipboardList, Clock, Pencil, Plus, Scan, Search, Settings, SlidersHorizontal, Trash2, X } from 'lucide-react'
+import { AlertTriangle, Boxes, CalendarClock, CheckCheck, ChevronRight, ClipboardList, Clock, FilterX, Pencil, Plus, Scan, Search, Settings, SlidersHorizontal, Trash2, X } from 'lucide-react'
 import type { ConnectionState, Severity, Study, StudyImage } from '../../types'
 import { SEVERITY_LABEL, SEVERITY_ORDER } from '../../types'
 import { track } from '@vercel/analytics'
@@ -132,7 +132,7 @@ export function Sidebar() {
             {OVERDUE_CHOICES.map((h) => <option key={h} value={h}>{h === 0 ? 'Off' : `${h} h`}</option>)}
           </select>
         </label>
-        {facetCount > 0 && <ShellButton type="button" className="btn btn-sm" onClick={clearFacets}>Clear filters</ShellButton>}
+        {facetCount > 0 && <ShellButton type="button" className="btn btn-sm" onClick={clearFacets}><FilterX aria-hidden="true" />Clear filters</ShellButton>}
         <p className="wl-facet-hint">Dates use the study date, or the day the study was added. <kbd>N</kbd> / <kbd>Shift</kbd>+<kbd>N</kbd> open the next or previous study in this list.</p>
       </div>}
       <div className="sh-studies scroll">
@@ -264,7 +264,7 @@ function StudyRow({
     return (
       <div className="sh-row sh-row--confirm" role="group" aria-label={`Confirm deletion of ${name}`} onKeyDown={(event) => { if (event.key === 'Escape') { event.preventDefault(); event.stopPropagation(); setConfirmId(null) } }}>
         <span className="sh-row-q">Delete “{name}”?</span>
-        <ShellButton type="button" className="btn btn-sm btn-destructive" onClick={deleteStudy}>Delete</ShellButton>
+        <ShellButton type="button" className="btn btn-sm btn-destructive" onClick={deleteStudy}><Trash2 aria-hidden="true" />Delete</ShellButton>
         <ShellButton type="button" className="btn btn-sm" autoFocus onClick={() => setConfirmId(null)}>Cancel</ShellButton>
       </div>
     )

@@ -1,3 +1,4 @@
+import { RotateCw } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { announceStorageChange } from '../../lib/accountStorage'
 import { Sheet } from './Sheet'
@@ -92,7 +93,7 @@ function SavedVolumesContent({ onClose }: { onClose: () => void }) {
       <p className="admin-note">{source?.file ? source.title : 'Open an imported NRRD volume to save it.'} Saving uploads the original scan and acquisition context. Findings and analysis jobs are not included.</p>
       <ShellButton className="btn btn-primary" disabled={!source?.file || !!busy || loading} onClick={() => { void save() }}>Save volume</ShellButton>
       <h3 className="admin-heading">Your stored volumes</h3>
-      <ShellButton className="btn" disabled={!!busy || loading} onClick={refresh}>Refresh volumes</ShellButton>
+      <ShellButton className="btn" disabled={!!busy || loading} onClick={refresh}><RotateCw aria-hidden="true" />Refresh volumes</ShellButton>
       {!loading && !volumes.length && <p className="admin-note">No stored volumes yet.</p>}
       <div className="cloud-study-list">{volumes.map((entry) => <article key={entry.id}><div><strong>{entry.title}</strong><p className="admin-note">{(entry.sizeBytes / 1024 / 1024).toFixed(1)} MB · {entry.state === 'ready' ? 'Ready' : 'Incomplete upload'}</p></div><div>
         <ShellButton className="btn" disabled={!!busy || entry.state !== 'ready'} onClick={() => { void openVolume(entry) }}>Open volume</ShellButton>

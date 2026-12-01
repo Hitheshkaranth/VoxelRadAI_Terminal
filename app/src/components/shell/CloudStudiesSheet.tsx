@@ -1,3 +1,4 @@
+import { ChevronLeft, RotateCw } from 'lucide-react'
 import { ShellButton } from './ShellButton'
 import { announceStorageChange } from '../../lib/accountStorage'
 import { useEffect, useRef, useState } from 'react'
@@ -91,10 +92,10 @@ function CloudStudiesContent({ onClose }: { onClose: () => void }) {
       {conflict && active?.id === conflict && <p className="admin-note">Overwriting replaces the newer server copy with this browser's copy. Signed report versions on the server are still kept. <ShellButton className="btn btn-destructive" disabled={busy} onClick={() => { void save(true) }}>Overwrite server copy</ShellButton></p>}
       {!active && <p className="admin-note">Select an image study to save.</p>}
       <h3 className="admin-heading">Your server copies</h3>
-      <ShellButton className="btn" disabled={loading} onClick={refreshSaved}>Refresh saved studies</ShellButton>
+      <ShellButton className="btn" disabled={loading} onClick={refreshSaved}><RotateCw aria-hidden="true" />Refresh saved studies</ShellButton>
       {message && <p className="admin-error" role="alert">{message}</p>}
       {loading ? <p className="admin-note" role="status">Loading saved studies...</p> : saved.length === 0 ? <p className="admin-note">No saved studies are available.</p> : <div className="cloud-study-list">{saved.map((study) => <article key={study.id}><div><strong>{study.title || 'Untitled study'}</strong><p className="admin-note">{study.imageCount} images / {study.hasReport ? study.reportSigned ? 'Signed report' : 'Draft report' : 'No report'}</p></div>{confirmRestore === study.id ? <div><p className="admin-note">This replaces the local copy, including any newer edits.</p><ShellButton className="btn" disabled={busy} onClick={() => setConfirmRestore(null)}>Cancel</ShellButton> <ShellButton className="btn btn-primary" disabled={busy} onClick={() => { void restore(study) }}>Replace local copy</ShellButton></div> : <ShellButton className="btn" disabled={busy} onClick={() => { void restore(study) }}>Open in workspace</ShellButton>}</article>)}</div>}
-      <div className="admin-pagination"><span>{total ? `${offset + 1}-${Math.min(offset + saved.length, total)} of ${total}` : '0 studies'}</span><ShellButton className="btn" disabled={loading || offset === 0} onClick={() => showPage(Math.max(0, offset - 25))}>Previous</ShellButton><ShellButton className="btn" disabled={loading || offset + 25 >= total} onClick={() => showPage(offset + 25)}>Next</ShellButton></div>
+      <div className="admin-pagination"><span>{total ? `${offset + 1}-${Math.min(offset + saved.length, total)} of ${total}` : '0 studies'}</span><ShellButton className="btn" disabled={loading || offset === 0} onClick={() => showPage(Math.max(0, offset - 25))}><ChevronLeft aria-hidden="true" />Previous</ShellButton><ShellButton className="btn" disabled={loading || offset + 25 >= total} onClick={() => showPage(offset + 25)}>Next</ShellButton></div>
     </>}
   </Sheet>
 }
