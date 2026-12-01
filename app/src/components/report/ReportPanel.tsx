@@ -5,6 +5,8 @@ import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useSta
 import type { ReactNode } from 'react'
 import {
   AlertTriangle,
+  ListOrdered,
+  SpellCheck,
   ArrowRightCircle,
   Check,
   ClipboardList,
@@ -38,6 +40,7 @@ import {
   studyToJson,
 } from '../../lib/reportExport'
 import { Sheet } from '../shell/Sheet'
+import { impressionFromFindings, tidySections } from '../../lib/reportAssist'
 import { toast } from '../shell/toastStore'
 import { PrintReport } from './PrintReport'
 import { ShareStudySheet } from './ShareStudySheet'
@@ -274,6 +277,12 @@ export function ReportPanel() {
   const [confirmRegen, setConfirmRegen] = useState(false)
   const [checklist, setChecklist] = useState<string[] | null>(null)
   const [blockers, setBlockers] = useState<string[]>([])
+  // Report assists: a preview of an extractive impression or a wording tidy, applied only on confirmation.
+  const [assist, setAssist] = useState<
+    | { kind: 'impression'; text: string; note: string }
+    | { kind: 'tidy'; changes: { section: ReportFieldKey; before: string; after: string }[]; refused: { section: ReportFieldKey; reason: string }[] }
+    | null
+  >(null)
   const [copied, setCopied] = useState(false)
   const [previewOpen, setPreviewOpen] = useState(false)
   const [shareOpen, setShareOpen] = useState(false)
@@ -680,6 +689,21 @@ export function ReportPanel() {
             placeholder={`Add ${sectionLabels[field.key].toLowerCase()}… or dictate`}
             onChange={onFieldChange(field.key)}
           />
+          {field.key === 'impression' && !signed ? (
+            <div className="rp-assist" aria-label="Report assists">
+              <ShellButton type="button" className="btn btn-sm" onClick={() => {
+                const result = impressionFromFindings(report.findings)
+                if (!result.ok) { toast(result.reason, 'info'); return }
+                setAssist({ kind: 'impression', text: result.text, note: `${plural(result.statements, 'abnormal statement')} taken from Findings${result.critical ? `, critical ${result.critical === 1 ? 'result' : 'results'} first` : ''}. Nothing is added that Findings does not say.` })
+              }}><ListOrdered size={14} />Impression from findings</ShellButton>
+              <ShellButton type="button" className="btn btn-sm btn-plain" onClick={() => {
+                const sections = Object.fromEntries(REPORT_FIELDS.map((f) => [f.key, report[f.key]])) as Record<ReportFieldKey, string>
+                const result = tidySections(sections)
+                if (!result.changes.length && !result.refused.length) { toast('The wording is already tidy.', 'info'); return }
+                setAssist({ kind: 'tidy', ...result })
+              }}><SpellCheck size={14} />Tidy wording</ShellButton>
+            </div>
+          ) : null}
           {field.key === 'recommendations' && !signed ? (
             <GuidelineHelper suggestions={guidelineSuggestions} onInsert={(sentence) => setReport(study.id, {
               recommendations: report.recommendations.trim() ? `${report.recommendations.trimEnd()}\n${sentence}` : sentence, edited: true,
@@ -792,6 +816,43 @@ export function ReportPanel() {
       </section>
 
       <div className="rp-disclaimer">{DISCLAIMER_LINE}</div>
+
+      <Sheet
+        open={assist != null}
+        onClose={() => setAssist(null)}
+        title={assist?.kind === 'tidy' ? 'Tidy wording' : 'Impression from findings'}
+        subtitle={assist?.kind === 'tidy' ? 'Spacing, units, capitals and full stops only. Every number, side, negation and field is checked to be unchanged.' : assist?.note}
+        footer={
+          <>
+            <ShellButton type="button" className="btn" onClick={() => setAssist(null)}>Cancel</ShellButton>
+            <ShellButton type="button" className="btn btn-primary" disabled={assist?.kind === 'tidy' && !assist.changes.length} onClick={() => {
+              if (!assist || !study) return
+              const patch: Partial<ReportDraft> = assist.kind === 'impression' ? { impression: assist.text } : Object.fromEntries(assist.changes.map((c) => [c.section, c.after]))
+              const previous = Object.fromEntries(Object.keys(patch).map((key) => [key, report[key as ReportFieldKey]])) as Partial<ReportDraft>
+              setReport(study.id, { ...patch, edited: true })
+              setAssist(null)
+              toast(assist.kind === 'impression' ? 'Impression replaced from findings.' : 'Wording tidied.', 'success', { label: 'Undo', run: () => setReport(study.id, { ...previous, edited: true }) })
+            }}>{assist?.kind === 'impression' && report.impression.trim() ? 'Replace impression' : 'Apply'}</ShellButton>
+          </>
+        }
+      >
+        {assist?.kind === 'impression' ? (
+          <div className="rp-assist-preview">
+            {report.impression.trim() ? <><p className="rp-assist-label">Current</p><pre className="rp-assist-old">{report.impression}</pre></> : null}
+            <p className="rp-assist-label">Proposed</p>
+            <pre className="rp-assist-new">{assist.text}</pre>
+          </div>
+        ) : assist?.kind === 'tidy' ? (
+          <div className="rp-assist-preview">
+            {assist.changes.map((c) => <div key={c.section}>
+              <p className="rp-assist-label">{sectionLabels[c.section]}</p>
+              <pre className="rp-assist-old">{c.before}</pre>
+              <pre className="rp-assist-new">{c.after}</pre>
+            </div>)}
+            {assist.refused.map((r) => <p key={r.section} className="rp-assist-refused"><AlertTriangle size={14} />{sectionLabels[r.section]} left as it is: {r.reason}.</p>)}
+          </div>
+        ) : null}
+      </Sheet>
 
       <Sheet
         open={checklist != null}

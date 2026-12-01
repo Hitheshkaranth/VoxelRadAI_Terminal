@@ -703,3 +703,13 @@
 @media (max-width: 520px) { .tpl-lh { grid-template-columns: 1fr; } }
 .rp-check-blockers { margin-bottom: var(--sp-3); }
 .rp-check-blockers .rp-check-item svg { color: var(--red, #d93025); }
+
+/* Report assists: extractive impression and wording tidy, previewed before they apply */
+.rp-assist { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin: calc(var(--sp-2) * -1) 0 var(--sp-3); }
+.rp-assist .btn svg { margin-right: 6px; }
+.rp-assist-preview { display: grid; gap: var(--sp-3); }
+.rp-assist-label { margin: 0 0 4px; font-size: 12px; font-weight: 600; letter-spacing: .02em; text-transform: uppercase; color: var(--text-3, #888); }
+.rp-assist-preview pre { margin: 0; padding: 10px 12px; border-radius: 8px; white-space: pre-wrap; font: inherit; font-size: 14px; line-height: 1.5; }
+.rp-assist-old { background: var(--surface-2, #ffffff08); color: var(--text-3, #999); text-decoration: line-through; text-decoration-color: #ffffff33; }
+.rp-assist-new { background: var(--surface-2, #ffffff0d); color: var(--text-1, inherit); box-shadow: inset 2px 0 0 var(--orange, #e9a23b); }
+.rp-assist-refused { display: flex; gap: 8px; align-items: flex-start; margin: 0; font-size: 13px; color: var(--text-2, #bbb); }
