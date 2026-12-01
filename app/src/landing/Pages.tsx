@@ -1,4 +1,5 @@
-import { useEffect, type ReactNode } from 'react'
+import type { ReactNode } from 'react'
+import { usePageMeta } from './helpers'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import { HomeFooter, HomeNav } from './home/Home'
 import { Benchmarks } from './Benchmarks'
@@ -16,13 +17,6 @@ import './home/subpage-light.css'
 const repo = 'https://github.com/Hitheshkaranth/VoxelRadAI_Terminal/blob/main/'
 const failureReport = `${repo}docs/validation/2026-11-02-labeled-case-failure-report.md`
 
-export function usePageMeta(title: string, description: string) {
-  useEffect(() => {
-    document.title = title
-    document.querySelector('meta[name="description"]')?.setAttribute('content', description)
-    document.querySelector('link[rel="canonical"]')?.setAttribute('href', `https://radgenis.com${location.pathname}`)
-  }, [title, description])
-}
 
 export function Shell({ children }: { children: ReactNode }) {
   return <div className="sk-page sk-subpage rg-page">

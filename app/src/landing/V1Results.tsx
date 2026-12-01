@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { track } from '@vercel/analytics'
 import { V1_BENCH, V1_CONFIRMATORY, V1_SOURCE } from '../lib/skandaV1'
-import { Reveal, pct } from './ui'
+import { Reveal } from './ui'
+import { pct } from './helpers'
 
 /** Categorical colours by model, fixed so a model keeps its colour across tabs (grey baseline, amber MAIRA-2 as in the history chart). */
 const colorOf: Record<string, string> = { 'MedGemma 27B': '#8f8f8f', 'MAIRA-2': 'var(--sk-amber)', 'MedGemma + MAIRA-2': 'var(--sk-fused, #d9569a)', 'Skanda V1': 'var(--sk-blue)' }

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
 import { ArrowRight, ArrowUpRight, Check, ChevronDown, Copy } from 'lucide-react'
-import { PageHead, Shell, usePageMeta } from './Pages'
+import { PageHead, Shell } from './Pages'
+import { usePageMeta } from './helpers'
 import { Pill } from './ui'
 import { MODEL_DISCLAIMER } from '../lib/openModels'
 import { SKANDA_ANALYSIS_PROMPT, SKANDA_SYSTEM_PROMPT } from '../lib/prompts'

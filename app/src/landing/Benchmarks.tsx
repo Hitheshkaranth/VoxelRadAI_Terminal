@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { ArrowRight } from 'lucide-react'
 import { modelColor, models } from './data'
-import { Pill, Reveal, frac, pct } from './ui'
+import { Pill, Reveal } from './ui'
+import { frac, pct } from './helpers'
 import { V1Confirmatory, V1Results } from './V1Results'
 
 type Stat = { k: number; n: number; pct: number; ci: readonly number[]; source?: string }

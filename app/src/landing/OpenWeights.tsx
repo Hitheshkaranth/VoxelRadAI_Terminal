@@ -3,7 +3,8 @@ import { useState } from 'react'
 import { ArrowRight, Check, Copy } from 'lucide-react'
 import { track } from '@vercel/analytics'
 import { BENCHMARKS, BUILDS, SKANDA_0, downloadCommand, hfFilesUrl, hfUrl } from '../lib/openModels'
-import { Pill, Reveal, pct } from './ui'
+import { Pill, Reveal } from './ui'
+import { pct } from './helpers'
 
 const [baselines, quants] = BENCHMARKS
 const quantByMetric = (group: string, metric: string, col: number) =>

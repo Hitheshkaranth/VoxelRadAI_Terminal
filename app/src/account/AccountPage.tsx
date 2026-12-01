@@ -7,6 +7,8 @@ import { ThemeSwitch } from '../components/shell/ThemeSwitch'
 import { UserAvatar, initialsOf, refreshUserAvatar } from '../components/shell/UserAvatar'
 import { Roll } from '../landing/ui'
 import '../landing/skanda-landing.css'
+import '../landing/home/home.css'
+import '../landing/home/subpage-light.css'
 import './account.css'
 
 type Machine = { modality: string; manufacturer: string; model: string; year?: string }
@@ -64,7 +66,7 @@ export function AccountPage() {
     if (user && 'fullName' in patch) useSession.getState().setUser({ ...user, ...(body.profile.fullName ? { fullName: body.profile.fullName } : { fullName: undefined }) })
   }
 
-  return <div className="sk-page acc">
+  return <div className="sk-page sk-subpage acc">
     <header className="acc-top">
       <div className="sk-wrap acc-top-row">
         <a className="sk-brand acc-brand" href="/" aria-label="RadGenis home"><img src="/skanda-mark.png" alt="" /><span>RadGenis</span></a>
