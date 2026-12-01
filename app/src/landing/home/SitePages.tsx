@@ -92,8 +92,8 @@ function DotScans({ scans, label, ms = 5200 }: { scans: readonly [string, string
 
 const STAGES = [
   { key: 'Import', title: 'Bring studies in', text: 'Drop PNG, JPEG or DICOM files, open a CT or MRI series as a volume, or search a PACS over DICOMweb and open a series straight from the archive.', image: 'stage-import', alt: 'The study worklist with an empty study ready for images' },
-  { key: 'Read', title: 'Read in every plane', text: 'Multiplanar CT and MRI with window presets, a 3D locator, measurements and three-plane layouts, from any browser.', image: 'stage-read', alt: 'A chest CT in the volume viewer with a Skanda outline on a left lung nodule' },
-  { key: 'Analyse', title: 'Skanda V1 reads alongside you', text: 'A finding, a box and an outline for each candidate, on a single image or across a whole volume, in about six seconds a read.', image: 'stage-analyse', alt: 'A chest film with Skanda outlines and a findings panel' },
+  { key: 'Read', title: 'Whole CT and MRI volumes', text: 'Open a CT or MRI series in any browser and Skanda reads sampled slices through the whole volume. Recorded live: the LIDC-IDRI chest CT nodule marked by four radiologists, outlined on its slices, and a brain tumour on MRI, alongside candidates a radiologist would dismiss.', image: 'stage-read', alt: 'Live Skanda V1 reads of a chest CT and a brain MRI volume with outlines on the nodule and the tumour' },
+  { key: 'Analyse', title: 'Skanda V1 reads alongside you', text: 'A finding, a box and an outline for each candidate, with an impression drafted from them. Recorded live on a held-out chest X-ray: about 20 seconds from click to outlines.', image: 'stage-analyse', alt: 'A live Skanda V1 read of a chest X-ray with outlines and a findings panel' },
   { key: 'Review', title: 'Every candidate is a decision', text: 'Accept or dismiss each finding. A classifier cross-check flags calls it does not support, and nothing reaches the report unreviewed.', image: 'stage-review', alt: 'Candidate findings with Accept and Dismiss buttons beside the film' },
   { key: 'Report', title: 'Structured reports, faster', text: 'Exam templates with required fields, macros, dictation, a guideline helper, an impression built from your own findings and a wording tidy that never changes a number or a side.', image: 'stage-report', alt: 'The report editor with an impression built from the findings' },
   { key: 'Deliver', title: 'Deliver it safely', text: 'Print on your own letterhead, export FHIR R4 for hospital systems, or share a passcode-protected link that expires and can be revoked.', image: 'stage-deliver', alt: 'The share sheet with what leaves the workspace' },
@@ -101,7 +101,7 @@ const STAGES = [
 ] as const
 
 // Clip lengths in seconds (public/landing/site/stage-*.mp4, recorded in the app); each tab runs as long as its clip.
-const CLIP: Record<string, number> = { Import: 6.3, Read: 21.3, Analyse: 13, Review: 8.6, Report: 13.9, Deliver: 12.4, Measure: 9 }
+const CLIP: Record<string, number> = { Import: 6.3, Read: 32.1, Analyse: 15.4, Review: 8.6, Report: 13.9, Deliver: 12.4, Measure: 9 }
 
 function Stages() {
   const section = useRef<HTMLElement>(null)

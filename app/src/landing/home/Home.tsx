@@ -87,7 +87,7 @@ export function HomeHero() {
 
 /* ------------------------------------------------------------------ 2 · film */
 
-const chapters = [['0:00', 'Import', 0], ['0:06', 'Read a CT', 6.3], ['0:28', 'Analyse', 27.7], ['0:41', 'Review', 40.7], ['0:49', 'Report', 49.2], ['1:03', 'Deliver', 63.2]] as const
+const chapters = [['0:00', 'Import', 0], ['0:06', 'Read a CT', 6.3], ['0:28', 'Analyse', 27.7], ['0:41', 'Review', 40.7], ['0:49', 'Report', 49.2], ['1:03', 'Deliver', 63.2], ['1:16', 'Live X-ray read', 75.6], ['1:31', 'Live CT read', 91], ['1:50', 'Live MRI read', 110]] as const
 
 export function HomeFilm() {
   const video = useRef<HTMLVideoElement>(null)
@@ -102,12 +102,12 @@ export function HomeFilm() {
   return <section className="rg-section rg-film" id="demo" aria-labelledby="film-title">
     <Reveal as="header" className="rg-head">
       <h2 id="film-title">Turning pixels into<br />findings you can check.</h2>
-      <p className="rg-lead">A report is only as useful as the evidence behind it. Watch a study go through the workspace: import, a Skanda V1 read of a CT volume, candidate findings, review, the report and a protected share, recorded in the app.</p>
+      <p className="rg-lead">A report is only as useful as the evidence behind it. Watch a study go through the workspace, from import to a protected share, then live Skanda V1 reads of a chest X-ray, a chest CT and a brain MRI on radgenis.com, recorded on December 2, 2026.</p>
     </Reveal>
     <Reveal className="rg-film-frame">
       {!started && <img className="rg-film-cover" src="/landing/home/reader.webp" alt="A clinician reviewing a chest film in the RadGenis workspace, with Skanda's recorded cardiomegaly outline on screen" loading="lazy" />}
       <video ref={video} src="/landing/workspace-tour.mp4" poster="/landing/workspace-tour-poster.jpg" preload="none" playsInline controls={started} onPlay={() => setStarted(true)} aria-label="A study going through the RadGenis workspace, from import to a protected share" />
-      {!started && <button type="button" className="rg-film-play" onClick={() => play()}><span><Play size={16} fill="currentColor" /></span>Play the walkthrough · 1:16</button>}
+      {!started && <button type="button" className="rg-film-play" onClick={() => play()}><span><Play size={16} fill="currentColor" /></span>Play the walkthrough · 2:00</button>}
     </Reveal>
     <ol className="rg-chapters" aria-label="Chapters">{chapters.map(([t, label, at]) => <li key={t}><button type="button" onClick={() => play(at)}><b>{t}</b>{label}</button></li>)}</ol>
   </section>

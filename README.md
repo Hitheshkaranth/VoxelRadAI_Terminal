@@ -77,6 +77,19 @@ A browser workspace for X-ray, CT and MRI reading, where every model finding poi
 
 ## 🆕 What's new (December 2026)
 
+### Live reads on radgenis.com (December 2, 2026)
+
+Skanda V1 served from the Hugging Face Space, recorded in the hosted workspace: a held-out ChestX-Det chest film, the
+LIDC-IDRI case 0001 chest CT (the nodule marked by four radiologists) and 3D Slicer's MRBrainTumor1 brain MRI, each read
+live. Candidates are drafts: the CT and MRI reads also list candidates a radiologist would dismiss.
+
+![Live Skanda V1 reads of a chest X-ray, a chest CT and a brain MRI](docs/screenshots/dec/live-xray-ct-mri.gif)
+
+| Chest X-ray | Chest CT, slice 19 | Brain MRI, slice 76 |
+|---|---|---|
+| ![Live chest X-ray read](docs/screenshots/dec/live-xray.png) | ![Live chest CT read](docs/screenshots/dec/live-ct.png) | ![Live brain MRI read](docs/screenshots/dec/live-mri.png) |
+
+
 A new light landing page and sign-in, and reporting features that came out of a comparison with other reading platforms. Landing, sign-up and report captures are from [radgenis.com](https://radgenis.com) and its public demo on December 1, 2026; the share sheet and passcode page are local-build captures of the same code.
 
 <table>

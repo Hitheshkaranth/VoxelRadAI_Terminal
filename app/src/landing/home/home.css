@@ -118,7 +118,7 @@
 .rg-film-play{position:absolute;left:24px;bottom:24px;display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 18px 0 6px;border:1px solid #ffffff26;border-radius:999px;background:#0000008c;color:#fff;font-size:14px;cursor:pointer;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:background .2s}
 .rg-film-play:hover{background:#000000b8}
 .rg-film-play span{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#fff;color:#000}
-.rg-chapters{display:grid;grid-template-columns:repeat(6,1fr);border-bottom:1px solid var(--rg-line)}
+.rg-chapters{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));border-bottom:1px solid var(--rg-line)}
 .rg-chapters button{width:100%;display:flex;gap:10px;align-items:baseline;padding:18px 0;border:0;background:none;color:var(--rg-muted);font-size:14px;text-align:left;cursor:pointer;transition:color .2s}
 .rg-chapters button b{font-weight:500;color:#000;font-variant-numeric:tabular-nums}
 .rg-chapters button:hover{color:#000}
@@ -349,4 +349,4 @@
 .rg-scan-locator img{display:block;width:100%;height:100%;opacity:.85}
 .rg-scan-locator span{position:absolute;left:0;right:0;top:50%;height:1px;background:#e9a23b;box-shadow:0 0 6px #e9a23b}
 @media (max-width:900px){.rg-scan{aspect-ratio:4/5;padding:10px 12px}.rg-scan-locator{bottom:38px;right:12px}}
-@media (max-width:900px){.rg-chapters{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:900px){.rg-chapters{grid-template-columns:repeat(2,1fr)}}

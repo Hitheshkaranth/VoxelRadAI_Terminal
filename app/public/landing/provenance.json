@@ -368,7 +368,7 @@
  },
  {
   "file": "workspace-tour.mp4",
-  "source": "Recorded on radgenis.com/demo, December 1, 2026 (stage clips joined)",
+  "source": "Recorded on radgenis.com/demo, December 1, 2026, then live X-ray, CT and MRI reads, December 2, 2026",
   "dataset": "Recorded workspace",
   "kind": "Video",
   "note": "Real app recording",
@@ -384,7 +384,7 @@
  },
  {
   "file": "site/stage-analyse.mp4",
-  "source": "Recorded on radgenis.com/demo, December 1, 2026",
+  "source": "Recorded live on radgenis.com, December 2, 2026: ChestX-Det held-out film",
   "dataset": "Recorded workspace",
   "kind": "Video",
   "note": "Real app recording",
@@ -416,7 +416,7 @@
  },
  {
   "file": "site/stage-read.mp4",
-  "source": "docs/screenshots/live/skanda-v1-ct-volume.gif (live Skanda V1 CT read)",
+  "source": "Recorded live on radgenis.com, December 2, 2026: LIDC-IDRI 0001 chest CT and 3D Slicer MRBrainTumor1 volume reads",
   "dataset": "Recorded workspace",
   "kind": "Video",
   "note": "Real app recording",
