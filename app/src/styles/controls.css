@@ -181,3 +181,15 @@
   :root :is(.btn, .icon-btn, .segmented > button) { transition: none; }
   :root .btn:active { transform: none; }
 }
+
+/* ---------------------------------------------------------------- audit fixes (ui-ux-pro-max, Dec 2026) */
+/* nothing below 11px: the worklist's IDs, counts, eyebrows and status lines */
+:root :is(.wl-workflow, .wl-priority, .sample-studies small, .workspace-eyebrow, .clinical-indication > span, .mobile-eyebrow, .wl-eyebrow,
+  .wl-filters button span, .wl-list-heading, .wl-list-heading select, .wl-order-note, .wl-patient-id, .wl-sidebar .wl-study .sh-row-sub,
+  .wl-storage-note, .wl-sidebar .sh-status-a, .wl-sidebar .sh-status-b, .vw-info .vw-k, .vw-info .vw-val, .sh-inspector-head .segmented .sh-count-badge, .segmented .sh-count-badge, .fd-conf, .vw-info .vw-row, .vw-info .vw-row > span, .fd-review-filters button span) { font-size: 11px; }
+/* the finding number on the image: dark ink on the severity colour reads at every severity */
+:root .vw-chip { color: #0b0b0b; font-weight: 700; }
+/* 24px minimum targets */
+:root .wl-list-heading select { min-height: 28px; }
+/* the study search shows the same focus ring as every other field */
+:root .wl-sidebar input[type='search']:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }

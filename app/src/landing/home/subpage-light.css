@@ -4,7 +4,7 @@
 .sk-page.sk-subpage{
   --sk-bg:#fff;--sk-elev:#f7f7f6;--sk-surface:#f3f2f0;--sk-field:#fff;
   --sk-line:#0000001a;--sk-line-2:#00000029;--sk-card-line:#0000001a;
-  --sk-text:#141414;--sk-muted:#666;--sk-dim:#8a8a8a;
+  --sk-text:#141414;--sk-muted:#666;--sk-dim:#6e6e6e;
   /* Skanda's series is black, MAIRA-2 stays amber, MedGemma grey; accents are amber as on the home page. */
   --sk-blue:#111;--sk-blue-2:#c9841f;--sk-blue-3:#111;--sk-amber:#e9a23b;--sk-fused:#3f7cac;
   --sk-display:'Figtree',ui-sans-serif,system-ui,sans-serif;--sk-body:'Figtree',ui-sans-serif,system-ui,sans-serif;
@@ -93,3 +93,12 @@
 .sk-subpage .sk-ic{background:#f1f0ee;border-color:#0000000f;color:#1a1a1a}
 .sk-subpage .sk-code .sk-ic,.sk-subpage .sk-cmd .sk-ic{background:#0f0f0f;color:#e8e8e8}
 .sk-subpage :is(.sk-plan,.sk-about-card,.sk-access-card,.sk-docs-access,.sk-docs-end) .sk-pill-grey{background:#fff;box-shadow:0 0 0 1px #0000000f}
+/* audit: 24px minimum targets for the crumb, "Details" and licence links */
+.sk-page.sk-subpage :is(.sk-crumbs a, .sk-details, .sk-found-link) { display: inline-flex; align-items: center; min-height: 28px; }
+.sk-page.sk-subpage .sk-crumbs { align-items: center; }
+/* audit: small print on light tiles at 4.5:1; inline links get a taller hit area without moving text */
+.sk-page.sk-subpage :is(small, .sk-weights-unit) { color: color-mix(in srgb, currentColor 78%, transparent); }
+.sk-page.sk-subpage .sk-plan-price small { color: inherit; opacity: .8; }
+.sk-page.sk-subpage :is(.sk-inline-link, .sk-docs-aside-cta) { padding-block: 4px; }
+.sk-page.sk-subpage .sk-docs-stats>div:first-child b { color: #000; }
+.sk-page.sk-subpage .rg-footer h3 { color: #fff; }

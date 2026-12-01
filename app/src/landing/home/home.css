@@ -4,7 +4,7 @@
 @font-face{font-family:'Figtree';src:url('/fonts/Figtree.ttf') format('truetype');font-weight:300 900;font-display:swap}
 
 .rg-page{
-  --rg-bg:#fff;--rg-ink:#000;--rg-text:#141414;--rg-muted:#666;--rg-faint:#a6a6a6;
+  --rg-bg:#fff;--rg-ink:#000;--rg-text:#141414;--rg-muted:#666;--rg-faint:#767676;
   --rg-line:#e4e4e4;--rg-tile:#f3f2f0;--rg-panel:#000;--rg-amber:#e9a23b;--rg-glow:#f1d6a4;
   --rg-gutter:24px;--rg-radius:8px;--rg-ease:cubic-bezier(.22,.61,.36,1);
   --rg-font:'Figtree',ui-sans-serif,system-ui,sans-serif;
@@ -55,7 +55,7 @@
 .rg-wordmark[data-light=true] img{filter:grayscale(1) brightness(2.2)}
 .rg-nav nav{display:flex;gap:28px;flex:1}
 .rg-nav[data-scrolled=true] nav{gap:22px}
-.rg-nav nav a{font-size:15px;color:var(--rg-muted);transition:color .2s}
+.rg-nav nav a{display:inline-flex;align-items:center;min-height:32px;font-size:15px;color:var(--rg-muted);transition:color .2s}
 .rg-nav nav a:hover,.rg-nav nav a[aria-current=page]{color:#000}
 .rg-nav-end{display:flex;align-items:center;gap:10px}
 .rg-nav-menu{display:none;width:38px;height:38px;align-items:center;justify-content:center;border:0;border-radius:6px;background:#f1f1f1;cursor:pointer}
@@ -75,7 +75,7 @@
 .rg-hero h1{font-size:clamp(46px,4.6vw,72px);line-height:1.1;letter-spacing:-.02em}
 .rg-hero hr{width:100%;margin:clamp(24px,2.5vw,36px) 0 0;border:0;border-top:1px solid var(--rg-line)}
 .rg-hero-foot{display:grid;gap:24px;justify-items:start;margin-top:auto;padding-top:40px}
-.rg-hero-note{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--rg-muted);transition:color .2s}
+.rg-hero-note{display:inline-flex;align-items:center;min-height:28px;gap:8px;font-size:13px;color:var(--rg-muted);transition:color .2s}
 .rg-hero-note:hover{color:#000}
 .rg-hero-scroll{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--rg-faint)}
 .rg-hero-scroll span{position:relative;width:1px;height:28px;overflow:hidden;background:var(--rg-line)}
@@ -85,7 +85,7 @@
 
 /* the figure panel: the kit's dark plate, flush with a black media panel */
 .rg-hero-panel.iso{--anatomy-card:#0d0d0d;--anatomy-paper:#101010;--anatomy-page:#0d0d0d;--anatomy-face:#1d1d1d;--anatomy-top:#222;--anatomy-shade-0:#121212;--anatomy-shade-1:#161616;--anatomy-shade-2:#1a1a1a;--anatomy-shade-3:#1e1e1e;--anatomy-lit-top:#2c2c2a;--anatomy-hi:#e4e4e4;--anatomy-mid:#808080;--anatomy-lo:#4c4c4c;--anatomy-faint:#2f2f2f;--anatomy-halo:#000;position:relative;display:grid;grid-template-rows:auto minmax(0,1fr) auto;min-height:0;overflow:hidden;margin:0;padding:14px 16px;background:#0d0d0d;border-radius:var(--rg-radius);animation:rg-in 1.2s .12s var(--rg-ease) both}
-.rg-fig-corners,.rg-fig-foot{display:flex;justify-content:space-between;gap:16px;font:500 11px/1.4 var(--anatomy-mono);letter-spacing:.02em;color:#6e6e6e}
+.rg-fig-corners,.rg-fig-foot{display:flex;justify-content:space-between;gap:16px;font:500 11px/1.4 var(--anatomy-mono);letter-spacing:.02em;color:#8f8f8f}
 .rg-fig-corners span:last-child{color:#a3a3a3}
 .rg-fig-host{display:grid;place-items:center;min-height:0}
 .rg-fig-host svg{width:100%;height:100%;max-height:100%}
@@ -154,7 +154,7 @@
 /* ---------------------------------------------------------------- evidence */
 .rg-stats{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--rg-line)}
 .rg-stats button{position:relative;display:grid;justify-items:center;gap:6px;padding:0 8px 28px;border:0;background:none;cursor:pointer}
-.rg-stats b{font-size:clamp(48px,5.2vw,76px);font-weight:400;line-height:1.05;letter-spacing:-.03em;color:#c2c2c2;font-variant-numeric:tabular-nums;transition:color .5s}
+.rg-stats b{font-size:clamp(48px,5.2vw,76px);font-weight:400;line-height:1.05;letter-spacing:-.03em;color:#949494;font-variant-numeric:tabular-nums;transition:color .5s}
 .rg-stats span{font-size:13px;color:var(--rg-faint);transition:color .5s}
 .rg-stats button[aria-selected=true] b{color:#1a1a1a}
 .rg-stats button[aria-selected=true] span{color:#1a1a1a}
@@ -172,7 +172,7 @@
 .rg-tile b{font-size:clamp(40px,3.6vw,52px);font-weight:400;line-height:1;letter-spacing:-.03em;color:#555}
 .rg-tile span{font-size:13px;color:var(--rg-muted)}
 .rg-tile strong{font-weight:500;color:#333}
-.rg-tile-more{flex-direction:row;gap:6px;font-size:13px;color:#8a8a8a;transition:color .2s,background .2s}
+.rg-tile-more{flex-direction:row;gap:6px;font-size:13px;color:#5f5f5f;transition:color .2s,background .2s}
 .rg-tile-more:hover{color:#000;background:#eceae6}
 
 /* ---------------------------------------------------------------- pricing */

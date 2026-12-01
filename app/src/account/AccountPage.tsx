@@ -78,6 +78,7 @@ export function AccountPage() {
       </div>
     </header>
     <main className="sk-wrap acc-main" id="main">
+      {!data && <h1 className="visually-hidden">Your account</h1>}
       {error && <p className="acc-alert" role="alert">{error}</p>}
       {!data && !error && <p className="acc-loading" role="status">Loading your profile…</p>}
       {data && <>

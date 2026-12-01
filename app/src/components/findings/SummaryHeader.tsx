@@ -50,7 +50,7 @@ export function SummaryHeader({ analysis }: { analysis: AnalysisResult }) {
       <div className="fd-meta">
         {metaPairs.map((m, i) => (
           <span key={m.label} className="fd-meta-item">
-            {i > 0 && <span className="fd-meta-sep">·</span>}
+            {i > 0 && <span className="fd-meta-sep" aria-hidden="true">·</span>}
             <span className="fd-meta-label">{m.label}: </span>
             <b>{m.value}</b>
           </span>
