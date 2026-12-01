@@ -2,7 +2,7 @@ import http from 'node:http'
 import { createHash, randomInt, randomUUID } from 'node:crypto'
 import pg from 'pg'
 import { allowedOrigin, hashPassword, hashToken, newToken, normalizeEmail, readSessionCookie, sessionCookie, validEmail, validPassword, verifyPassword, needsRehash } from './security.mjs'
-import { sharedDocument } from './share.mjs'
+import { recipientCopy, sharedDocument, sharedStudy } from './share.mjs'
 import { migrate } from './migrate.mjs'
 import { expectedRevision, validStudy, writeStudy } from './studyValidation.mjs'
 import { pagination } from './pagination.mjs'
@@ -143,6 +143,28 @@ const apiKeys = createApiKeys({ store: createKeyStore(pool), body, send, audit, 
 // sampled cleanup below only deletes expired reads.
 const publicApi = createPublicApi({ readStore: createReadStore(pool), body, send, modelProxy, apiKeys, publicOrigin,
   schedule: task => { const guarded = task.catch(() => {}); if (waitUntil) waitUntil(guarded) } })
+
+/** Opens a share grant from a { token, passcode? } body: the link must be live and its owner enabled; a passcode link
+ *  needs its 6-digit code, with attempts rate-limited per link and per address. Returns { grant } or { status, body }. */
+async function unlockShare(req, data, columns) {
+  const gone = { status: 404, body: { error: 'This share link is unavailable or expired.' } }
+  if (typeof data?.token !== 'string' || !/^[A-Za-z0-9_-]{43}$/.test(data.token)) return gone
+  const result = await pool.query(`SELECT g.id,g.passcode_hash,${columns} FROM share_grants g JOIN users u ON u.id=g.owner_id WHERE g.token_hash=$1 AND g.revoked_at IS NULL AND g.expires_at>now() AND NOT u.disabled`, [hashToken(data.token)])
+  const grant = result.rows[0]
+  if (!grant) return gone
+  if (grant.passcode_hash) {
+    if (data.passcode === undefined) return { status: 401, body: { error: 'Enter the passcode the sender gave you.', passcode: true } }
+    // Eight tries per link (and sixty per address) every 15 minutes: a 6-digit code can't be guessed in the link's life.
+    if (await rateLimit(`share-code:${grant.id}`, 8) || await rateLimit(`share-code-ip:${clientIp(req)}`, 60)) return { status: 429, body: { error: 'Too many passcode attempts. Try again in 15 minutes.', passcode: true }, headers: { 'Retry-After': '900' } }
+    if (typeof data.passcode !== 'string' || !/^\d{6}$/.test(data.passcode) || !await verifyPassword(data.passcode, grant.passcode_hash)) {
+      await audit(null, 'share.passcode_failed', grant.id)
+      return { status: 401, body: { error: 'That passcode is not right.', passcode: true } }
+    }
+    await clearRateLimit(`share-code:${grant.id}`).catch(() => {})
+  }
+  return { grant }
+}
+
 // Prune expired rows and abandoned uploads. Long-running servers use a timer; on Vercel a small share of requests schedules it after the response.
 async function cleanup() {
   await Promise.allSettled([objectStorage.cleanupExpiredUploads(), pool.query('DELETE FROM sessions WHERE expires_at<now()'), pool.query('DELETE FROM login_attempts WHERE resets_at<now()'), pool.query('DELETE FROM password_recovery_tokens WHERE expires_at<now()'), pool.query('DELETE FROM email_verifications WHERE expires_at<now()'), pool.query("DELETE FROM users u WHERE u.signup_source='password' AND u.email_verified_at IS NULL AND u.approval='pending' AND u.last_login_at IS NULL AND u.created_at<now()-interval '7 days' AND NOT EXISTS (SELECT 1 FROM studies s WHERE s.owner_id=u.id)"), pool.query("DELETE FROM access_requests WHERE status<>'new' AND reviewed_at<now()-interval '180 days'"), training.cleanup(), publicApi.cleanup()])
@@ -228,23 +250,10 @@ export async function handler(req, res) {
     }
     if (path === '/api/shared' && req.method === 'POST') {
       // Token travels in the body so it never appears in request logs; the viewer page reads it from the URL fragment.
-      const data = await body(req, 1024)
-      if (typeof data.token !== 'string' || !/^[A-Za-z0-9_-]{43}$/.test(data.token)) return send(res, 404, { error: 'This share link is unavailable or expired.' })
-      const result = await pool.query('SELECT g.id,g.snapshot_html,g.passcode_hash FROM share_grants g JOIN users u ON u.id=g.owner_id WHERE g.token_hash=$1 AND g.revoked_at IS NULL AND g.expires_at>now() AND NOT u.disabled', [hashToken(data.token)])
-      const grant = result.rows[0]
-      if (!grant?.snapshot_html) return send(res, 404, { error: 'This share link is unavailable or expired.' })
-      if (grant.passcode_hash) {
-        if (data.passcode === undefined) return send(res, 401, { error: 'Enter the passcode the sender gave you.', passcode: true })
-        // Eight tries per link (and sixty per address) every 15 minutes: a 6-digit code can't be guessed in the link's life.
-        if (await rateLimit(`share-code:${grant.id}`, 8) || await rateLimit(`share-code-ip:${clientIp(req)}`, 60)) return send(res, 429, { error: 'Too many passcode attempts. Try again in 15 minutes.', passcode: true }, { 'Retry-After': '900' })
-        if (typeof data.passcode !== 'string' || !/^\d{6}$/.test(data.passcode) || !await verifyPassword(data.passcode, grant.passcode_hash)) {
-          await audit(null, 'share.passcode_failed', grant.id)
-          return send(res, 401, { error: 'That passcode is not right.', passcode: true })
-        }
-        await clearRateLimit(`share-code:${grant.id}`).catch(() => {})
-      }
-      await audit(null, 'share.opened', grant.id)
-      return send(res, 200, { html: grant.snapshot_html })
+      const opened = await unlockShare(req, await body(req, 1024), 'g.snapshot_html,(g.snapshot_study IS NOT NULL) AS copyable')
+      if (opened.status) return send(res, opened.status, opened.body, opened.headers)
+      await audit(null, 'share.opened', opened.grant.id)
+      return send(res, 200, { html: opened.grant.snapshot_html, copyable: opened.grant.copyable })
     }
     // Legacy path-token links stay readable until they expire (at most 168 hours after issue).
     if (path.startsWith('/api/shared/') && req.method === 'GET') {
@@ -611,6 +620,20 @@ export async function handler(req, res) {
       }
       await audit(user.id, 'study.saved', data.id); return send(res, 200, { id: data.id, revision })
     }
+    if (path === '/api/shared/import' && req.method === 'POST') {
+      // A signed-in recipient copies the shared scans into their own account as a new study they fully control.
+      const opened = await unlockShare(req, await body(req, 1024), 'g.snapshot_study')
+      if (opened.status) return send(res, opened.status, opened.body, opened.headers)
+      if (!opened.grant.snapshot_study) return send(res, 409, { error: 'This share does not include the scans, so there is nothing to report on. Ask the sender to share again with scans included.' })
+      const copy = recipientCopy(opened.grant.snapshot_study, randomUUID(), Date.now())
+      if (!validStudy(copy)) return send(res, 422, { error: 'This shared study could not be copied into your workspace.' })
+      const client = await pool.connect()
+      let outcome
+      try { outcome = await writeStudy(client, user.id, copy, 'new') } finally { client.release() }
+      if (outcome.status !== 200) return send(res, outcome.status, outcome.body)
+      await audit(user.id, 'share.imported', opened.grant.id)
+      return send(res, 201, { id: copy.id })
+    }
     const shareMatch = path.match(/^\/api\/studies\/([a-f0-9-]+)\/shares$/i)
     if (shareMatch && UUID.test(shareMatch[1]) && ['GET','POST'].includes(req.method)) {
       const study = await pool.query('SELECT payload FROM studies WHERE id=$1 AND owner_id=$2', [shareMatch[1],user.id])
@@ -624,7 +647,7 @@ export async function handler(req, res) {
       const token = newToken(), id = randomUUID(), expiresAt = new Date(Date.now() + data.expiresInHours * 3600000)
       // A server-generated 6-digit code: shown to the sharer once, stored only as a hash.
       const passcode = data.passcode ? String(randomInt(0, 1000000)).padStart(6, '0') : null
-      await pool.query('INSERT INTO share_grants(id,owner_id,study_id,token_hash,expires_at,snapshot_html,passcode_hash) VALUES ($1,$2,$3,$4,$5,$6,$7)', [id,user.id,shareMatch[1],hashToken(token),expiresAt,sharedDocument(study.rows[0].payload,data),passcode ? await hashPassword(passcode) : null])
+      await pool.query('INSERT INTO share_grants(id,owner_id,study_id,token_hash,expires_at,snapshot_html,passcode_hash,snapshot_study) VALUES ($1,$2,$3,$4,$5,$6,$7,$8)', [id,user.id,shareMatch[1],hashToken(token),expiresAt,sharedDocument(study.rows[0].payload,data),passcode ? await hashPassword(passcode) : null,sharedStudy(study.rows[0].payload,data)])
       await audit(user.id, 'share.created', id)
       return send(res, 201, { share: { id, expiresAt: expiresAt.toISOString(), url: `${publicOrigin}/shared#${token}`, ...(passcode ? { passcode } : {}) } })
     }

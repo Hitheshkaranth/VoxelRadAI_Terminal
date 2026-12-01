@@ -136,6 +136,19 @@ const lockedList = (await call(`/api/studies/${study.id}/shares`,{cookie:clinici
 assert.equal(lockedList.passcode,true); assert.equal(JSON.stringify(lockedList).includes(locked.body.share.passcode),false)
 for (let attempt = 0; attempt < 8; attempt++) await call('/api/shared',{method:'POST',data:{token:lockedToken,passcode:wrongCode}})
 assert.equal((await call('/api/shared',{method:'POST',data:{token:lockedToken,passcode:locked.body.share.passcode}})).status,429)
+// A recipient copies a share with scans into their own account; shares without scans and signed-out callers cannot.
+const scanStudy = {...study,id:randomUUID(),report:undefined,images:[{id:'img-1',name:'scan.png',mime:'image/png',dataUrl:'data:image/png;base64,iVBORw0KGgo=',status:'done',width:1,height:1,addedAt:Date.now()}]}
+assert.equal((await call('/api/studies',{method:'POST',cookie:clinician.cookie,data:scanStudy})).status,200)
+const withScans = await call(`/api/studies/${scanStudy.id}/shares`,{method:'POST',cookie:clinician.cookie,data:{expiresInHours:1,includeIdentity:false,includeImages:true}})
+const scansToken = new URL(withScans.body.share.url).hash.slice(1)
+assert.equal((await call('/api/shared',{method:'POST',data:{token:scansToken}})).body.copyable,true)
+assert.equal((await call('/api/shared/import',{method:'POST',data:{token:scansToken}})).status,401)
+const imported = await call('/api/shared/import',{method:'POST',cookie:admin.cookie,data:{token:scansToken}})
+assert.equal(imported.status,201)
+const copied = await call(`/api/studies/${imported.body.id}`,{cookie:admin.cookie})
+assert.equal(copied.body.study.images.length,1); assert.equal(copied.body.study.patient.name,''); assert.equal(copied.body.study.report,undefined)
+const noScans = await call(`/api/studies/${study.id}/shares`,{method:'POST',cookie:clinician.cookie,data:{expiresInHours:1,includeIdentity:false,includeImages:false}})
+assert.equal((await call('/api/shared/import',{method:'POST',cookie:admin.cookie,data:{token:new URL(noScans.body.share.url).hash.slice(1)}})).status,409)
 if (process.env.DATABASE_URL) {
   const pg = createRequire(`${process.cwd()}/package.json`)('pg'); const db = new pg.Pool({connectionString:process.env.DATABASE_URL})
   const unknownCode = randomBytes(32).toString('base64url')

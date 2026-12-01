@@ -3,6 +3,7 @@ import { Boxes, FileImage, FileText, Plus, HardDrive, Target } from 'lucide-reac
 import { track } from '@vercel/analytics'
 import { hydrate, useActiveStudy, useApp } from './store'
 import { DEMO_MODE } from './lib/session'
+import { useOpenFromLink } from './lib/openFromLink'
 import { checkNow } from './lib/connection'
 import { runAnalysisForStudy } from './lib/analysis'
 import { extractImagesFromClipboard, readDroppedItems } from './lib/imageIntake'
@@ -198,6 +199,7 @@ export default function App() {
   }, [activeImageId, volumeSource])
   useTheme()
   useConnectionPolling()
+  useOpenFromLink()
   useDocumentTitle()
   useShortcuts()
   const dragging = useGlobalUpload()

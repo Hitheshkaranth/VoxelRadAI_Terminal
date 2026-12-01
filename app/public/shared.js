@@ -25,6 +25,7 @@ form.addEventListener('submit', (event) => {
   open(input.value).finally(() => { form.querySelector('button').disabled = false })
 })
 
+let unlocked
 function open(passcode) {
   return fetch('/api/shared', { method: 'POST', credentials: 'omit', cache: 'no-store', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(passcode ? { token, passcode } : { token }) })
     .then(async (response) => {
@@ -33,6 +34,8 @@ function open(passcode) {
       if (!response.ok || typeof data.html !== 'string') throw new Error(typeof data.error === 'string' ? data.error : 'This share link is unavailable or expired.')
       // The snapshot renders in a fully sandboxed frame: no scripts, no same-origin access, its own strict CSP.
       form.hidden = true
+      unlocked = passcode
+      document.getElementById('bar').hidden = data.copyable !== true
       frame.srcdoc = data.html
       frame.hidden = false
       status.hidden = true
@@ -41,3 +44,27 @@ function open(passcode) {
 }
 // Pasting a different link into the same tab only changes the fragment; reload so it is read.
 addEventListener('hashchange', () => location.reload())
+
+// Copy the shared scans into the recipient's own account as a new study, then open it in their workspace.
+// Needs the recipient to be signed in; the passcode already entered goes along with the token.
+const copyButton = document.getElementById('copy')
+const note = document.getElementById('copy-note')
+copyButton.addEventListener('click', () => {
+  copyButton.disabled = true
+  note.textContent = 'Copying the scans into your workspace…'
+  fetch('/api/shared/import', { method: 'POST', credentials: 'same-origin', cache: 'no-store', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(unlocked ? { token, passcode: unlocked } : { token }) })
+    .then(async (response) => {
+      const data = (response.headers.get('content-type') || '').includes('json') ? await response.json().catch(() => ({})) : {}
+      if (response.status === 201 && typeof data.id === 'string') { note.textContent = 'Copied. Opening your workspace…'; location.assign('/workspace?open=' + encodeURIComponent(data.id)); return }
+      if (response.status === 401 && data.passcode !== true) {
+        note.innerHTML = ''
+        note.append('Sign in to RadGenis first, then come back to this tab and press the button again. ')
+        const a = document.createElement('a'); a.href = '/workspace'; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Sign in (opens a new tab)'
+        note.append(a)
+        return
+      }
+      note.textContent = typeof data.error === 'string' ? data.error : 'The scans could not be copied. Try again.'
+    })
+    .catch(() => { note.textContent = 'The scans could not be copied. Check your connection and try again.' })
+    .finally(() => { copyButton.disabled = false })
+})
