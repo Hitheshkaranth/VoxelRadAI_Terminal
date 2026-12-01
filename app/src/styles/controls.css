@@ -1,0 +1,183 @@
+/* RadGenis controls: the radgenis.com landing language (6px radius, small gradient primary buttons, hairlines,
+   Figtree) applied to the reading workspace's shared primitives. Loaded last, after the older token layers
+   (tokens → material → clinical → appleControls), so these are the final word on buttons, icon buttons, fields,
+   checkboxes, segmented controls, sheets and toasts.
+   Colour rules: primary actions are monochrome (a light gradient on dark, a dark gradient on light), never amber,
+   because amber means "significant" on findings. Amber is only the keyboard focus ring; selection keeps the calm
+   blue accent. Sizes are dense for desktop reading (32px controls) and grow to 44px on touch screens. */
+@font-face { font-family: 'Figtree'; src: url('/fonts/Figtree.ttf') format('truetype'); font-weight: 300 900; font-display: swap; }
+
+:root {
+  --font-sans: 'Figtree', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', system-ui, sans-serif;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --dur-fast: 160ms;
+  --ctl-h: 32px;
+  --ctl-h-sm: 26px;
+  --ctl-h-lg: 40px;
+  --focus: #e9a23b;
+  --focus-soft: rgba(233, 162, 59, .28);
+
+  --btn-bg: #f1f1f1;
+  --btn-bg-hover: #e7e7e7;
+  --btn-fg: #141414;
+  --btn-edge: inset 0 0 0 1px rgba(0, 0, 0, .05);
+  --btn-primary-bg: linear-gradient(180deg, #4a4a4a 0%, #1c1c1c 55%, #0d0d0d 100%);
+  --btn-primary-bg-hover: linear-gradient(180deg, #5a5a5a 0%, #262626 55%, #121212 100%);
+  --btn-primary-fg: #fff;
+  --btn-primary-edge: inset 0 1px 0 rgba(255, 255, 255, .18), 0 1px 2px rgba(0, 0, 0, .18), 0 0 0 1px #000;
+  --field-bg: #fff;
+  --field-edge: rgba(0, 0, 0, .14);
+  --field-edge-hover: rgba(0, 0, 0, .28);
+  --check: #141414;
+  --seg-on: #fff;
+  --toast-bg: #141414;
+  --toast-fg: #f4f4f4;
+}
+:root[data-theme='dark'] {
+  --btn-bg: rgba(255, 255, 255, .07);
+  --btn-bg-hover: rgba(255, 255, 255, .12);
+  --btn-fg: var(--label);
+  --btn-edge: inset 0 0 0 1px rgba(255, 255, 255, .08);
+  --btn-primary-bg: linear-gradient(180deg, #ffffff 0%, #ececec 60%, #d9d9d9 100%);
+  --btn-primary-bg-hover: linear-gradient(180deg, #ffffff 0%, #f6f6f6 60%, #e6e6e6 100%);
+  --btn-primary-fg: #0b0b0b;
+  --btn-primary-edge: inset 0 1px 0 #fff, 0 1px 2px rgba(0, 0, 0, .5), 0 0 0 1px rgba(255, 255, 255, .25);
+  --field-bg: rgba(0, 0, 0, .25);
+  --field-edge: rgba(255, 255, 255, .12);
+  --field-edge-hover: rgba(255, 255, 255, .24);
+  --check: #f1f1f1;
+  --seg-on: rgba(255, 255, 255, .12);
+  --toast-bg: #f4f4f4;
+  --toast-fg: #111;
+}
+
+/* ---------------------------------------------------------------- buttons */
+:root .btn {
+  height: var(--ctl-h);
+  padding: 0 12px;
+  gap: 7px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  font: 500 13px / 1 var(--font-sans);
+  letter-spacing: -.005em;
+  color: var(--btn-fg);
+  background: var(--btn-bg);
+  box-shadow: var(--btn-edge);
+  cursor: pointer;
+  transition: background-color var(--dur-fast) ease, box-shadow var(--dur-fast) ease, color var(--dur-fast) ease, transform 120ms ease, opacity var(--dur-fast) ease;
+}
+:root .btn:hover { background: var(--btn-bg-hover); }
+:root .btn:active { transform: translateY(.5px) scale(.985); }
+:root .btn svg { width: 15px; height: 15px; }
+:root .btn-primary { color: var(--btn-primary-fg); background: var(--btn-primary-bg); box-shadow: var(--btn-primary-edge); }
+:root .btn-primary:hover { background: var(--btn-primary-bg-hover); }
+:root .btn-plain { color: var(--label-2); background: transparent; box-shadow: none; }
+:root .btn-plain:hover { color: var(--label); background: var(--bg-hover); }
+:root .btn-destructive { color: var(--red); }
+:root .btn-destructive:hover { background: color-mix(in srgb, var(--red) 12%, transparent); }
+:root .btn-sm { height: var(--ctl-h-sm); padding: 0 9px; font-size: 12px; gap: 6px; }
+:root .btn-sm svg { width: 14px; height: 14px; }
+:root .btn-lg { height: var(--ctl-h-lg); padding: 0 18px; font-size: 14px; border-radius: var(--radius-sm); }
+:root .btn:disabled, :root .btn[aria-disabled='true'] { opacity: .42; cursor: not-allowed; transform: none; }
+
+/* icon buttons: quiet until hovered, clearly on when pressed */
+:root .icon-btn {
+  width: var(--ctl-h);
+  height: var(--ctl-h);
+  border-radius: var(--radius-sm);
+  color: var(--label-2);
+  cursor: pointer;
+  transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease, box-shadow var(--dur-fast) ease;
+}
+:root .icon-btn:hover { background: var(--bg-hover); color: var(--label); }
+:root .icon-btn[aria-pressed='true'], :root .icon-btn[aria-expanded='true'] { background: var(--bg-selected); color: var(--label); box-shadow: inset 0 0 0 1px var(--separator-strong); }
+:root .icon-btn svg { width: 17px; height: 17px; }
+:root .icon-btn:disabled { opacity: .38; cursor: not-allowed; }
+
+/* one visible focus ring for every control, inside sheets too */
+:root :is(.btn, .icon-btn, .segmented > button, .sh-toast-action):focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* ---------------------------------------------------------------- fields */
+:root :is(.input, .select, .textarea) {
+  min-height: var(--ctl-h);
+  padding: 6px 10px;
+  border: 1px solid var(--field-edge);
+  border-radius: var(--radius-sm);
+  background: var(--field-bg);
+  font: 400 13px / 1.4 var(--font-sans);
+  box-shadow: none;
+  transition: border-color var(--dur-fast) ease, box-shadow var(--dur-fast) ease;
+}
+:root :is(.input, .select, .textarea):hover { border-color: var(--field-edge-hover); }
+:root :is(.input, .select, .textarea):focus, :root :is(.input, .select, .textarea):focus-visible {
+  outline: none;
+  border-color: var(--focus);
+  box-shadow: 0 0 0 3px var(--focus-soft);
+}
+:root .field > label, :root .field-label { font: 500 12px / 1.3 var(--font-sans); color: var(--label-2); }
+:root :is(input[type='checkbox'], input[type='radio'], input[type='range']) { accent-color: var(--check); }
+:root :is(input[type='checkbox'], input[type='radio']) { cursor: pointer; }
+:root :is(input[type='checkbox'], input[type='radio']):focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+/* ---------------------------------------------------------------- segmented control */
+:root .segmented { padding: 2px; gap: 2px; border-radius: var(--radius-md); background: var(--btn-bg); box-shadow: var(--btn-edge); }
+:root .segmented > button {
+  height: calc(var(--ctl-h) - 6px);
+  padding: 0 12px;
+  border-radius: var(--radius-sm);
+  font: 500 12px / 1 var(--font-sans);
+  color: var(--label-2);
+  cursor: pointer;
+  transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease, box-shadow var(--dur-fast) ease;
+}
+:root .segmented > button:hover { color: var(--label); }
+:root .segmented > button[aria-selected='true'], :root .segmented > button[aria-pressed='true'] {
+  color: var(--label);
+  background: var(--seg-on);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .12), inset 0 0 0 1px var(--separator);
+}
+
+/* ---------------------------------------------------------------- sheets */
+:root .sh-sheet { border-radius: 12px; box-shadow: var(--shadow-lg), 0 0 0 1px var(--separator); }
+:root .sh-sheet-title { font: 600 17px / 1.25 var(--font-sans); letter-spacing: -.01em; }
+:root .sh-sheet-subtitle { font: 400 13px / 1.45 var(--font-sans); color: var(--label-2); }
+:root .sh-sheet-foot { gap: 8px; }
+:root .sh-sheet-foot .btn { height: 36px; padding: 0 16px; }
+
+/* ---------------------------------------------------------------- toasts: high-contrast pill, inverse of the theme */
+:root .sh-toast {
+  border-radius: 10px;
+  background: var(--toast-bg);
+  color: var(--toast-fg);
+  font: 500 13px / 1.4 var(--font-sans);
+  box-shadow: 0 12px 32px -8px rgba(0, 0, 0, .45), 0 0 0 1px rgba(255, 255, 255, .06);
+}
+:root .sh-toast svg { color: inherit; opacity: .8; }
+:root .sh-toast-action {
+  height: 28px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--toast-fg) 14%, transparent);
+  color: var(--toast-fg);
+  font: 600 12px / 1 var(--font-sans);
+  cursor: pointer;
+}
+:root .sh-toast-action:hover { background: color-mix(in srgb, var(--toast-fg) 22%, transparent); }
+
+/* ---------------------------------------------------------------- touch: 44px targets */
+@media (pointer: coarse) {
+  :root .btn, :root .btn-sm { min-height: 44px; }
+  :root .icon-btn { min-width: 44px; min-height: 44px; }
+  :root :is(.input, .select) { min-height: 44px; font-size: 16px; }
+  :root .segmented > button { min-height: 40px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root :is(.btn, .icon-btn, .segmented > button) { transition: none; }
+  :root .btn:active { transform: none; }
+}
