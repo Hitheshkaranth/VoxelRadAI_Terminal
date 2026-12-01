@@ -41,6 +41,7 @@ import {
 } from '../../lib/reportExport'
 import { Sheet } from '../shell/Sheet'
 import { impressionFromFindings, tidySections } from '../../lib/reportAssist'
+import { studyToFhir } from '../../lib/fhirExport'
 import { toast } from '../shell/toastStore'
 import { PrintReport } from './PrintReport'
 import { ShareStudySheet } from './ShareStudySheet'
@@ -396,6 +397,13 @@ export function ReportPanel() {
     if (!study) return
     const json = JSON.stringify(studyToJson(study, { anonymise, institution: settings.institution }), null, 2)
     downloadFile(studyFileName(anonymise ? { ...study, title: 'anonymised-study' } : study, 'json'), json, 'application/json')
+  }, [study, settings, anonymise])
+
+  // FHIR R4 Bundle (Patient, DiagnosticReport, Observations) for hospital and RIS systems.
+  const onDownloadFhir = useCallback(() => {
+    if (!study) return
+    const bundle = JSON.stringify(studyToFhir(study, { anonymise, institution: settings.institution }), null, 2)
+    downloadFile(studyFileName(anonymise ? { ...study, title: 'anonymised-study' } : study, 'fhir.json'), bundle, 'application/fhir+json')
   }, [study, settings, anonymise])
 
   // On-prem export: this study, or every study in this workspace with the same patient ID, as one ZIP.
@@ -799,6 +807,9 @@ export function ReportPanel() {
           <ShellButton type="button" className="btn" onClick={onDownloadJson}>
             <FileJson size={14} /> JSON
           </ShellButton>
+          <ShellButton type="button" className="btn" onClick={onDownloadFhir} title="FHIR R4 Bundle: Patient, DiagnosticReport and finding Observations, for hospital and RIS systems">
+            <FileJson size={14} /> FHIR
+          </ShellButton>
         </div>
         <div className="rp-archive">
           <ShellButton type="button" className="btn rp-btn-full" disabled={!!archiving} onClick={() => { void onArchive('study') }}>
@@ -811,7 +822,7 @@ export function ReportPanel() {
         </div>
         <label className="rp-anon">
           <input type="checkbox" checked={anonymise} onChange={(e) => setAnonymise(e.target.checked)} />
-          Anonymise JSON (removes name, patient ID, referring physician and file names)
+          Anonymise JSON and FHIR (removes name, patient ID, referring physician and file names)
         </label>
       </section>
 
