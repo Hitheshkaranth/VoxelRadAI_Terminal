@@ -3,7 +3,7 @@ import { useEffect, useRef } from 'react'
 const COUNT = 4200
 
 /** Sample `count` points from an image, weighted towards bright pixels, as fractions of the image (0..1). */
-function sample(image: HTMLImageElement, count: number): Float32Array {
+export function sample(image: HTMLImageElement, count: number): Float32Array {
   const size = 180
   const canvas = document.createElement('canvas')
   canvas.width = canvas.height = size

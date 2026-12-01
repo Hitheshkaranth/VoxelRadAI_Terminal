@@ -142,3 +142,30 @@
 .rg-manifesto-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,5vw,72px);align-items:center}
 .rg-manifesto-wrap .rg-field-site{margin:0;height:clamp(360px,38vw,560px)}
 @media (max-width:900px){.rg-manifesto-wrap{grid-template-columns:1fr}}
+
+/* Technology hero: full-screen pointer-driven dot field (TechHero) */
+.rg-tech-hero { position: relative; overflow: hidden; height: max(680px, 100svh); margin: 0; background: radial-gradient(120% 90% at 70% 50%, #15110b 0%, #070707 55%, #000 100%); color: #fff; cursor: crosshair; }
+.rg-tech-hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.rg-tech-hero-copy { position: absolute; left: var(--rg-gutter); bottom: clamp(48px, 9vh, 110px); display: grid; gap: 22px; justify-items: start; max-width: 620px; pointer-events: none; animation: rg-in 1.2s var(--rg-ease) both; }
+.rg-tech-hero-copy > * { pointer-events: auto; }
+.rg-tech-kicker { font: 500 12px/1 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .14em; text-transform: uppercase; color: #e9a23b; }
+.rg-page .rg-tech-hero h1 { color: #fff; font-size: clamp(44px, 5.6vw, 92px); line-height: 1.02; letter-spacing: -.035em; text-shadow: 0 2px 30px #000; }
+.rg-tech-hero h1 em { font-style: normal; color: #8f8f8f; }
+.rg-tech-hero-copy p { max-width: 30em; font-size: clamp(15px, 1.2vw, 18px); line-height: 1.55; color: #bdbdbd; text-shadow: 0 1px 16px #000; }
+.rg-tech-hero .rg-btn-dark { background: #ffffff0f; color: #fff; box-shadow: inset 0 0 0 1px #ffffff33; }
+.rg-tech-hero .rg-btn-dark:hover { background: #ffffff1f; }
+.rg-tech-hud { position: absolute; top: 96px; right: var(--rg-gutter); display: grid; justify-items: end; gap: 6px; font: 500 11px/1.3 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .04em; color: #8a8a8a; font-variant-numeric: tabular-nums; pointer-events: none; }
+.rg-tech-hud span:first-child { color: #e8e8e8; }
+.rg-tech-src { position: absolute; right: var(--rg-gutter); bottom: 20px; font-size: 11px; color: #666; pointer-events: none; }
+@media (max-width: 900px) {
+  .rg-tech-hero { height: max(760px, 100svh); }
+  .rg-tech-hero-copy { top: 96px; bottom: auto; right: var(--rg-gutter); }
+  .rg-tech-hud { top: auto; bottom: 44px; right: auto; left: var(--rg-gutter); justify-items: start; }
+  .rg-tech-src { left: var(--rg-gutter); right: auto; }
+}
+/* the nav over the dark Technology hero, until it collapses into its white bar */
+.rg-page:has(.rg-tech-hero) .rg-nav[data-scrolled=false] nav a { color: #bdbdbd; }
+.rg-page:has(.rg-tech-hero) .rg-nav[data-scrolled=false] :is(.rg-wordmark, nav a[aria-current=page], nav a:hover) { color: #fff; }
+.rg-page:has(.rg-tech-hero) .rg-nav[data-scrolled=false] .rg-wordmark img { filter: grayscale(1) brightness(2.2); }
+.rg-page:has(.rg-tech-hero) .rg-nav[data-scrolled=false] .rg-nav-menu { background: #ffffff1f; color: #fff; }
+@media (max-width: 900px) { .rg-tech-hud span:last-child { display: none; } .rg-tech-hud { bottom: 52px; } }

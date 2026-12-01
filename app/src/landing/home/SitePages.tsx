@@ -8,6 +8,7 @@ import { img } from '../data'
 import { Btn, HomeFaqs, HomeFooter, HomeNav, HomePricing, Reveal, team } from './Home'
 import { HeroFigure } from './HeroFigure'
 import { ParticleField } from './ParticleField'
+import { TechHero } from './TechHero'
 import './home.css'
 import './site.css'
 
@@ -179,14 +180,7 @@ function Data() {
 export function TechnologyPage() {
   usePageMeta('Technology · RadGenis', 'The RadGenis reading workspace, the Skanda V1 grounded model and the open Skanda-0 weights: import, read, analyse, review, report, deliver and measure in one browser workspace.')
   return <Site>
-    <section className="rg-hero-dark" aria-labelledby="tech-title">
-      <img src={`${SITE}/tech-ring.webp`} alt="" />
-      <div>
-        <h1 id="tech-title">One workspace. One grounded model.<br />Every read reviewable.</h1>
-        <p>The reading workspace, Skanda V1 and the open Skanda-0 weights, built together so every finding can be checked against its pixels.</p>
-        <Btn href="/#access" tone="light" arrow>Request access</Btn>
-      </div>
-    </section>
+    <TechHero />
     <Stages />
     <Model />
     <Data />
