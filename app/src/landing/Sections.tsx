@@ -201,10 +201,10 @@ const social = [
 const repo = 'https://github.com/Hitheshkaranth/VoxelRadAI_Terminal/blob/main/'
 export function Footer() {
   const cols = [
-    ['Product', [['Try the demo', '/demo'], ['Request access', '#access'], ['Sign in', '/workspace'], ['API & pricing', '#pricing'], ['Reads', '#reads'], ['Capabilities', '#capabilities'], ['FAQs', '#faqs']]],
-    ['Model', [['Skanda V1', '#model'], ['Foundation models', '#foundations'], ['Benchmarks', '/benchmarks'], ['Skanda-0 (open source)', '/skanda-0'], ['Results log', '#log'], ['Approach', '#approach'], ['Evidence', '#evidence']]],
+    ['Product', [['Try the demo', '/demo'], ['Request access', '#access'], ['Sign in', '/workspace'], ['API & pricing', '#pricing'], ['Watch a read', '#demo'], ['FAQs', '#faqs']]],
+    ['Model', [['Skanda V1', '#technology'], ['Benchmarks', '/benchmarks'], ['Skanda-0 (open source)', '/skanda-0'], ['Evidence', '#evidence']]],
     ['Resources', [['API docs', '/docs'], ['Benchmark method', `${repo}benchmark/README.md`], ['Validation', `${repo}benchmark/volume-validation/README.md`], ['Deployment', `${repo}docs/deployment.md`], ['Known limitations', `${repo}docs/validation/2026-11-02-labeled-case-failure-report.md`], ['Image provenance', '/landing/provenance.json']]],
-    ['About', [['The builders', '#about'], ['Cite Skanda', '#cite'], ['Privacy', '/privacy'], ['Terms of use', '/terms'], ['Report an issue', 'https://github.com/Hitheshkaranth/VoxelRadAI_Terminal/issues'], ['Public teaching imagery', '/samples/provenance.json']]],
+    ['About', [['The builders', '#about'], ['Cite Skanda', '/skanda-0#cite'], ['Privacy', '/privacy'], ['Terms of use', '/terms'], ['Report an issue', 'https://github.com/Hitheshkaranth/VoxelRadAI_Terminal/issues'], ['Public teaching imagery', '/samples/provenance.json']]],
   ] as const
   return <footer className="sk-footer">
     <ul className="sk-social">{social.map(([icon, name, href]) => <li key={name}><a href={href} target="_blank" rel="noreferrer"><span>{icon}{name}</span><ArrowUpRight size={14} /></a></li>)}</ul>

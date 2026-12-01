@@ -4,7 +4,7 @@ import { studies, img, type Modality } from './data'
 import { Pill, Roll, anchor, onLanding } from './ui'
 import { BrandIcon } from '../components/BrandIcon'
 
-const links = [['Home', '#top'], ['Model', '#model'], ['Reads', '#reads'], ['Capabilities', '#capabilities'], ['Benchmarks', '#benchmarks'], ['Weights', '#weights'], ['Pricing', '#pricing'], ['Docs', '/docs'], ['FAQs', '#faqs']] as const
+const links = [['Home', '#top'], ['Technology', '#technology'], ['Evidence', '#evidence'], ['Benchmarks', '/benchmarks'], ['Weights', '/skanda-0'], ['Pricing', '#pricing'], ['Docs', '/docs'], ['FAQs', '#faqs']] as const
 
 export function Nav() {
   const [scrolled, setScrolled] = useState(false)

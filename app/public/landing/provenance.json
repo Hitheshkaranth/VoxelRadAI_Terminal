@@ -189,5 +189,45 @@
   "kind": "CT chest axial",
   "note": "Skanda V1 whole-volume read on radgenis.com, 2026-11-28: 'Lung tumour, left lung' outline on the radiologist-marked ~24 mm left lower-lobe nodule (slice 19 of the block). Found on 3 of the 5 sampled slices through the nodule; one called it right-sided and 6 other slices had unlabelled candidates.",
   "overlay": "recorded"
+ },
+ {
+  "file": "home/mr-sweep.mp4",
+  "source": "app/public/samples/mr-head.nrrd",
+  "dataset": "Slicer MRHead (public teaching volume)",
+  "kind": "MR axial T1 sweep",
+  "note": "Every axial slice from skull base to vertex and back, fixed window, rendered by scripts/render-mr-sweep.py",
+  "overlay": null
+ },
+ {
+  "file": "home/mr-sweep-poster.webp",
+  "source": "home/mr-sweep.mp4",
+  "dataset": "Slicer MRHead (public teaching volume)",
+  "kind": "MR axial T1",
+  "note": "First frame of the sweep",
+  "overlay": null
+ },
+ {
+  "file": "home/monitor.webp",
+  "source": "skanda-demo.mp4 at 2:30",
+  "dataset": "Recorded workspace (LUNA16 held-out chest CT)",
+  "kind": "Device mockup",
+  "note": "Generated monitor photo (green screen) with a real frame of the recorded demo keyed in by scripts/composite-mockups.py",
+  "overlay": null
+ },
+ {
+  "file": "home/reader.webp",
+  "source": "skanda-demo.mp4 at 1:25",
+  "dataset": "Recorded workspace (ChestX-Det held-out film, cardiomegaly)",
+  "kind": "Device mockup",
+  "note": "Generated reading-room photo (green screen) with a real frame of the recorded demo keyed in",
+  "overlay": "recorded"
+ },
+ {
+  "file": "home/workstation.webp",
+  "source": "skanda-demo.mp4 at 1:25 and 3:15",
+  "dataset": "Recorded workspace (ChestX-Det film; SOOP sub-47 DWI)",
+  "kind": "Device mockup",
+  "note": "Generated two-monitor photo (green screens) with two real frames of the recorded demo keyed in",
+  "overlay": "recorded"
  }
 ]
