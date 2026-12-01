@@ -6,7 +6,6 @@ import { ArrowLeft, ArrowRight, ChevronDown, Eye, EyeOff, RotateCw } from 'lucid
 import { Roll } from '../../landing/ui'
 import { login, readSession, SERVER_MODE, useSession, type SessionUser } from '../../lib/session'
 import './session.css'
-import { ThemeSwitch } from './ThemeSwitch'
 import { LoginCine } from './LoginCine'
 import { GoogleButton, SignupForm, useSignupConfig, useSignupNotice } from './SignUp'
 
@@ -86,9 +85,8 @@ function SessionLayout({ children }: { children: ReactNode }) {
     <header className="session-top">
       <a className="session-brand" href="/" aria-label="RadGenis home"><img src="/skanda-mark.png" alt="" width="24" height="24" /><span>RadGenis</span></a>
       <nav className="session-top-end" aria-label="Site">
-        <a className="session-pill session-pill-ghost" href="/"><ArrowLeft aria-hidden="true" /><Roll>Home</Roll></a>
-        <a className="session-pill session-pill-light session-top-access" href="/workspace?mode=signup"><Roll>Sign up</Roll></a>
-        <ThemeSwitch compact />
+        <a className="session-pill session-pill-ghost" href="/"><ArrowLeft aria-hidden="true" />Home</a>
+        <a className="session-pill session-pill-light session-top-access" href="/workspace?mode=signup">Sign up</a>
       </nav>
     </header>
     <main className="session-main" id="session-access" tabIndex={-1}>

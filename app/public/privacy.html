@@ -6,30 +6,30 @@
 <title>Privacy · RadGenis</title>
 <meta name="description" content="How RadGenis handles account, study and analytics data.">
 <link rel="icon" type="image/png" href="/favicon.png?v=radgenis">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#ffffff">
 <style>
 @font-face{font-family:'Figtree';src:url('/fonts/Figtree.ttf') format('truetype');font-weight:300 900;font-display:swap}
-@font-face{font-family:'Newsreader';src:url('/fonts/Newsreader-Italic.ttf') format('truetype');font-style:italic;font-display:swap}
-:root{color-scheme:dark}
+:root{color-scheme:light}
 *{box-sizing:border-box}
-body{margin:0;background:#000;color:#e6e6e6;font:16px/1.7 'Figtree',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-a{color:#fff;text-decoration:underline;text-decoration-color:#ffffff4d;text-underline-offset:3px}
-a:hover{text-decoration-color:#7acaff}
-a:focus-visible{outline:2px solid #7acaff;outline-offset:3px;border-radius:4px}
-header{display:flex;justify-content:space-between;align-items:center;width:min(760px,100% - 32px);margin:24px auto 0}
-.brand{display:flex;align-items:center;gap:10px;font:500 18px 'Figtree',system-ui;color:#fff;text-decoration:none}
-.brand img{width:28px;height:28px}
-.pill{display:inline-flex;align-items:center;height:36px;padding:0 16px;border-radius:999px;background:#fff;color:#000;font:500 14px 'Figtree',system-ui;text-decoration:none}
-.pill.ghost{background:transparent;color:#fff;border:1px solid #ffffff29}
-main{width:min(760px,100% - 32px);margin:72px auto 96px}
-h1{margin:0 0 8px;font:500 clamp(40px,7vw,64px)/1.05 'Figtree',system-ui;letter-spacing:-.04em;color:#fff}
-h1 em{font:italic 400 1em 'Newsreader',Georgia,serif;letter-spacing:-.02em}
-h2{margin:44px 0 10px;font:500 22px/1.25 'Figtree',system-ui;letter-spacing:-.02em;color:#fff}
-.meta{color:#8a8a8a;font-size:14px}
-.note{margin:28px 0;padding:16px 18px;border:1px solid #ffffff24;border-radius:12px;background:#0b0b0b;font-size:15px}
+body{margin:0;background:#fff;color:#333;font:16px/1.7 'Figtree',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#000;text-decoration:underline;text-decoration-color:#0000004d;text-underline-offset:3px}
+a:hover{text-decoration-color:currentColor}
+a:focus-visible{outline:2px solid #e9a23b;outline-offset:3px;border-radius:4px}
+header{display:flex;justify-content:space-between;align-items:center;height:88px;padding:0 24px}
+.brand{display:flex;align-items:center;gap:8px;font:500 23px/1 'Figtree',system-ui;letter-spacing:-.04em;color:#000;text-decoration:none}
+.brand img{width:22px;height:22px;filter:grayscale(1) contrast(1.4) brightness(.35)}
+.pill{display:inline-flex;align-items:center;height:36px;padding:0 16px;border-radius:6px;background:linear-gradient(180deg,#4a4a4a 0%,#1c1c1c 55%,#0d0d0d 100%);box-shadow:inset 0 1px 0 #ffffff2e,0 1px 2px #0000002e,0 0 0 1px #000;color:#fff;font:500 13px 'Figtree',system-ui;text-decoration:none}
+.pill.ghost{background:#f1f1f1;box-shadow:none;color:#000}
+main{width:min(760px,100% - 32px);margin:72px auto 120px}
+h1{margin:0 0 12px;font:400 clamp(40px,7vw,64px)/1.1 'Figtree',system-ui;letter-spacing:-.02em;color:#000}
+h1 em{font-style:normal;color:#8a8a8a}
+h2{margin:48px 0 10px;font:400 24px/1.3 'Figtree',system-ui;letter-spacing:-.02em;color:#000}
+.meta{color:#8a8a8a;font-size:14px;padding-bottom:28px;border-bottom:1px solid #e4e4e4}
+.note{margin:28px 0;padding:18px 20px;border-radius:8px;background:#f3f2f0;font-size:15px}
 ul{padding-left:20px}li{margin:6px 0}
-footer{width:min(760px,100% - 32px);margin:0 auto 40px;padding-top:20px;border-top:1px solid #ffffff17;font-size:12px;color:#8a8a8a}
-footer a{color:#9a9a9a;display:inline-block;padding:10px 2px}
+footer{margin:0 24px 24px;padding:40px 48px;border-radius:8px;background:#000;font-size:13px;color:#bdbdbd}
+footer a{color:#fff;text-decoration-color:#ffffff4d;display:inline-block;padding:10px 2px}
+@media (max-width:600px){header{height:64px;padding:0 16px}footer{margin:0 16px 16px;padding:28px 24px}}
 </style>
 </head>
 <body>
