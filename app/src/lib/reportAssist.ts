@@ -35,10 +35,17 @@ export type ImpressionResult =
 export function impressionFromFindings(findings: string): ImpressionResult {
   if (!findings.trim()) return { ok: false, reason: 'Findings is empty. Write the findings first.' }
   // AI candidates nobody has accepted yet are marked in the draft; they stay out of the impression until reviewed.
-  const lines = findings.split('\n')
-  const unreviewed = lines.filter((line) => line.includes(UNREVIEWED)).length
-  findings = lines.filter((line) => !line.includes(UNREVIEWED)).join('\n')
-  if (listFields(findings).length) return { ok: false, reason: 'Findings still has template fields to fill. Fill them first, then build the impression.' }
+  // Each marked statement is the sentence just before its marker ("Pleural effusion. [unreviewed AI candidate]"),
+  // and a section-by-section draft puts several on one line, so statements are removed one by one, not whole lines.
+  let unreviewed = 0
+  const marker = UNREVIEWED.replace(/[[\]]/g, '\\$&')
+  findings = findings.replace(new RegExp(`(^|(?<=[.!?:]\\s))[^.!?\\n:]*[.!?]?\\s*${marker}`, 'gm'), () => { unreviewed++; return '' })
+  const open = listFields(findings)[0]
+  if (open) {
+    const line = findings.slice(0, open.start).split('\n').pop() ?? ''
+    const where = /^\s*([A-Z][A-Za-z ,/&()-]{1,48}):/.exec(line)?.[1]
+    return { ok: false, reason: `Findings still has a field to fill${where ? ` in "${where}"` : ''}. Fill it first, then build the impression.` }
+  }
   const picked: { text: string; critical: boolean; sized: boolean; order: number }[] = []
   const seen = new Set<string>()
   let order = 0

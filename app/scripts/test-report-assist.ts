@@ -39,6 +39,13 @@ if (comma.ok) assert.equal(comma.text, 'Left lower zone consolidation.')
 const draft = impressionFromFindings('1. Left lower zone pleural effusion. [unreviewed AI candidate]\n2. Right upper zone consolidation.')
 assert.ok(draft.ok)
 if (draft.ok) { assert.equal(draft.text, 'Right upper zone consolidation.'); assert.equal(draft.unreviewed, 1) }
+// Section-by-section drafts put several marked statements on one line; only those are removed
+const inline = impressionFromFindings('Lungs: Right mid zone consolidation. [unreviewed AI candidate] Left basal atelectasis.\nPleura: Pleural effusion. [unreviewed AI candidate]')
+assert.ok(inline.ok)
+if (inline.ok) { assert.equal(inline.text, 'Left basal atelectasis.'); assert.equal(inline.unreviewed, 2) }
+const blank = impressionFromFindings('Lines and devices: [___]\nLungs: Left consolidation.')
+assert.equal(blank.ok, false)
+if (!blank.ok) assert.match(blank.reason, /"Lines and devices"/)
 const onlyAi = impressionFromFindings('1. Cardiomegaly. [unreviewed AI candidate]')
 assert.equal(onlyAi.ok, false)
 if (!onlyAi.ok) assert.match(onlyAi.reason, /unreviewed AI candidate/)
