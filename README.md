@@ -19,9 +19,9 @@ A browser workspace for X-ray, CT and MRI reading, where every model finding poi
 
 <br>
 
-<a href="https://radgenis.com"><img src="docs/screenshots/landing/hero.png" alt="RadGenis landing page: 'Grounded Radiology, Visible Evidence' above an interactive reading room showing Skanda's outlines on a chest X-ray" width="100%"></a>
+<a href="https://radgenis.com"><img src="docs/screenshots/landing/hero.png" alt="RadGenis landing page: 'Grounded Radiology' beside an isometric slice-reading rig: thirteen MRI film plates on guide rods, a scanner ring on a tower, slice 16 on a light box with Skanda V1's amber box, and a report printer" width="100%"></a>
 
-<sub>The <a href="https://radgenis.com">radgenis.com</a> landing page, captured November 28, 2026. The overlay is recorded Skanda output on a public ChestX-Det test film.</sub>
+<sub>The <a href="https://radgenis.com">radgenis.com</a> landing page, captured December 1, 2026. The hero figure runs a read as you scroll: the plates spread, the scanner ring sweeps through them, slice 16 moves to the light box and Skanda V1's recorded box draws on. It is an illustration; the plates carry real SOOP sub-47 diffusion MRI slices (OpenNeuro ds004889, CC0) and the box is measured from the recorded read.</sub>
 
 </div>
 
@@ -31,7 +31,8 @@ A browser workspace for X-ray, CT and MRI reading, where every model finding poi
 ## Contents
 
 - [Highlights](#-highlights)
-- [What's new (November 2026)](#-whats-new-november-2026)
+- [What's new (December 2026)](#-whats-new-december-2026)
+- [What's new (November 2026)](#whats-new-november-2026)
 - [Quick start](#-quick-start)
 - [Live analysis on ZeroGPU](#-live-analysis-on-zerogpu)
 - [Workspace tour](#-workspace-tour)
@@ -74,18 +75,41 @@ A browser workspace for X-ray, CT and MRI reading, where every model finding poi
 | 🗃️ **Every study saved** | Studies auto-save to the account; patient history shows earlier scans and reports side by side; ZIP export (scans, findings, PDF and text report, JSON) for on-prem copies |
 | 🧊 **3D reads for any plane** | Whole-volume Skanda reads sample 20 slices on the hosted site and always read axial slices, reformatting sagittal or coronal acquisitions |
 
-## 🆕 What's new (November 2026)
+## 🆕 What's new (December 2026)
+
+A new light landing page and sign-in, and reporting features that came out of a comparison with other reading platforms. Landing, sign-up and report captures are from [radgenis.com](https://radgenis.com) and its public demo on December 1, 2026; the share sheet and passcode page are local-build captures of the same code.
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/dec/landing-technology.png" alt="Landing page section 'RadGenis is built to keep every read reviewable' with tabs 01 Workspace, 02 Skanda V1, 03 Open weights; tab 02 shows two monitors with recorded Skanda reads"><br><sub><b>Technology, step by step.</b> The section pins while you scroll through the workspace, Skanda V1 and the open weights. The monitor mockups carry real frames of the recorded demo.</sub></td>
+    <td width="50%"><img src="docs/screenshots/dec/landing-evidence.png" alt="Landing section 'Measured on held-out cases, not on demos' with 691, 2,584 and 3x stats above a field of dots forming a sagittal MR head"><br><sub><b>Evidence.</b> 691 held-out cases, 2,584 pre-registered confirmatory cases, three radiologists per chest film. The dots gather into the real scan behind each number.</sub></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/dec/report-required-field.png" alt="Before you sign sheet listing 'Required field in findings: [size mm]' first, then warnings, with only a Go back button"><br><sub><b>Required template fields.</b> A field written <code>[size mm*]</code> must be filled before signing: the sheet lists it first and offers only Go back. Other unfilled fields stay warnings.</sub></td>
+    <td><img src="docs/screenshots/dec/report-impression.png" alt="Impression from findings preview: current impression struck through, proposed two-line impression: small right pleural effusion 12 mm, left lower zone consolidation"><br><sub><b>Impression from findings.</b> Built only from the abnormal statements the radiologist wrote, critical results first; negated, normal and unreviewed AI statements stay out. Shown as a preview, applied with Undo. No model call.</sub></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/dec/report-tidy.png" alt="Tidy wording preview: findings and impression before and after, with 12mm changed to 12 mm"><br><sub><b>Tidy wording.</b> Spacing, units, × for dimensions, capitals and full stops. A check refuses any change to a number, side, negation or template field.</sub></td>
+    <td><img src="docs/screenshots/dec/report-export.png" alt="Report panel export row with Copy, Text, JSON and FHIR buttons and an Anonymise JSON and FHIR checkbox"><br><sub><b>FHIR R4 export.</b> A Bundle with the Patient, a DiagnosticReport (preliminary, final, amended or appended from the sign-off state) and one Observation per finding the report uses. Anonymise strips identifiers.</sub></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/dec/share-sheet.png" alt="Share report and scans sheet with icons: patient identity and scan copy options, report text preview, a privacy warning and the review confirmation"><br><sub><b>Share sheet.</b> Each option says what leaves the workspace. Hosted links can require a passcode (on by default) and have WhatsApp and Email buttons that send the link only.</sub></td>
+    <td><img src="docs/screenshots/dec/share-passcode.png" alt="Shared report page asking 'Enter the passcode' with a 6-digit field and an Open report button"><br><sub><b>Passcode links.</b> The server makes a 6-digit code, keeps only its hash and shows it once. The recipient enters it to open the report; eight wrong tries lock the link for 15 minutes.</sub></td>
+  </tr>
+</table>
+
+## What's new (November 2026)
 
 All captured on [radgenis.com](https://radgenis.com) on November 28, 2026 with a test account, except where marked as a local build. Scans are public teaching samples; nothing here is a patient study.
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/screenshots/latest/sign-up.png" alt="Create your account page with a Sign up with Google button, a work email form and a CT teaching sample playing on the right"><br><sub><b>Sign up with email or Google.</b> New accounts confirm their email and wait for an administrator's approval.</sub></td>
+    <td width="50%"><img src="docs/screenshots/latest/sign-up.png" alt="Light Create your account page with a Sign up with Google button and a work email form beside a black panel playing a CT teaching sample"><br><sub><b>Sign up with email or Google</b> (restyled December 1, 2026). New accounts confirm their email and wait for an administrator's approval.</sub></td>
     <td width="50%"><img src="docs/screenshots/latest/account-menu.png" alt="Workspace toolbar with an open account menu under the avatar: name, email, Administrator badge, Your profile and usage, Report templates, Sign out"><br><sub><b>Account menu.</b> The avatar at the top right shows your photo (initials until you add one) and holds your profile, report templates and Sign out.</sub></td>
   </tr>
   <tr>
-    <td><img src="docs/screenshots/latest/profile.png" alt="Profile page: large avatar, name, role and organization, plan card with 200 Skanda V1 reads per day and 10.7 GB storage, credits today 40 of 200 and storage used"><br><sub><b>Your profile.</b> Name printed on signed reports, role and organization; plan, today's credits against the daily allowance (resets 05:30 IST) and storage used.</sub></td>
-    <td><img src="docs/screenshots/latest/profile-usage.png" alt="Usage section: totals of 40 reads and 1 study, daily bar charts of model reads with the allowance line and new studies, and a by-modality breakdown of CT 20, MRI 20 and X-ray 1"><br><sub><b>Usage by day, month and year.</b> Model reads (credits) with the daily allowance marked, new studies, and a breakdown by modality. Each chart has a table view.</sub></td>
+    <td><img src="docs/screenshots/latest/profile.png" alt="Light profile page for a sample reader: avatar initials, name, role and organization, editable details, plan card with 200 Skanda V1 reads per day, credits today 7 of 200 and storage 1.2 of 5 GB"><br><sub><b>Your profile</b> (local build, sample data). Name printed on signed reports, role and organization; plan, today's credits against the daily allowance (resets 05:30 IST) and storage used.</sub></td>
+    <td><img src="docs/screenshots/latest/profile-usage.png" alt="Usage section with sample data: totals of reads and studies, daily bar charts of model reads with the allowance line and new studies, and a by-modality breakdown"><br><sub><b>Usage by day, month and year</b> (local build, sample data). Model reads (credits) with the daily allowance marked, new studies, and a breakdown by modality. Each chart has a table view.</sub></td>
   </tr>
   <tr>
     <td><img src="docs/screenshots/latest/mri-tumour.png" alt="Brain MRI with a tumour, axial slice 76 of 112: Skanda's outline traces the enhancing extra-axial tumour beside the midline, inside a large candidate box"><br><sub><b>MRI with a known tumour (live).</b> 3D Slicer <code>MRBrainTumor1</code>, whole-volume read (20 of 112 slices, <b>1 min 46 s</b>). Skanda outlined the enhancing tumour beside the midline as an <b>extra-axial lesion</b>, the right type for a meningioma, linked across every view.</sub></td>
