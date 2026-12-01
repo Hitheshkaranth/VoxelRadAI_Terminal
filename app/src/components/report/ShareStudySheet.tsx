@@ -11,6 +11,11 @@ import { toast } from '../shell/toastStore'
 import { StudyConflictError } from '../../lib/studySync'
 import './shareStudy.css'
 
+/** The message the WhatsApp and Email buttons prefill: the link and its expiry, never the passcode. */
+function shareMessage(link: CreatedShare): string {
+  return `Radiology report from RadGenis. Open: ${link.url}\nThe link expires ${new Date(link.expiresAt).toLocaleString()}.${link.passcode ? ' You will receive the passcode separately.' : ''}`
+}
+
 export function ShareStudySheet({ study, institution, onClose }: { study: Study; institution: string; onClose: () => void }) {
   const [includeIdentity, setIncludeIdentity] = useState(false)
   const [includeImages, setIncludeImages] = useState(false)
@@ -20,6 +25,8 @@ export function ShareStudySheet({ study, institution, onClose }: { study: Study;
   const user = useSession((state) => state.user)
   const hosted = SERVER_MODE && !!user
   const [expiresInHours, setExpiresInHours] = useState(24)
+  // On by default: the link alone no longer opens the report; the code travels by another channel.
+  const [withCode, setWithCode] = useState(true)
   const [shares, setShares] = useState<HostedShare[]>([])
   const [created, setCreated] = useState<CreatedShare | null>(null)
   const [historyError, setHistoryError] = useState('')
@@ -52,8 +59,8 @@ export function ShareStudySheet({ study, institution, onClose }: { study: Study;
     if (!confirmed || inFlight.current || !hosted) return
     inFlight.current = true; setBusy(true); setMessage('Uploading study and creating link...'); setCreated(null)
     try {
-      const link = await createHostedShare(study, { expiresInHours, includeIdentity, includeImages })
-      setCreated(link); setMessage('Link created. Copy it now; it cannot be retrieved after closing this sheet.')
+      const link = await createHostedShare(study, { expiresInHours, includeIdentity, includeImages, passcode: withCode })
+      setCreated(link); setMessage(link.passcode ? 'Link created. Send the link and the passcode by different routes (for example the link on WhatsApp, the code by SMS or a call). Neither can be retrieved after closing this sheet.' : 'Link created. Copy it now; it cannot be retrieved after closing this sheet.')
       refreshHistory()
     } catch (error) {
       if (error instanceof StudyConflictError) toast(error.message, 'error')
@@ -102,6 +109,7 @@ export function ShareStudySheet({ study, institution, onClose }: { study: Study;
         <label><input type="checkbox" checked={includeIdentity} onChange={e => { setIncludeIdentity(e.target.checked); setConfirmed(false) }} /><span>Patient identity<small>Name, patient ID and referring physician. Off by default.</small></span></label>
         <label><input type="checkbox" checked={includeImages} disabled={!study.images.length} onChange={e => { setIncludeImages(e.target.checked); setConfirmed(false) }} /><span>Scan display copies · {study.images.length}<small>Images stored with this study; not original DICOM or full CT/MRI volumes.</small></span></label>
       </fieldset>
+      {hosted && <label className="share-study-confirm share-code-option"><input type="checkbox" checked={withCode} disabled={busy} onChange={(e) => { setWithCode(e.target.checked); setConfirmed(false) }} /><span>Require a passcode<small>A 6-digit code the recipient enters to open the link. Send it separately, by SMS or a call.</small></span></label>}
       {hosted && <label className="share-expiry"><span>Link expires after</span><select className="input" disabled={busy} value={expiresInHours} onChange={(event) => { setExpiresInHours(Number(event.target.value)); setConfirmed(false) }}><option value={1}>1 hour</option><option value={24}>24 hours</option><option value={72}>3 days</option><option value={168}>7 days</option></select></label>}
       <details><summary>Preview report text</summary><pre>{shareReportText(study, institution, options)}</pre></details>
       <p>Free text and text burned into scans may contain identifying information even with patient identity off. Review the report and selected scans before sending.</p>
@@ -113,8 +121,8 @@ export function ShareStudySheet({ study, institution, onClose }: { study: Study;
       </div>
       <p className="share-study-meta">HTML document · {(file.size / 1024).toFixed(0)} KB · opens in a browser</p>
       <p role="status" aria-live="polite">{message}</p>
-      {created && <section className="share-created" aria-label="New share link"><label htmlFor="created-share-link">New link - expires {new Date(created.expiresAt).toLocaleString()}</label><input id="created-share-link" className="input" ref={linkInput} readOnly value={created.url} onFocus={(event) => event.currentTarget.select()} /><div className="share-study-actions"><ShellButton className="btn" disabled={busy} onClick={copyLink}>Copy link</ShellButton><ShellButton className="btn" disabled={busy} onClick={() => revoke(created.id)}>Revoke this link</ShellButton></div><small>This is a snapshot. Later report changes are not included.</small></section>}
-      {hosted && <section className="share-history" aria-label="Share link history"><div className="share-history-heading"><h3>Link history</h3><ShellButton className="btn" disabled={busy || historyLoading} onClick={refreshHistory}>Refresh</ShellButton></div><p className="share-study-meta">Links can be revoked here. Their secret addresses are shown only when created.</p>{historyLoading && <p role="status">Loading links...</p>}{historyError && <p role="alert">{historyError}</p>}{!historyLoading && !historyError && shares.length === 0 && <p>No links have been created for this study.</p>}<ul>{shares.map((item) => <li key={item.id}><span><strong>{item.revokedAt ? 'Revoked' : item.expiresAt <= now ? 'Expired' : 'Active'}</strong><small>Created {new Date(item.createdAt).toLocaleString()}<br />Expires {new Date(item.expiresAt).toLocaleString()}{item.openCount !== undefined && <><br />{item.openCount === 0 ? 'Not opened yet' : `Opened ${item.openCount} ${item.openCount === 1 ? 'time' : 'times'}${item.lastOpenedAt ? `, last ${new Date(item.lastOpenedAt).toLocaleString()}` : ''}`}</>}</small></span>{!item.revokedAt && item.expiresAt > now && <ShellButton className="btn" disabled={busy} onClick={() => revoke(item.id)} aria-label={`Revoke link created ${new Date(item.createdAt).toLocaleString()}`}>Revoke</ShellButton>}</li>)}</ul></section>}
+      {created && <section className="share-created" aria-label="New share link"><label htmlFor="created-share-link">New link - expires {new Date(created.expiresAt).toLocaleString()}</label><input id="created-share-link" className="input" ref={linkInput} readOnly value={created.url} onFocus={(event) => event.currentTarget.select()} />{created.passcode && <p className="share-code"><span>Passcode</span><b aria-label={`Passcode ${created.passcode.split('').join(' ')}`}>{created.passcode}</b><ShellButton className="btn btn-sm" onClick={() => { void navigator.clipboard?.writeText(created.passcode ?? '').then(() => setMessage('Passcode copied. Send it by a different route from the link.'), () => setMessage('Copy is unavailable here; read the passcode out instead.')) }}>Copy code</ShellButton></p>}<div className="share-study-actions"><ShellButton className="btn" disabled={busy} onClick={copyLink}>Copy link</ShellButton><a className="btn" href={`https://wa.me/?text=${encodeURIComponent(shareMessage(created))}`} target="_blank" rel="noreferrer">WhatsApp</a><a className="btn" href={`mailto:?subject=${encodeURIComponent('Radiology report')}&body=${encodeURIComponent(shareMessage(created))}`}>Email</a><ShellButton className="btn" disabled={busy} onClick={() => revoke(created.id)}>Revoke this link</ShellButton></div><small>This is a snapshot. Later report changes are not included. WhatsApp and Email send the link only, never the passcode.</small></section>}
+      {hosted && <section className="share-history" aria-label="Share link history"><div className="share-history-heading"><h3>Link history</h3><ShellButton className="btn" disabled={busy || historyLoading} onClick={refreshHistory}>Refresh</ShellButton></div><p className="share-study-meta">Links can be revoked here. Their secret addresses are shown only when created.</p>{historyLoading && <p role="status">Loading links...</p>}{historyError && <p role="alert">{historyError}</p>}{!historyLoading && !historyError && shares.length === 0 && <p>No links have been created for this study.</p>}<ul>{shares.map((item) => <li key={item.id}><span><strong>{item.revokedAt ? 'Revoked' : item.expiresAt <= now ? 'Expired' : 'Active'}{item.passcode ? ' · passcode' : ''}</strong><small>Created {new Date(item.createdAt).toLocaleString()}<br />Expires {new Date(item.expiresAt).toLocaleString()}{item.openCount !== undefined && <><br />{item.openCount === 0 ? 'Not opened yet' : `Opened ${item.openCount} ${item.openCount === 1 ? 'time' : 'times'}${item.lastOpenedAt ? `, last ${new Date(item.lastOpenedAt).toLocaleString()}` : ''}`}</>}</small></span>{!item.revokedAt && item.expiresAt > now && <ShellButton className="btn" disabled={busy} onClick={() => revoke(item.id)} aria-label={`Revoke link created ${new Date(item.createdAt).toLocaleString()}`}>Revoke</ShellButton>}</li>)}</ul></section>}
     </div>
   </Sheet>
 }

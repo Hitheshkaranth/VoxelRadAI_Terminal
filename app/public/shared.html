@@ -13,6 +13,14 @@
 </head>
 <body>
 <p id="status" role="status">Loading shared report…</p>
+<form id="code" hidden autocomplete="off">
+  <h1>Enter the passcode</h1>
+  <p>The sender gave you a 6-digit code separately from this link.</p>
+  <label for="code-input">Passcode</label>
+  <input id="code-input" name="passcode" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required>
+  <button type="submit">Open report</button>
+  <p id="code-error" role="alert"></p>
+</form>
 <iframe id="report" title="Shared radiology report" sandbox="" hidden></iframe>
 </body>
 </html>

@@ -1,8 +1,9 @@
 import type { Study } from '../types.ts'
 import { saveStudyToServer } from './studySync.ts'
 
-export interface HostedShare { id: string; expiresAt: number; createdAt: number; revokedAt: number | null; openCount?: number; lastOpenedAt?: number | null }
-export interface CreatedShare { id: string; expiresAt: number; url: string }
+export interface HostedShare { id: string; expiresAt: number; createdAt: number; revokedAt: number | null; openCount?: number; lastOpenedAt?: number | null; passcode?: boolean }
+/** `passcode` is the 6-digit code, returned once when the link was made with one. */
+export interface CreatedShare { id: string; expiresAt: number; url: string; passcode?: string }
 
 function timestamp(value: unknown): number {
   const parsed = typeof value === 'number' ? value : typeof value === 'string' ? Date.parse(value) : NaN
@@ -25,18 +26,19 @@ export async function listHostedShares(studyId: string, signal?: AbortSignal): P
     if (!item || typeof item !== 'object' || !('id' in item) || typeof item.id !== 'string' || !('expiresAt' in item) || !('createdAt' in item) || !('revokedAt' in item)) throw new Error('The server returned an invalid share list.')
     const opens = 'openCount' in item && Number.isSafeInteger(item.openCount) && (item.openCount as number) >= 0 ? item.openCount as number : undefined
     const lastOpenedAt = 'lastOpenedAt' in item && item.lastOpenedAt != null ? timestamp(item.lastOpenedAt) : null
-    return { id: item.id, expiresAt: timestamp(item.expiresAt), createdAt: timestamp(item.createdAt), revokedAt: item.revokedAt == null ? null : timestamp(item.revokedAt), openCount: opens, lastOpenedAt }
+    return { id: item.id, expiresAt: timestamp(item.expiresAt), createdAt: timestamp(item.createdAt), revokedAt: item.revokedAt == null ? null : timestamp(item.revokedAt), openCount: opens, lastOpenedAt, passcode: 'passcode' in item && item.passcode === true }
   })
 }
-export async function createHostedShare(study: Study, options: { expiresInHours: number; includeIdentity: boolean; includeImages: boolean }): Promise<CreatedShare> {
+export async function createHostedShare(study: Study, options: { expiresInHours: number; includeIdentity: boolean; includeImages: boolean; passcode: boolean }): Promise<CreatedShare> {
   // Revision-checked: a share never overwrites a newer server copy or its signed report versions.
   await saveStudyToServer(study)
-  const result = await request(`/api/studies/${encodeURIComponent(study.id)}/shares`, { method: 'POST', body: JSON.stringify(options) }) as { share?: { id?: unknown; expiresAt?: unknown; url?: unknown } }
+  const result = await request(`/api/studies/${encodeURIComponent(study.id)}/shares`, { method: 'POST', body: JSON.stringify(options) }) as { share?: { id?: unknown; expiresAt?: unknown; url?: unknown; passcode?: unknown } }
   const share = result?.share
   if (!share || typeof share.id !== 'string' || typeof share.url !== 'string') throw new Error('The link was requested but its response was invalid. Refresh link history before retrying.')
   const url = new URL(share.url, window.location.origin)
   if (url.origin !== window.location.origin || url.username || url.password || url.pathname !== '/shared' || !/^#[A-Za-z0-9_-]{43}$/.test(url.hash) || !['http:', 'https:'].includes(url.protocol)) throw new Error('The server returned an unexpected share address. Refresh link history before retrying.')
-  return { id: share.id, expiresAt: timestamp(share.expiresAt), url: url.href }
+  if (options.passcode && (typeof share.passcode !== 'string' || !/^\d{6}$/.test(share.passcode))) throw new Error('The link was created without its passcode. Revoke it in link history and try again.')
+  return { id: share.id, expiresAt: timestamp(share.expiresAt), url: url.href, ...(typeof share.passcode === 'string' ? { passcode: share.passcode } : {}) }
 }
 export async function revokeHostedShare(id: string): Promise<void> {
   await request(`/api/shares/${encodeURIComponent(id)}`, { method: 'DELETE' })

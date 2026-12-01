@@ -1,5 +1,5 @@
 import http from 'node:http'
-import { createHash, randomUUID } from 'node:crypto'
+import { createHash, randomInt, randomUUID } from 'node:crypto'
 import pg from 'pg'
 import { allowedOrigin, hashPassword, hashToken, newToken, normalizeEmail, readSessionCookie, sessionCookie, validEmail, validPassword, verifyPassword, needsRehash } from './security.mjs'
 import { sharedDocument } from './share.mjs'
@@ -230,16 +230,28 @@ export async function handler(req, res) {
       // Token travels in the body so it never appears in request logs; the viewer page reads it from the URL fragment.
       const data = await body(req, 1024)
       if (typeof data.token !== 'string' || !/^[A-Za-z0-9_-]{43}$/.test(data.token)) return send(res, 404, { error: 'This share link is unavailable or expired.' })
-      const result = await pool.query('SELECT g.id,g.snapshot_html FROM share_grants g JOIN users u ON u.id=g.owner_id WHERE g.token_hash=$1 AND g.revoked_at IS NULL AND g.expires_at>now() AND NOT u.disabled', [hashToken(data.token)])
-      if (!result.rows[0]?.snapshot_html) return send(res, 404, { error: 'This share link is unavailable or expired.' })
-      await audit(null, 'share.opened', result.rows[0].id)
-      return send(res, 200, { html: result.rows[0].snapshot_html })
+      const result = await pool.query('SELECT g.id,g.snapshot_html,g.passcode_hash FROM share_grants g JOIN users u ON u.id=g.owner_id WHERE g.token_hash=$1 AND g.revoked_at IS NULL AND g.expires_at>now() AND NOT u.disabled', [hashToken(data.token)])
+      const grant = result.rows[0]
+      if (!grant?.snapshot_html) return send(res, 404, { error: 'This share link is unavailable or expired.' })
+      if (grant.passcode_hash) {
+        if (data.passcode === undefined) return send(res, 401, { error: 'Enter the passcode the sender gave you.', passcode: true })
+        // Eight tries per link (and sixty per address) every 15 minutes: a 6-digit code can't be guessed in the link's life.
+        if (await rateLimit(`share-code:${grant.id}`, 8) || await rateLimit(`share-code-ip:${clientIp(req)}`, 60)) return send(res, 429, { error: 'Too many passcode attempts. Try again in 15 minutes.', passcode: true }, { 'Retry-After': '900' })
+        if (typeof data.passcode !== 'string' || !/^\d{6}$/.test(data.passcode) || !await verifyPassword(data.passcode, grant.passcode_hash)) {
+          await audit(null, 'share.passcode_failed', grant.id)
+          return send(res, 401, { error: 'That passcode is not right.', passcode: true })
+        }
+        await clearRateLimit(`share-code:${grant.id}`).catch(() => {})
+      }
+      await audit(null, 'share.opened', grant.id)
+      return send(res, 200, { html: grant.snapshot_html })
     }
     // Legacy path-token links stay readable until they expire (at most 168 hours after issue).
     if (path.startsWith('/api/shared/') && req.method === 'GET') {
       const token = path.slice('/api/shared/'.length)
       if (!/^[A-Za-z0-9_-]{43}$/.test(token)) return send(res, 404, { error: 'This share link is unavailable or expired.' })
-      const result = await pool.query('SELECT g.id,g.snapshot_html FROM share_grants g JOIN users u ON u.id=g.owner_id WHERE g.token_hash=$1 AND g.revoked_at IS NULL AND g.expires_at>now() AND NOT u.disabled', [hashToken(token)])
+      // Passcode links only open through /shared, which asks for the code.
+      const result = await pool.query('SELECT g.id,g.snapshot_html FROM share_grants g JOIN users u ON u.id=g.owner_id WHERE g.token_hash=$1 AND g.revoked_at IS NULL AND g.expires_at>now() AND NOT u.disabled AND g.passcode_hash IS NULL', [hashToken(token)])
       if (!result.rows[0]?.snapshot_html) return send(res, 404, { error: 'This share link is unavailable or expired.' })
       await audit(null, 'share.opened', result.rows[0].id)
       res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'Referrer-Policy': 'no-referrer', 'X-Content-Type-Options': 'nosniff', 'X-Frame-Options': 'DENY', 'Content-Security-Policy': "default-src 'none'; img-src data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'" })
@@ -604,15 +616,17 @@ export async function handler(req, res) {
       const study = await pool.query('SELECT payload FROM studies WHERE id=$1 AND owner_id=$2', [shareMatch[1],user.id])
       if (!study.rows[0]) return req.method === 'GET' ? send(res, 200, { shares: [] }) : send(res, 404, { error: 'Study not found.' })
       if (req.method === 'GET') {
-        const result = await pool.query(`SELECT g.id,g.expires_at AS "expiresAt",g.revoked_at AS "revokedAt",g.created_at AS "createdAt",o.opens::int AS "openCount",o.last AS "lastOpenedAt" FROM share_grants g LEFT JOIN LATERAL (SELECT count(*) AS opens,max(created_at) AS last FROM audit_events WHERE event_type='share.opened' AND subject_id=g.id::text) o ON true WHERE g.study_id=$1 AND g.owner_id=$2 ORDER BY g.created_at DESC`, [shareMatch[1],user.id])
+        const result = await pool.query(`SELECT g.id,g.expires_at AS "expiresAt",g.revoked_at AS "revokedAt",g.created_at AS "createdAt",(g.passcode_hash IS NOT NULL) AS passcode,o.opens::int AS "openCount",o.last AS "lastOpenedAt" FROM share_grants g LEFT JOIN LATERAL (SELECT count(*) AS opens,max(created_at) AS last FROM audit_events WHERE event_type='share.opened' AND subject_id=g.id::text) o ON true WHERE g.study_id=$1 AND g.owner_id=$2 ORDER BY g.created_at DESC`, [shareMatch[1],user.id])
         return send(res, 200, { shares: result.rows })
       }
       const data = await body(req)
-      if (!Number.isInteger(data.expiresInHours) || data.expiresInHours < 1 || data.expiresInHours > 168 || typeof data.includeIdentity !== 'boolean' || typeof data.includeImages !== 'boolean') return send(res, 400, { error: 'Choose expiry from 1 to 168 hours and explicit identity/image options.' })
+      if (!Number.isInteger(data.expiresInHours) || data.expiresInHours < 1 || data.expiresInHours > 168 || typeof data.includeIdentity !== 'boolean' || typeof data.includeImages !== 'boolean' || (data.passcode !== undefined && typeof data.passcode !== 'boolean')) return send(res, 400, { error: 'Choose expiry from 1 to 168 hours and explicit identity/image options.' })
       const token = newToken(), id = randomUUID(), expiresAt = new Date(Date.now() + data.expiresInHours * 3600000)
-      await pool.query('INSERT INTO share_grants(id,owner_id,study_id,token_hash,expires_at,snapshot_html) VALUES ($1,$2,$3,$4,$5,$6)', [id,user.id,shareMatch[1],hashToken(token),expiresAt,sharedDocument(study.rows[0].payload,data)])
+      // A server-generated 6-digit code: shown to the sharer once, stored only as a hash.
+      const passcode = data.passcode ? String(randomInt(0, 1000000)).padStart(6, '0') : null
+      await pool.query('INSERT INTO share_grants(id,owner_id,study_id,token_hash,expires_at,snapshot_html,passcode_hash) VALUES ($1,$2,$3,$4,$5,$6,$7)', [id,user.id,shareMatch[1],hashToken(token),expiresAt,sharedDocument(study.rows[0].payload,data),passcode ? await hashPassword(passcode) : null])
       await audit(user.id, 'share.created', id)
-      return send(res, 201, { share: { id, expiresAt: expiresAt.toISOString(), url: `${publicOrigin}/shared#${token}` } })
+      return send(res, 201, { share: { id, expiresAt: expiresAt.toISOString(), url: `${publicOrigin}/shared#${token}`, ...(passcode ? { passcode } : {}) } })
     }
     if (path.startsWith('/api/shares/') && req.method === 'DELETE') {
       const id = path.slice('/api/shares/'.length)

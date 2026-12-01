@@ -119,6 +119,23 @@ assert.equal((await call(`/api/studies/${reviewed.id}`,{method:'DELETE',cookie:c
 assert.equal((await call(`/api/shares/${share.body.share.id}`,{method:'DELETE',cookie:clinician.cookie})).status,200)
 assert.equal((await readShare(share.body.share.url)).status,404)
 assert.equal((await call(`/api/shared/${shareUrl.hash.slice(1)}`)).status,404)
+// Passcode links: the code is returned once, never listed, required to open, and rate-limited per link.
+assert.equal((await call(`/api/studies/${study.id}/shares`,{method:'POST',cookie:clinician.cookie,data:{expiresInHours:1,includeIdentity:false,includeImages:false,passcode:'yes'}})).status,400)
+const locked = await call(`/api/studies/${study.id}/shares`,{method:'POST',cookie:clinician.cookie,data:{expiresInHours:1,includeIdentity:false,includeImages:false,passcode:true}})
+assert.equal(locked.status,201); assert.match(locked.body.share.passcode,/^\d{6}$/)
+const lockedToken = new URL(locked.body.share.url).hash.slice(1)
+const needCode = await call('/api/shared',{method:'POST',data:{token:lockedToken}})
+assert.equal(needCode.status,401); assert.equal(needCode.body.passcode,true); assert.equal(needCode.body.html,undefined)
+const wrongCode = String((Number(locked.body.share.passcode) + 1) % 1000000).padStart(6,'0')
+assert.equal((await call('/api/shared',{method:'POST',data:{token:lockedToken,passcode:wrongCode}})).status,401)
+assert.equal((await call('/api/shared',{method:'POST',data:{token:lockedToken,passcode:'12ab'}})).status,401)
+const rightCode = await call('/api/shared',{method:'POST',data:{token:lockedToken,passcode:locked.body.share.passcode}})
+assert.equal(rightCode.status,200); assert.equal(typeof rightCode.body.html,'string')
+assert.equal((await call(`/api/shared/${lockedToken}`)).status,404) // the legacy path cannot skip the code
+const lockedList = (await call(`/api/studies/${study.id}/shares`,{cookie:clinician.cookie})).body.shares.find(item=>item.id===locked.body.share.id)
+assert.equal(lockedList.passcode,true); assert.equal(JSON.stringify(lockedList).includes(locked.body.share.passcode),false)
+for (let attempt = 0; attempt < 8; attempt++) await call('/api/shared',{method:'POST',data:{token:lockedToken,passcode:wrongCode}})
+assert.equal((await call('/api/shared',{method:'POST',data:{token:lockedToken,passcode:locked.body.share.passcode}})).status,429)
 if (process.env.DATABASE_URL) {
   const pg = createRequire(`${process.cwd()}/package.json`)('pg'); const db = new pg.Pool({connectionString:process.env.DATABASE_URL})
   const unknownCode = randomBytes(32).toString('base64url')

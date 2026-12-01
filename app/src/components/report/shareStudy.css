@@ -24,3 +24,7 @@
 .share-history li > span { min-width: 0; overflow-wrap: anywhere; }
 .share-history .btn { min-height: 44px; flex: none; }
 @media (max-width: 540px) { .share-study { font-size: 16px; } .share-study-actions .btn { flex: 1 1 150px; } }
+.share-code { display: flex; align-items: center; gap: 12px; margin: 0; }
+.share-code span { font-size: 13px; color: var(--text-2); }
+.share-code b { font: 600 22px/1 ui-monospace, Menlo, monospace; letter-spacing: .25em; }
+.share-code-option small { display: block; }
