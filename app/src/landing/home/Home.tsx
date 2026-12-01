@@ -105,7 +105,7 @@ export function HomeFilm() {
       <p className="rg-lead">A report is only as useful as the evidence behind it. Watch a study go through the workspace, from import to a protected share, then live Skanda V1 reads of a chest X-ray, a chest CT and a brain MRI on radgenis.com, recorded on December 2, 2026.</p>
     </Reveal>
     <Reveal className="rg-film-frame">
-      {!started && <img className="rg-film-cover" src="/landing/home/reader.webp" alt="A clinician reviewing a chest film in the RadGenis workspace, with Skanda's recorded cardiomegaly outline on screen" loading="lazy" />}
+      {!started && <img className="rg-film-cover" src="/landing/home/reader.webp" alt="A clinician reviewing a live Skanda V1 read of a chest film in the RadGenis workspace" loading="lazy" />}
       <video ref={video} src="/landing/workspace-tour.mp4" poster="/landing/workspace-tour-poster.jpg" preload="none" playsInline controls={started} onPlay={() => setStarted(true)} aria-label="A study going through the RadGenis workspace, from import to a protected share" />
       {!started && <button type="button" className="rg-film-play" onClick={() => play()}><span><Play size={16} fill="currentColor" /></span>Play the walkthrough · 2:00</button>}
     </Reveal>
@@ -117,8 +117,8 @@ export function HomeFilm() {
 
 const int8 = BUILDS.find((b) => b.recommended) ?? BUILDS[0]
 const layers = [
-  { key: 'Workspace', title: 'Reading workspace', text: 'A browser workspace for X-ray, CT and MRI: multiplanar volumes, window presets, measurements and a structured report. Every finding Skanda drafts sits beside the source image until a clinician accepts, edits or rejects it.', cta: ['Try the demo', '/demo'], media: <img src="/landing/home/monitor.webp" alt="The RadGenis workspace on a monitor, reading a held-out chest CT volume" loading="lazy" className="rg-contain" /> },
-  { key: 'Skanda V1', title: 'Skanda V1', text: 'The model the hosted workspace serves: Qwen3-VL-30B-A3B with SAM 2.1 outlines. It names each finding, places a box, draws an outline and writes the draft, in about 6 seconds a read. Both screens show reads recorded in the app.', cta: ['See the benchmarks', '/benchmarks'], media: <img src="/landing/home/workstation.webp" alt="Two monitors with recorded Skanda V1 reads: a cardiomegaly outline on a chest film and an infarct box on a diffusion MRI" loading="lazy" /> },
+  { key: 'Workspace', title: 'Reading workspace', text: 'A browser workspace for X-ray, CT and MRI: multiplanar volumes, window presets, measurements and a structured report. Every finding Skanda drafts sits beside the source image until a clinician accepts, edits or rejects it.', cta: ['Try the demo', '/demo'], media: <img src="/landing/home/monitor.webp" alt="The RadGenis workspace on a monitor: a live whole-volume read of the LIDC-IDRI chest CT with the nodule outlined" loading="lazy" className="rg-contain" /> },
+  { key: 'Skanda V1', title: 'Skanda V1', text: 'The model the hosted workspace serves: Qwen3-VL-30B-A3B with SAM 2.1 outlines. It names each finding, places a box, draws an outline and writes the draft, in about 6 seconds a read. Both screens show reads recorded in the app.', cta: ['See the benchmarks', '/benchmarks'], media: <img src="/landing/home/workstation.webp" alt="Two monitors with live Skanda V1 reads: outlines on a chest film and on a brain tumour on MRI" loading="lazy" /> },
   { key: 'Open weights', title: 'Skanda-0, open source', text: `The earlier run 3 is published on Hugging Face in bf16, int8 and int4 under CC BY-NC 4.0. The int8 build is ${int8.size} and effectively lossless; serve it yourself and connect it to the workspace.`, cta: ['Get Skanda-0', '/skanda-0'], media: <pre className="rg-term" aria-label="Download command"><span># int8 · {int8.size}</span>{`\n$ ${downloadCommand(int8.repo)}\n`}<span>{'\n# then serve it and set the model\n# address in workspace settings'}</span></pre> },
 ] as const
 

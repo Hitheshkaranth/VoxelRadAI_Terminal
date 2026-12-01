@@ -195,7 +195,7 @@
   "source": "skanda-demo.mp4 at 2:30",
   "dataset": "Recorded workspace (LUNA16 held-out chest CT)",
   "kind": "Device mockup",
-  "note": "Generated monitor photo (green screen) with a real frame of the recorded demo keyed in by scripts/composite-mockups.py",
+  "note": "Generated monitor; the screen shows the live LIDC-IDRI 0001 chest CT read, slice 19, radgenis.com, December 2, 2026",
   "overlay": null
  },
  {
@@ -203,7 +203,7 @@
   "source": "skanda-demo.mp4 at 1:25",
   "dataset": "Recorded workspace (ChestX-Det held-out film, cardiomegaly)",
   "kind": "Device mockup",
-  "note": "Generated reading-room photo (green screen) with a real frame of the recorded demo keyed in",
+  "note": "Generated scene; the screen shows the live Skanda V1 chest X-ray read on radgenis.com, December 2, 2026",
   "overlay": "recorded"
  },
  {
@@ -211,7 +211,7 @@
   "source": "skanda-demo.mp4 at 1:25 and 3:15",
   "dataset": "Recorded workspace (ChestX-Det film; SOOP sub-47 DWI)",
   "kind": "Device mockup",
-  "note": "Generated two-monitor photo (green screens) with two real frames of the recorded demo keyed in",
+  "note": "Generated scene; the screens show the live chest X-ray and MRBrainTumor1 reads, radgenis.com, December 2, 2026",
   "overlay": "recorded"
  },
  {
@@ -259,7 +259,7 @@
   "source": "Generated with an image model (app/scripts/site-images-brief.md)",
   "dataset": "Illustration",
   "kind": "Radiologist reading at night",
-  "note": "Generated illustration; the screens show real RadGenis captures (site/stage-*.webp) or public chest films, composited in. No patient, no real site",
+  "note": "Generated illustration; the screen shows the live LIDC-IDRI chest CT read, December 2, 2026",
   "overlay": "recorded"
  },
  {
@@ -267,7 +267,7 @@
   "source": "Generated with an image model (app/scripts/site-images-brief.md)",
   "dataset": "Illustration",
   "kind": "Two clinicians at a reading display",
-  "note": "Generated illustration; the screens show real RadGenis captures (site/stage-*.webp) or public chest films, composited in. No patient, no real site",
+  "note": "Generated illustration; the display shows the live chest X-ray read, December 2, 2026",
   "overlay": "recorded"
  },
  {
@@ -283,7 +283,7 @@
   "source": "Generated with an image model (app/scripts/site-images-brief.md)",
   "dataset": "Illustration",
   "kind": "Monitor in a warm rock room",
-  "note": "Generated illustration; the screens show real RadGenis captures (site/stage-*.webp) or public chest films, composited in. No patient, no real site",
+  "note": "Generated illustration; the screen shows the live MRBrainTumor1 read, December 2, 2026",
   "overlay": "recorded"
  },
  {
@@ -291,7 +291,7 @@
   "source": "Generated with an image model (app/scripts/site-images-brief.md)",
   "dataset": "Illustration",
   "kind": "Empty reading room at dusk",
-  "note": "Generated illustration: no patient, no real site, no screen content",
+  "note": "Generated illustration; the monitors show the live chest X-ray and brain MRI reads, December 2, 2026",
   "overlay": null
  },
  {
@@ -408,7 +408,7 @@
  },
  {
   "file": "site/stage-measure.mp4",
-  "source": "Pan over docs/screenshots/latest/profile-usage.png (local build, sample data)",
+  "source": "Pan over the account usage page on radgenis.com, December 2, 2026 (test account)",
   "dataset": "Recorded workspace",
   "kind": "Video",
   "note": "Real app recording",

@@ -97,7 +97,7 @@ const STAGES = [
   { key: 'Review', title: 'Every candidate is a decision', text: 'Accept or dismiss each finding. A classifier cross-check flags calls it does not support, and nothing reaches the report unreviewed.', image: 'stage-review', alt: 'Candidate findings with Accept and Dismiss buttons beside the film' },
   { key: 'Report', title: 'Structured reports, faster', text: 'Exam templates with required fields, macros, dictation, a guideline helper, an impression built from your own findings and a wording tidy that never changes a number or a side.', image: 'stage-report', alt: 'The report editor with an impression built from the findings' },
   { key: 'Deliver', title: 'Deliver it safely', text: 'Print on your own letterhead, export FHIR R4 for hospital systems, or share a passcode-protected link that expires and can be revoked.', image: 'stage-deliver', alt: 'The share sheet with what leaves the workspace' },
-  { key: 'Measure', title: 'See the work', text: 'Reads, studies and storage by day, month and year, with the daily allowance marked.', image: 'stage-measure', alt: 'Usage charts with sample data' },
+  { key: 'Measure', title: 'See the work', text: 'Reads, studies and storage by day, month and year, with the daily allowance marked and reads split by modality.', image: 'stage-measure', alt: 'The account usage page on radgenis.com: reads per day against the daily allowance, studies saved and reads by modality' },
 ] as const
 
 // Clip lengths in seconds (public/landing/site/stage-*.mp4, recorded in the app); each tab runs as long as its clip.
@@ -122,7 +122,6 @@ function Stages() {
         <span className="rg-stage-n">{String(t.index + 1).padStart(2, '0')} / {String(STAGES.length).padStart(2, '0')}</span>
         <h3>{s.title}</h3>
         <p>{s.text}</p>
-        {s.key === 'Measure' && <small>Sample data, local build.</small>}
         <Btn href="/demo" tone="light" arrow>Try the demo</Btn>
       </div>
     </div>
